@@ -1,0 +1,30 @@
+{
+  "status": "template_not_ready_for_evaluation",
+  "variant": "M2_or_M3",
+  "base_model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "base_model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "tokenizer_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "adapter_sha256": null,
+  "dataset_manifest_sha256": null,
+  "training_tokens": null,
+  "short_long_exposure": null,
+  "optimizer": null,
+  "seed": 42,
+  "scoring_gpu_hours": null,
+  "training_gpu_hours": null,
+  "source_commit": null,
+  "sensitivity": {
+    "window_tokens": 512,
+    "position_policy": "preserved",
+    "token_mask": "all_reference_answer_tokens_excluding_EOS",
+    "normalization_fit_split": "train",
+    "normalization": null,
+    "clipping": null,
+    "alpha": null
+  },
+  "peft_version": null,
+  "initialization_id": null,
+  "optimizer_steps": null,
+  "learning_rate": null,
+  "validation_metrics": null
+}

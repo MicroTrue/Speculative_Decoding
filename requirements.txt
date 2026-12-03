@@ -1,0 +1,9 @@
+# Python 3.12, CUDA 12.4 wheels (Windows/Linux); driver must support CUDA 12.4.
+--extra-index-url https://download.pytorch.org/whl/cu124
+torch==2.6.0+cu124
+transformers==4.57.3
+huggingface_hub==0.36.0
+tokenizers==0.22.1
+safetensors==0.7.0
+numpy==1.26.4
+pytest==8.3.5

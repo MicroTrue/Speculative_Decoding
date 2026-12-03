@@ -36,6 +36,13 @@ Keep generated training families separate from validation and test families. Spl
 
 ## Validate the Sensitivity Signal
 
+The [complete-answer validation pilot](../results/answer-validation-2026-11-27.md)
+now scores 20 validation families and includes matched value edits, retained
+position IDs, teacher-correct paired analyses, and per-token mismatch alignment.
+It supports a tiny KD smoke using a provisional 512-token window. Normalization,
+clipping, and weighting strength are not frozen; no training or speedup result
+is available yet.
+
 1. For the same next-token target, compute `s_t = KL(p_target(full prefix) || p_target(recent prefix))`. Compare recent windows of 128, 512, and 1,024 tokens on validation data. Use the same answer prefix for both conditions. Start by scoring the first answer token and label any extension to more token positions.
 2. Compare examples where the relevant span is inside and outside the recent window. Test length-matched replacement of the evidence and of an irrelevant span at the same position where feasible. Include a position-preserving context-removal control to check whether changed token positions drive the score. Log teacher retrieval accuracy, draft–target KL, and top-1 agreement. Ask A to join greedy rejection data once the decoder is ready. Show paired results with uncertainty for all examples and for the teacher-correct subset.
 3. If the teacher frequently misses the answer, adjust the pilot difficulty before interpreting the distance effect. If scores react similarly to evidence and irrelevant-span replacement, investigate the control or revise the score before scaling. At the Day 14 review, decide with A whether the evidence supports full M3 training or a smaller follow-up. Freeze the window, target-token mask, and normalization and clipping settings using train/validation data. Cache scores by dataset and teacher revision and scoring configuration, and measure the cost of producing them.

@@ -21,6 +21,12 @@ Datasets, weights, checkpoints, tokens, and raw run outputs belong outside Git. 
 
 ## Validation
 
-There is no runnable implementation or pinned dependency environment yet. Introduce the environment with the first working model loader. Add checks that establish scientific or implementation correctness, particularly tokenizer compatibility, exact evidence positions, greedy output equivalence, and accepted-token accounting.
+Use the pinned environment in [runtime setup](docs/runtime-setup.md). On the Linux cluster, run `.venv/linux/bin/python -m pytest -q --basetemp .cache/tmp/pytest-g1` on an allocated compute node, or submit `experiments/g1_smoke.sbatch` for tests and full-pair correctness checks. On Windows, run `.venv/Scripts/python.exe -m pytest -q`. Add checks that establish scientific or implementation correctness, particularly tokenizer compatibility, exact evidence positions, greedy output equivalence, and accepted-token accounting. Reference-decoder smoke checks establish correctness; performance measurements require an optimized decoder and the actual target/draft pair.
 
 For GPU benchmarks, record warm-up, synchronization, repeated timings, prefill/decode separation, and memory measurements. Report failures and negative results alongside improvements.
+
+Use the [systems evaluation runner](docs/systems-evaluation.md) for cached
+benchmarks and actual rejection analysis. A/B checkpoint and dataset interfaces
+are specified in [the handoff contract](docs/member-b-handoff.md). Every new
+adapter/precision/backend must pass output-equivalence checks before timing
+results are interpreted.

@@ -2,7 +2,7 @@
 
 An MLSys course research project investigating whether dependency-aware knowledge distillation can make speculative decoding faster on long-context workloads while preserving short-context performance.
 
-**Status:** Model preparation and controlled retrieval data generation are available. Decoder, training, and evaluation code are pending.
+**Status:** Complete-answer validation on 20 families supports a small M2/M3 training smoke. KV-cached decoders, profiling, adapter checks, and the systems benchmark are implemented. All 228 compute-node tests passed, and the completed FP32 GPU benchmark matched target outputs. The untuned draft showed no end-to-end speedup in the small pilot; BF16 output equivalence failed. Training and final PG-19/UltraChat/checkpoint comparisons remain pending. See [A's status](docs/member-a-status.md), [cached systems results](results/cached-systems-2026-12-03.md), and [complete-answer validation](results/answer-validation-2026-11-27.md).
 
 ## Research question
 
@@ -48,15 +48,15 @@ Record draft–target KL, top-1 agreement, teacher accuracy, proposed/accepted d
 
 ```text
 configs/          Shared experiment manifest template
-models/           Pinned snapshot preparation and tokenizer compatibility checks
+models/           Pinned preparation, tokenizer checks, and device-aware loading
 data/             Paired retrieval prompt generator and dataset preparation notes
 distillation/     Planned sensitivity scoring, losses, and training
-decoding/         Planned target-only and speculative decoding
-analysis/         Planned mismatch analysis and plotting
-evaluation/       Planned benchmark runners and metrics
-experiments/      Planned reproducible launch scripts
+decoding/         Reference and KV-cached target-only/speculative greedy decoders
+analysis/         Complete-answer mismatch scoring, matched controls, and summaries
+evaluation/       Correctness, cached benchmarks, adapter checks, and rejection analysis
+experiments/      Slurm validation, scoring, and systems benchmark launchers
 results/          Curated summaries and artifact references
-tests/            Planned correctness and reproducibility checks
+tests/            Decoder equivalence, stopping/accounting, and loading guards
 docs/             Milestones and experiment protocol
 .github/          Issue and pull request templates
 ```
@@ -70,6 +70,11 @@ Raw data, model weights, checkpoints, caches, and run outputs are excluded from 
 3. Copy `configs/experiment.template.json` to a run-specific config and replace unresolved fields before collecting results.
 4. Establish G1: compatible models, reproducible tokenized inputs, and a target-only/assisted greedy output check. Run a small mismatch pilot before scaling training.
 
-A Python environment and dependency versions will be pinned when the model-loading implementation is introduced and verified on the available hardware. There is no training or benchmark command yet.
+Follow [runtime setup](docs/runtime-setup.md) for the environment and reference checks,
+then [systems evaluation](docs/systems-evaluation.md) for the cached benchmark.
+The uncached reference is for correctness only. Cached M0 pilot measurements are
+available and include slowdowns; no training command is implemented yet.
+[B's handoff contract](docs/member-b-handoff.md)
+specifies the datasets and checkpoints needed for final evaluation.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the two-person workflow and experiment reporting requirements.
