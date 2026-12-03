@@ -2,7 +2,7 @@
 
 An MLSys course research project investigating whether dependency-aware knowledge distillation can make speculative decoding faster on long-context workloads while preserving short-context performance.
 
-**Status:** Model preparation and controlled retrieval data generation are available. Decoder, training, and evaluation code are pending.
+**Status:** Model preparation, controlled retrieval data generation, and a conventional distillation smoke trainer are available. Decoder and evaluation code are pending.
 
 ## Research question
 
@@ -50,7 +50,7 @@ Record draft–target KL, top-1 agreement, teacher accuracy, proposed/accepted d
 configs/          Shared experiment manifest template
 models/           Pinned snapshot preparation and tokenizer compatibility checks
 data/             Paired retrieval prompt generator and dataset preparation notes
-distillation/     Planned sensitivity scoring, losses, and training
+distillation/     Conventional distillation smoke trainer and run instructions
 decoding/         Planned target-only and speculative decoding
 analysis/         Planned mismatch analysis and plotting
 evaluation/       Planned benchmark runners and metrics
@@ -69,7 +69,6 @@ Raw data, model weights, checkpoints, caches, and run outputs are excluded from 
 2. Follow the [milestones](docs/roadmap.md) and agree on the [experiment protocol](docs/experiment-protocol.md). Use the [data preparation commands](data/README.md#paired-retrieval-data) to prepare the pinned snapshots and generate the paired prompts.
 3. Copy `configs/experiment.template.json` to a run-specific config and replace unresolved fields before collecting results.
 4. Establish G1: compatible models, reproducible tokenized inputs, and a target-only/assisted greedy output check. Run a small mismatch pilot before scaling training.
-
-A Python environment and dependency versions will be pinned when the model-loading implementation is introduced and verified on the available hardware. There is no training or benchmark command yet.
+5. Use the [distillation smoke trainer](distillation/README.md) to produce the first draft adapter.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the two-person workflow and experiment reporting requirements.

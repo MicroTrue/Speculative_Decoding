@@ -12,6 +12,10 @@ METADATA_FILES = [
 ]
 
 
+def snapshot_path(model):
+    return CACHE_DIR / f"models--{model['id'].replace('/', '--')}" / "snapshots" / model["revision"]
+
+
 def prepare_models(weights="none", offline=False):
     from huggingface_hub import snapshot_download
     from transformers import AutoConfig, AutoTokenizer
@@ -21,7 +25,7 @@ def prepare_models(weights="none", offline=False):
     configs = {}
     for role in ("draft", "target"):
         model = settings[role]
-        snapshot = CACHE_DIR / f"models--{model['id'].replace('/', '--')}" / "snapshots" / model["revision"]
+        snapshot = snapshot_path(model)
         files = METADATA_FILES
         if weights == "both" or (weights == "draft" and role == "draft"):
             files = files + ["*.safetensors", "*.safetensors.index.json"]
