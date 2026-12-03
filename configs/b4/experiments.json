@@ -1,0 +1,561 @@
+{
+  "status": "prepared_only",
+  "profile": "pilot",
+  "max_input_tokens": 2304,
+  "cohort_sha256": "023f868bbf0086d7e0946a4a1f78fe03246c2225be7647f393a5f371f6e8c2f0",
+  "initialization_id": "da5f38c15cf63471c37e82583ce15e00a0b810a234825e54b16af718007526a0",
+  "initial_adapter_sha256": "bb8888d77977402ab1f6d0d1c855eaa9841acae570c3fe8c9d398a73a52d13bc",
+  "optimizer": "AdamW",
+  "training": {
+    "max_updates": 17,
+    "microbatch_size": 1,
+    "accumulation_steps": 3,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.01,
+    "gradient_clip": 1.0,
+    "scheduler": "constant",
+    "warmup_updates": 0,
+    "seed": 42,
+    "gradient_checkpointing": true,
+    "selective": true,
+    "trace_updates": false
+  },
+  "precision": "float32",
+  "lora": {
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0.0,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ]
+  },
+  "budget": {
+    "updates": 17,
+    "examples": 49,
+    "supervised_tokens": 4543,
+    "processed_input_tokens": 73322
+  },
+  "ordered_windows": [
+    {
+      "epoch": 0,
+      "indices": [
+        29,
+        36,
+        10
+      ],
+      "sample_ids": [
+        "retrieval-10067-l2048-d1024",
+        "ultrachat-5d0cdca2d4bbdd0cf0910b3d-5",
+        "retrieval-10086-l1024-d128"
+      ],
+      "input_tokens": 4714,
+      "supervised_tokens": 324
+    },
+    {
+      "epoch": 0,
+      "indices": [
+        47,
+        40,
+        48
+      ],
+      "sample_ids": [
+        "ultrachat-16e706bc8cc6fa7b5c98787d-1",
+        "ultrachat-bd16b723b0bac201a58a94e7-5",
+        "ultrachat-84cd3796c08c24013c6c8cb0-3"
+      ],
+      "input_tokens": 1827,
+      "supervised_tokens": 619
+    },
+    {
+      "epoch": 0,
+      "indices": [
+        43,
+        33,
+        19
+      ],
+      "sample_ids": [
+        "ultrachat-c8814f1d8c55aa029c90b340-5",
+        "pg19-85cbbd526c593b15c1a2-0-2048-256",
+        "retrieval-10049-l2048-d1024"
+      ],
+      "input_tokens": 5317,
+      "supervised_tokens": 606
+    },
+    {
+      "epoch": 0,
+      "indices": [
+        42,
+        14,
+        45
+      ],
+      "sample_ids": [
+        "ultrachat-72838ca97269b51a84aa88e4-5",
+        "retrieval-10086-l2048-d1024",
+        "ultrachat-812e102e640791add2e757a8-3"
+      ],
+      "input_tokens": 3226,
+      "supervised_tokens": 301
+    },
+    {
+      "epoch": 0,
+      "indices": [
+        13,
+        31,
+        15
+      ],
+      "sample_ids": [
+        "retrieval-10086-l2048-d512",
+        "pg19-df020dc709b6ab95ba2d-0-2048-128",
+        "retrieval-10049-l1024-d128"
+      ],
+      "input_tokens": 5266,
+      "supervised_tokens": 140
+    },
+    {
+      "epoch": 0,
+      "indices": [
+        35,
+        9,
+        24
+      ],
+      "sample_ids": [
+        "ultrachat-ecb5db6f1ac56d94cb537d31-9",
+        "retrieval-10032-l2048-d1024",
+        "retrieval-10026-l2048-d1024"
+      ],
+      "input_tokens": 5678,
+      "supervised_tokens": 266
+    },
+    {
+      "epoch": 0,
+      "indices": [
+        39,
+        2,
+        21
+      ],
+      "sample_ids": [
+        "ultrachat-07a24260fd9053f5f7a31b5e-3",
+        "retrieval-10057-l2048-d128",
+        "retrieval-10026-l1024-d512"
+      ],
+      "input_tokens": 4207,
+      "supervised_tokens": 399
+    },
+    {
+      "epoch": 0,
+      "indices": [
+        20,
+        23,
+        17
+      ],
+      "sample_ids": [
+        "retrieval-10026-l1024-d128",
+        "retrieval-10026-l2048-d512",
+        "retrieval-10049-l2048-d128"
+      ],
+      "input_tokens": 5138,
+      "supervised_tokens": 18
+    },
+    {
+      "epoch": 0,
+      "indices": [
+        5,
+        38,
+        30
+      ],
+      "sample_ids": [
+        "retrieval-10032-l1024-d128",
+        "ultrachat-6af19fdf135b9d1c163a6656-3",
+        "pg19-b8a2b9d2962881ef9c59-0-2048-128"
+      ],
+      "input_tokens": 4677,
+      "supervised_tokens": 386
+    },
+    {
+      "epoch": 0,
+      "indices": [
+        22,
+        44,
+        27
+      ],
+      "sample_ids": [
+        "retrieval-10026-l2048-d128",
+        "ultrachat-c59457359961969de2652a71-3",
+        "retrieval-10067-l2048-d128"
+      ],
+      "input_tokens": 4733,
+      "supervised_tokens": 230
+    },
+    {
+      "epoch": 0,
+      "indices": [
+        25,
+        6,
+        7
+      ],
+      "sample_ids": [
+        "retrieval-10067-l1024-d128",
+        "retrieval-10032-l1024-d512",
+        "retrieval-10032-l2048-d128"
+      ],
+      "input_tokens": 4118,
+      "supervised_tokens": 15
+    },
+    {
+      "epoch": 0,
+      "indices": [
+        16,
+        32,
+        8
+      ],
+      "sample_ids": [
+        "retrieval-10049-l1024-d512",
+        "pg19-470ff68ed3dc885af71b-0-2048-128",
+        "retrieval-10032-l2048-d512"
+      ],
+      "input_tokens": 5265,
+      "supervised_tokens": 139
+    },
+    {
+      "epoch": 0,
+      "indices": [
+        1,
+        11,
+        37
+      ],
+      "sample_ids": [
+        "retrieval-10057-l1024-d512",
+        "retrieval-10086-l1024-d512",
+        "ultrachat-ce127c53f38ddf348f2edbea-3"
+      ],
+      "input_tokens": 3364,
+      "supervised_tokens": 161
+    },
+    {
+      "epoch": 0,
+      "indices": [
+        18,
+        34,
+        3
+      ],
+      "sample_ids": [
+        "retrieval-10049-l2048-d512",
+        "ultrachat-e407f20655877ba30cbcafe3-5",
+        "retrieval-10057-l2048-d512"
+      ],
+      "input_tokens": 5683,
+      "supervised_tokens": 391
+    },
+    {
+      "epoch": 0,
+      "indices": [
+        41,
+        46,
+        12
+      ],
+      "sample_ids": [
+        "ultrachat-9a8fea9465d13960ea339001-3",
+        "ultrachat-7ac23acc246b765a5cc94d65-3",
+        "retrieval-10086-l2048-d128"
+      ],
+      "input_tokens": 3940,
+      "supervised_tokens": 526
+    },
+    {
+      "epoch": 0,
+      "indices": [
+        0,
+        26,
+        4
+      ],
+      "sample_ids": [
+        "retrieval-10057-l1024-d128",
+        "retrieval-10067-l1024-d512",
+        "retrieval-10057-l2048-d1024"
+      ],
+      "input_tokens": 4117,
+      "supervised_tokens": 17
+    },
+    {
+      "epoch": 0,
+      "indices": [
+        28
+      ],
+      "sample_ids": [
+        "retrieval-10067-l2048-d512"
+      ],
+      "input_tokens": 2052,
+      "supervised_tokens": 5
+    }
+  ],
+  "normalization": {
+    "sensitivity": "e5765e20b0c66062cc075cdfbdcd248cdd5d84dd9dca7f3476f76b9fde16e195",
+    "mismatch_b2c": "a3cebb24f1e41d239bcdc84b122faf608099e728bb4620959c44056e082f8e56",
+    "entropy_fit_split": "selected_training_cohort"
+  },
+  "methods": {
+    "M2": {
+      "config": {
+        "mechanism": "M2",
+        "alpha": null,
+        "match_added_mass": false,
+        "sensitivity_alpha": 1.0
+      },
+      "effective_alpha": 0.0,
+      "weight_statistics": {
+        "total_weight": 4543.0,
+        "added_weight": 0.0,
+        "minimum_weight": 1.0,
+        "maximum_weight": 1.0,
+        "effective_sample_size": 4543.0,
+        "relative_ess": 1.0,
+        "dataset_allocation": {
+          "pg19": {
+            "total_weight": 640.0,
+            "total_share": 0.1408760730794629,
+            "added_weight": 0.0,
+            "added_share": null
+          },
+          "retrieval": {
+            "total_weight": 170.0,
+            "total_share": 0.03742020691173233,
+            "added_weight": 0.0,
+            "added_share": null
+          },
+          "ultrachat": {
+            "total_weight": 3733.0,
+            "total_share": 0.8217037200088048,
+            "added_weight": 0.0,
+            "added_share": null
+          }
+        }
+      },
+      "cli": [
+        "--mechanism",
+        "M2"
+      ]
+    },
+    "M3": {
+      "config": {
+        "mechanism": "M3",
+        "alpha": 0.5,
+        "match_added_mass": false,
+        "sensitivity_alpha": 1.0
+      },
+      "effective_alpha": 0.5,
+      "weight_statistics": {
+        "total_weight": 4678.660173282204,
+        "added_weight": 135.66017328220323,
+        "minimum_weight": 1.0,
+        "maximum_weight": 1.5,
+        "effective_sample_size": 4518.682550369009,
+        "relative_ess": 0.9946472706073098,
+        "dataset_allocation": {
+          "pg19": {
+            "total_weight": 668.4944665447475,
+            "total_share": 0.14288160323381235,
+            "added_weight": 28.49446654474751,
+            "added_share": 0.21004297617601228
+          },
+          "retrieval": {
+            "total_weight": 191.15562352608086,
+            "total_share": 0.04085691553699232,
+            "added_weight": 21.155623526080856,
+            "added_share": 0.1559457209454721
+          },
+          "ultrachat": {
+            "total_weight": 3819.010083211375,
+            "total_share": 0.8162614812291953,
+            "added_weight": 86.01008321137485,
+            "added_share": 0.6340113028785155
+          }
+        }
+      },
+      "cli": [
+        "--mechanism",
+        "M3",
+        "--alpha",
+        "0.5"
+      ]
+    },
+    "M3-Random": {
+      "config": {
+        "mechanism": "M3-Random",
+        "alpha": null,
+        "match_added_mass": true,
+        "sensitivity_alpha": 0.5
+      },
+      "effective_alpha": 0.5,
+      "weight_statistics": {
+        "total_weight": 4678.660173282204,
+        "added_weight": 135.66017328220323,
+        "minimum_weight": 1.0,
+        "maximum_weight": 1.5,
+        "effective_sample_size": 4518.682550369008,
+        "relative_ess": 0.9946472706073097,
+        "dataset_allocation": {
+          "pg19": {
+            "total_weight": 668.4944665447475,
+            "total_share": 0.14288160323381235,
+            "added_weight": 28.494466544747507,
+            "added_share": 0.21004297617601225
+          },
+          "retrieval": {
+            "total_weight": 191.1556235260809,
+            "total_share": 0.040856915536992326,
+            "added_weight": 21.155623526080856,
+            "added_share": 0.1559457209454721
+          },
+          "ultrachat": {
+            "total_weight": 3819.010083211375,
+            "total_share": 0.8162614812291953,
+            "added_weight": 86.01008321137486,
+            "added_share": 0.6340113028785156
+          }
+        }
+      },
+      "cli": [
+        "--mechanism",
+        "M3-Random",
+        "--match-added-mass",
+        "--sensitivity-alpha",
+        "0.5"
+      ]
+    },
+    "M4": {
+      "config": {
+        "mechanism": "M4",
+        "alpha": null,
+        "match_added_mass": true,
+        "sensitivity_alpha": 0.5
+      },
+      "effective_alpha": 0.11530491476550948,
+      "weight_statistics": {
+        "total_weight": 4678.660173282204,
+        "added_weight": 135.6601732822032,
+        "minimum_weight": 1.000000068328203,
+        "maximum_weight": 1.1153049147655094,
+        "effective_sample_size": 4538.3787043329385,
+        "relative_ess": 0.9989827656466956,
+        "dataset_allocation": {
+          "pg19": {
+            "total_weight": 659.584962753876,
+            "total_share": 0.14097731793398444,
+            "added_weight": 19.584962753875992,
+            "added_share": 0.1443678146653619
+          },
+          "retrieval": {
+            "total_weight": 172.89267030824496,
+            "total_share": 0.03695345759359911,
+            "added_weight": 2.8926703082449694,
+            "added_share": 0.021322914738046032
+          },
+          "ultrachat": {
+            "total_weight": 3846.182540220082,
+            "total_share": 0.8220692244724163,
+            "added_weight": 113.18254022008223,
+            "added_share": 0.834309270596592
+          }
+        }
+      },
+      "cli": [
+        "--mechanism",
+        "M4",
+        "--match-added-mass",
+        "--sensitivity-alpha",
+        "0.5"
+      ]
+    },
+    "M5": {
+      "config": {
+        "mechanism": "M5",
+        "alpha": null,
+        "match_added_mass": true,
+        "sensitivity_alpha": 0.5
+      },
+      "effective_alpha": 1.3974144033646012,
+      "weight_statistics": {
+        "total_weight": 4678.660173282203,
+        "added_weight": 135.66017328220323,
+        "minimum_weight": 1.0,
+        "maximum_weight": 2.397414403364601,
+        "effective_sample_size": 4491.431124423072,
+        "relative_ess": 0.9886487176806233,
+        "dataset_allocation": {
+          "pg19": {
+            "total_weight": 667.5595372014145,
+            "total_share": 0.14268177479816918,
+            "added_weight": 27.55953720141446,
+            "added_share": 0.20315127523893484
+          },
+          "retrieval": {
+            "total_weight": 181.28228745514738,
+            "total_share": 0.038746624191765805,
+            "added_weight": 11.282287455147376,
+            "added_share": 0.083165804540716
+          },
+          "ultrachat": {
+            "total_weight": 3829.818348625641,
+            "total_share": 0.8185716010100651,
+            "added_weight": 96.81834862564139,
+            "added_share": 0.7136829202203492
+          }
+        }
+      },
+      "cli": [
+        "--mechanism",
+        "M5",
+        "--match-added-mass",
+        "--sensitivity-alpha",
+        "0.5"
+      ]
+    },
+    "M-Entropy": {
+      "config": {
+        "mechanism": "M-Entropy",
+        "alpha": null,
+        "match_added_mass": true,
+        "sensitivity_alpha": 0.5
+      },
+      "effective_alpha": 0.08849017517180859,
+      "weight_statistics": {
+        "total_weight": 4678.660173282204,
+        "added_weight": 135.66017328220323,
+        "minimum_weight": 1.000000000027569,
+        "maximum_weight": 1.0884901751718086,
+        "effective_sample_size": 4539.8898141210975,
+        "relative_ess": 0.9993153894169265,
+        "dataset_allocation": {
+          "pg19": {
+            "total_weight": 675.928926822589,
+            "total_share": 0.14447061803772918,
+            "added_weight": 35.92892682258898,
+            "added_share": 0.2648450606638165
+          },
+          "retrieval": {
+            "total_weight": 170.0080396457132,
+            "total_share": 0.03633690700952279,
+            "added_weight": 0.008039645713225463,
+            "added_share": 5.926312431063476e-05
+          },
+          "ultrachat": {
+            "total_weight": 3832.723206813901,
+            "total_share": 0.8191924749527479,
+            "added_weight": 99.72320681390102,
+            "added_share": 0.7350956762118728
+          }
+        }
+      },
+      "cli": [
+        "--mechanism",
+        "M-Entropy",
+        "--match-added-mass",
+        "--sensitivity-alpha",
+        "0.5"
+      ]
+    }
+  }
+}

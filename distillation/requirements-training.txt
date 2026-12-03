@@ -1,0 +1,3 @@
+# Optional with the existing runtime requirements and CUDA-enabled PyTorch.
+peft==0.18.0
+accelerate==1.12.0

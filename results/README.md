@@ -1,5 +1,14 @@
 # Results
 
+[Phase B3-C real-model KD validation](kd-validation-b3c-2026-12-04.md)
+records the alpha-zero and resume gates, all weighting smokes, and the B4 budget.
+
+[Phase B3-B LoRA student training infrastructure](lora-training-b3b-2026-12-04.md)
+records projection and accumulation checks, the one-update GPU smoke, and checkpoint validation.
+
+[Phase B3-A knowledge distillation foundation](kd-foundation-b3a-2026-12-04.md)
+records the exact cache loader, weighted KL, six weight plans, and CPU validation.
+
 [Phase B2-C sensitivity diagnostics](sensitivity-b2c-2026-12-04.md) compares
 quintiles, high-sensitivity subsets, nonlinear predictors, and allocation
 under matched added weight.
