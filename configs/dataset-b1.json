@@ -1,0 +1,41 @@
+{
+  "max_sequence_tokens": 8704,
+  "retrieval": {
+    "seed_start": 10000,
+    "control_attempts": 128,
+    "context_lengths": [1024, 2048, 4096, 8192],
+    "dependency_distances": [128, 512, 1024, 2048, 4096, 7168],
+    "profiles": {"smoke": 10, "pilot": 100, "main": 500}
+  },
+  "pg19": {
+    "source": "deepmind/pg19",
+    "revision": "4d28bd77e66947ad3835cf78ed7aaeb4dd87ad8b",
+    "license": "Apache-2.0",
+    "source_splits": ["train", "validation", "test"],
+    "asset_root": "https://storage.googleapis.com/deepmind-gutenberg/",
+    "seed": 42,
+    "context_lengths": [2048, 4096, 8192],
+    "response_lengths": [128, 256, 512],
+    "generation_budget": 256,
+    "max_examples_per_book": 4,
+    "profiles": {
+      "smoke": {"train": 6, "validation": 6, "test": 6},
+      "pilot": {"train": 500, "validation": 100, "test": 100}
+    }
+  },
+  "ultrachat": {
+    "source": "HuggingFaceH4/ultrachat_200k",
+    "revision": "8049631c405ae6576f93f445c6b8166f76f5505a",
+    "license": "MIT",
+    "source_splits": ["train_sft", "test_sft"],
+    "train_shards": 1,
+    "seed": 42,
+    "context_ranges": [[128, 512], [513, 1024], [1025, 2048]],
+    "response_caps": [128, 256, 512],
+    "generation_budget": 256,
+    "profiles": {
+      "smoke": {"train": 9, "validation": 9, "test": 9},
+      "pilot": {"train": 1000, "validation": 100, "test": 100}
+    }
+  }
+}

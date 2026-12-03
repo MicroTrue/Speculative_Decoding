@@ -11,3 +11,8 @@
 *.png binary
 *.jpg binary
 *.pdf binary
+
+# Preserve the bytes of published experiment snapshots.
+results/manifests/** -text whitespace=cr-at-eol
+results/summaries/*.json -text whitespace=cr-at-eol
+docs/figures/**/*.svg binary

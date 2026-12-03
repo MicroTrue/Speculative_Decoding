@@ -2,6 +2,24 @@
 
 Your work is to build reproducible datasets, measure which predictions depend on distant evidence, and train drafts that test whether giving those predictions more weight helps speculative decoding. Student A owns model loading, decoder correctness, and inference benchmarks. Your first handoff is a small set of paired retrieval prompts that A can use to measure draft–target disagreement before the speculative decoder is ready.
 
+The [Phase B1 dataset report](../results/dataset-b1-2026-12-03.md) records the
+frozen retrieval training profiles and the PG-19 and UltraChat
+train/validation/test subsets for the subsequent scoring and checkpoint work.
+
+The [Phase B2-A sensitivity report](../results/sensitivity-b2a-2026-12-03.md)
+records raw train/validation scores and the numerical checks for all three
+workloads. The [reproduction commands](sensitivity-b2a.md) use the same frozen
+B1 masks and keep 512 tokens as the provisional scoring window.
+
+The [Phase B2-B supervision report](../results/supervision-b2b-2026-12-03.md)
+records the frozen training-only fit, candidate weights and random control,
+draft diagnostics, and exact teacher caches.
+[Loader and reproduction instructions](supervision-b2b.md)
+
+The [Phase B2-C diagnostics](../results/sensitivity-b2c-2026-12-04.md) compare
+nonlinear sensitivity associations with entropy and measure candidate
+weight allocations before B3.
+
 DistillSpec provides a precedent for using knowledge distillation (KD) to improve draft–target alignment. This project asks whether **teacher sensitivity to distant context adds value beyond ordinary KD and balanced short/long training**. [DistillSpec](https://proceedings.iclr.cc/paper_files/paper/2024/hash/8766fbc68e1ed1cdef712ce273e0a363-Abstract-Conference.html)
 
 ## Four Week Deadline
@@ -35,6 +53,13 @@ The initial candidates are Qwen2.5-3B-Instruct as target and Qwen2.5-0.5B-Instru
 Keep generated training families separate from validation and test families. Split PG-19 by book before constructing windows and UltraChat by conversation before extracting prompts. Record dataset revisions, source IDs, splits, and token budgets. Use your generated prompts for controlled RULER-style tests and keep any official RULER evaluation held out and labeled separately. Keep LongBench and NoLiMa for the extension if the core runs fit. [Research proposal](../Speculative_Decoding_Research_Proposal.docx) · [Experiment protocol](experiment-protocol.md)
 
 ## Validate the Sensitivity Signal
+
+The [complete-answer validation pilot](../results/answer-validation-2026-11-27.md)
+now scores 20 validation families and includes matched value edits, retained
+position IDs, teacher-correct paired analyses, and per-token mismatch alignment.
+It supports a tiny KD smoke using a provisional 512-token window. Normalization,
+clipping, and weighting strength are not frozen; no training or speedup result
+is available yet.
 
 1. For the same next-token target, compute `s_t = KL(p_target(full prefix) || p_target(recent prefix))`. Compare recent windows of 128, 512, and 1,024 tokens on validation data. Use the same answer prefix for both conditions. Start by scoring the first answer token and label any extension to more token positions.
 2. Compare examples where the relevant span is inside and outside the recent window. Test length-matched replacement of the evidence and of an irrelevant span at the same position where feasible. Include a position-preserving context-removal control to check whether changed token positions drive the score. Log teacher retrieval accuracy, draft–target KL, and top-1 agreement. Ask A to join greedy rejection data once the decoder is ready. Show paired results with uncertainty for all examples and for the teacher-correct subset.

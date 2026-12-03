@@ -26,11 +26,11 @@ Each record should contain:
 
 For the initial single-span retrieval task, the prediction boundary is the token count of the final formatted input, and `dependency_distance = context_tokens - evidence_position`. Also record evidence span end positions where available. Document any different convention before combining results.
 
-Compute positions after applying the agreed tokenizer, special tokens, and chat template. Preserve evidence content across paired variants. Keep training, validation, and evaluation examples disjoint, including generated seeds and source documents; retain pair IDs for paired analysis. Locally generated RULER-style prompts must be distinguished from official benchmark evaluation.
+Compute positions after applying the agreed tokenizer, special tokens, and chat template. Preserve evidence content and the fixed recent suffix across paired variants; length sweeps should add context before the evidence. Keep training, validation, and evaluation examples disjoint, including generated seeds and source documents; retain pair IDs for paired analysis. Locally generated RULER-style prompts must be distinguished from official benchmark evaluation. Score the value-bearing answer tokens or the complete answer, rather than relying on a constant formatting prefix.
 
 ## Sensitivity and objectives
 
-Start with forward KL between the full-context and recent-context teacher distributions on identical prediction targets. Candidate local windows are 128, 512, and 1,024 tokens. Compare position-preserving context removal and targeted evidence replacement to diagnose truncation artifacts.
+Start with forward KL between the full-context and recent-context teacher distributions on identical prediction targets. Candidate local windows are 128, 512, and 1,024 tokens. Compare the local-window result with a position-preserving replacement of the evidence by an irrelevant record with matched token length to diagnose truncation artifacts.
 
 Validate scores against known evidence locations, draft–target disagreement, and actual rejection rates before using them as a learning signal. Fix the normalization/clipping rule using training/validation data and record its parameters; do not tune it on test results.
 
@@ -61,6 +61,12 @@ Define draft length consistently and record early termination. Account separatel
 | Training cost | GPU-hours, trained token count, scoring cost, and checkpoint identity |
 
 Run warm-up and repeated timed measurements. Synchronize GPU work at timing boundaries; record hardware and competing workloads. Separate prefill from decode, and record output lengths rather than attributing shorter generations to a faster decoder. Record instrumentation overhead where relevant.
+
+The cached evaluation runner and exact timing/memory conventions are documented
+in [systems evaluation](systems-evaluation.md). GPU-event profiling is performed
+in separate requests from the timed benchmark; every output must match the frozen
+target. Use [the adapter/data handoff contract](member-b-handoff.md) when B supplies
+trained checkpoints and held-out workload manifests.
 
 Measure teacher retrieval accuracy alongside KL, top-1 agreement, and acceptance. Use paired comparisons and report uncertainty; include all-example results and teacher-correct subsets. Retain short-context metrics and negative results.
 

@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "score_configuration": {
+    "model": {
+      "id": "Qwen/Qwen2.5-3B-Instruct",
+      "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+    },
+    "model_pair_sha256": "0fd601843d1bf47a57fbffc2b1f21d9ebc6f1d800815ffe383ef646f31b8dc20",
+    "tokenizer": {
+      "id": "Qwen/Qwen2.5-3B-Instruct",
+      "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+    },
+    "vocabulary_size": 151936,
+    "precision": "float32",
+    "window_policy": "fixed_prompt_suffix_plus_identical_preceding_reference_tokens",
+    "window": "512_preserved",
+    "attention_backend": "sdpa"
+  },
+  "training_sources": [
+    {
+      "run": "retrieval-pilot",
+      "summary_sha256": "6db8106a7072d2fabdd1fd6d8f786cc00f22c730e66f827e5ef6118611c4805f",
+      "scores_sha256": "2d0839322df5cb279b5e89411dd8e16f6c58e91ca0ba3d08280500c932b70b21",
+      "dataset": "retrieval",
+      "dataset_version": "b1-v1",
+      "dataset_manifest_sha256": "dcc36a9bd2ecf4638ca430ce6ee5cbd21b4e063c875d7a3701a1e3e158bcf611",
+      "dataset_manifest_path": "data/generated/b1-retrieval-pilot/manifest.json",
+      "split": "train",
+      "positions": 510
+    },
+    {
+      "run": "pg19-pilot",
+      "summary_sha256": "da7ffbf872ae25ca5819bbf615deae8b5c3b2046a4171e4d057eb10d98bec4e1",
+      "scores_sha256": "58734929adf00a0a2e5a90cf60e6baf4c78e849ca55cfca9f69a83c46437cd97",
+      "dataset": "pg19",
+      "dataset_version": "b1-v1",
+      "dataset_manifest_sha256": "859d9eb1b5d9231b653d44bb51a2994a97973e0ef5e0ab9d7c65940ad47782ce",
+      "dataset_manifest_path": "data/processed/b1-pg19-pilot/manifest.json",
+      "split": "train",
+      "positions": 3200
+    },
+    {
+      "run": "ultrachat-pilot",
+      "summary_sha256": "381a7070ea7a2febbc354f233b8d97b4542577c8f4591556921717d9bff8a423",
+      "scores_sha256": "a2f919adc5692b1c90f75c8a4cae8eec14b5756bd522699ce80ef4d97bcb594d",
+      "dataset": "ultrachat",
+      "dataset_version": "b1-v1",
+      "dataset_manifest_sha256": "2a5d40cb1ef445aa4caaa92cb0849c31a1179b7c6111ddd5a262fa219f08eac3",
+      "dataset_manifest_path": "data/processed/b1-ultrachat-pilot/manifest.json",
+      "split": "train",
+      "positions": 3733
+    }
+  ],
+  "fit_split": "train",
+  "fit_mixture": "one contribution per supervised position in the selected training pilots",
+  "epsilon": 1e-06,
+  "percentile_method": "numpy linear",
+  "groups": {
+    "all": {
+      "positions": 7443,
+      "raw": {
+        "min": 0.0,
+        "median": 0.015745002776384354,
+        "p90": 0.14530034065246586,
+        "p95": 0.5254818975925428,
+        "p99": 3.1520737981796265,
+        "max": 19.030242919921875
+      },
+      "degenerate": false
+    },
+    "pg19": {
+      "positions": 3200,
+      "raw": {
+        "min": 1.492169758421369e-06,
+        "median": 0.03304286487400532,
+        "p90": 0.1581217497587204,
+        "p95": 0.32641586661338806,
+        "p99": 2.268360705375666,
+        "max": 11.219886779785156
+      },
+      "degenerate": false
+    },
+    "retrieval": {
+      "positions": 510,
+      "raw": {
+        "min": 0.0,
+        "median": 1.483583390712738,
+        "p90": 3.1520734548568727,
+        "p95": 4.116666626930237,
+        "p99": 7.314636197090149,
+        "max": 19.030242919921875
+      },
+      "degenerate": false
+    },
+    "ultrachat": {
+      "positions": 3733,
+      "raw": {
+        "min": 0.0,
+        "median": 0.003008936531841755,
+        "p90": 0.0641886666417122,
+        "p95": 0.10903873890638294,
+        "p99": 0.3154094469547259,
+        "max": 5.429348468780518
+      },
+      "degenerate": false
+    }
+  }
+}

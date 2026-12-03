@@ -1,0 +1,367 @@
+{
+  "artifact": {
+    "bytes": 10932147,
+    "path": "examples.jsonl",
+    "sha256": "a1f636d50d5bba1c56b4a42c2080bc025513c575cb7a59fe296f24b701ee819a"
+  },
+  "code_sha256": {
+    "analysis/retrieval_controls.py": "4bd9d5b6d58330f9cb15ba49dc4b02837246b2f76979cd11c5d90ef7c0b485bf",
+    "data/dataset_manifest.py": "39430db343c6db0a6bbe916b5bc5b22544be48526918acb718108132635aa17c",
+    "data/generate_retrieval.py": "a9c1df452065791164682a25a5ae0c84acccf0f65dbf868398d198b956bb6794",
+    "data/natural_workloads.py": "b4e6cebad44e2f5e66dd66a8daa4adb9b79c761fafef8d089d2f7a4b57193d9b",
+    "data/prepare_b1.py": "9329b30efdefe5fad2144fb13e3578b7db338de4e2a4a813c1dc5c111b7f46f6",
+    "models/prepare_models.py": "c5b747b905073cc94c2c0a0827ae1e2b1d6ee27ea08bfeb65e701c4c15182141"
+  },
+  "config_sha256": "1e26fb3866eb1d4db423bf857d2ca39f2f62d380a07ac56611ab9f5a8c3060cd",
+  "dataset_name": "retrieval",
+  "dataset_version": "b1-v1",
+  "max_sequence_tokens": 8704,
+  "model_pair_config_sha256": "0fd601843d1bf47a57fbffc2b1f21d9ebc6f1d800815ffe383ef646f31b8dc20",
+  "profile": "pilot",
+  "selection": {
+    "cells": [
+      [
+        1024,
+        128
+      ],
+      [
+        1024,
+        512
+      ],
+      [
+        2048,
+        128
+      ],
+      [
+        2048,
+        512
+      ],
+      [
+        2048,
+        1024
+      ],
+      [
+        4096,
+        128
+      ],
+      [
+        4096,
+        512
+      ],
+      [
+        4096,
+        1024
+      ],
+      [
+        4096,
+        2048
+      ],
+      [
+        8192,
+        128
+      ],
+      [
+        8192,
+        512
+      ],
+      [
+        8192,
+        1024
+      ],
+      [
+        8192,
+        2048
+      ],
+      [
+        8192,
+        4096
+      ],
+      [
+        8192,
+        7168
+      ]
+    ],
+    "design": "grid",
+    "excluded_test_seeds": [
+      3000,
+      3001,
+      3002,
+      3003,
+      3004,
+      3005,
+      3006,
+      3007,
+      3008,
+      3009
+    ],
+    "excluded_validation_seeds": [
+      2000,
+      2999
+    ],
+    "token_tolerance": 24,
+    "training_families": 100,
+    "unmatched_control_families": [
+      {
+        "reason": "retrieval-10009-l8192-d128: Could not construct matched, position-preserving value edits",
+        "seed": 10009
+      },
+      {
+        "reason": "retrieval-10040-l2048-d1024: Could not construct matched, position-preserving value edits",
+        "seed": 10040
+      },
+      {
+        "reason": "retrieval-10048-l1024-d128: No irrelevant value with matched token-span length",
+        "seed": 10048
+      },
+      {
+        "reason": "retrieval-10060-l1024-d128: Could not construct matched, position-preserving value edits",
+        "seed": 10060
+      }
+    ]
+  },
+  "settings": {
+    "context_lengths": [
+      1024,
+      2048,
+      4096,
+      8192
+    ],
+    "control_attempts": 128,
+    "dependency_distances": [
+      128,
+      512,
+      1024,
+      2048,
+      4096,
+      7168
+    ],
+    "profiles": {
+      "main": 500,
+      "pilot": 100,
+      "smoke": 10
+    },
+    "seed_start": 10000
+  },
+  "source": {
+    "generator": "data/generate_retrieval.py",
+    "type": "synthetic"
+  },
+  "splits": {
+    "train": {
+      "cells": {
+        "1024/128": 100,
+        "1024/512": 100,
+        "2048/1024": 100,
+        "2048/128": 100,
+        "2048/512": 100,
+        "4096/1024": 100,
+        "4096/128": 100,
+        "4096/2048": 100,
+        "4096/512": 100,
+        "8192/1024": 100,
+        "8192/128": 100,
+        "8192/2048": 100,
+        "8192/4096": 100,
+        "8192/512": 100,
+        "8192/7168": 100
+      },
+      "context_tokens": {
+        "distribution": {
+          "1017": 6,
+          "1018": 18,
+          "1019": 12,
+          "1020": 6,
+          "1021": 12,
+          "1022": 24,
+          "1023": 14,
+          "1024": 12,
+          "1025": 18,
+          "1026": 18,
+          "1027": 14,
+          "1028": 10,
+          "1029": 12,
+          "1030": 16,
+          "1031": 8,
+          "2040": 3,
+          "2041": 15,
+          "2042": 9,
+          "2043": 24,
+          "2044": 27,
+          "2045": 24,
+          "2046": 27,
+          "2047": 24,
+          "2048": 27,
+          "2049": 30,
+          "2050": 18,
+          "2051": 27,
+          "2052": 3,
+          "2053": 24,
+          "2054": 18,
+          "4088": 4,
+          "4089": 24,
+          "4090": 40,
+          "4091": 24,
+          "4092": 16,
+          "4093": 28,
+          "4094": 20,
+          "4095": 28,
+          "4096": 24,
+          "4097": 24,
+          "4098": 32,
+          "4099": 32,
+          "4100": 40,
+          "4101": 44,
+          "4102": 8,
+          "4103": 12,
+          "8184": 6,
+          "8185": 54,
+          "8186": 30,
+          "8187": 42,
+          "8188": 24,
+          "8189": 66,
+          "8190": 42,
+          "8191": 54,
+          "8192": 30,
+          "8193": 66,
+          "8194": 30,
+          "8195": 48,
+          "8196": 30,
+          "8197": 54,
+          "8198": 18,
+          "8199": 6
+        },
+        "mean": 4914.749333333333,
+        "total": 7372124
+      },
+      "examples": 1500,
+      "group_ids": [
+        "retrieval-10000",
+        "retrieval-10001",
+        "retrieval-10002",
+        "retrieval-10003",
+        "retrieval-10004",
+        "retrieval-10005",
+        "retrieval-10006",
+        "retrieval-10007",
+        "retrieval-10008",
+        "retrieval-10010",
+        "retrieval-10011",
+        "retrieval-10012",
+        "retrieval-10013",
+        "retrieval-10014",
+        "retrieval-10015",
+        "retrieval-10016",
+        "retrieval-10017",
+        "retrieval-10018",
+        "retrieval-10019",
+        "retrieval-10020",
+        "retrieval-10021",
+        "retrieval-10022",
+        "retrieval-10023",
+        "retrieval-10024",
+        "retrieval-10025",
+        "retrieval-10026",
+        "retrieval-10027",
+        "retrieval-10028",
+        "retrieval-10029",
+        "retrieval-10030",
+        "retrieval-10031",
+        "retrieval-10032",
+        "retrieval-10033",
+        "retrieval-10034",
+        "retrieval-10035",
+        "retrieval-10036",
+        "retrieval-10037",
+        "retrieval-10038",
+        "retrieval-10039",
+        "retrieval-10041",
+        "retrieval-10042",
+        "retrieval-10043",
+        "retrieval-10044",
+        "retrieval-10045",
+        "retrieval-10046",
+        "retrieval-10047",
+        "retrieval-10049",
+        "retrieval-10050",
+        "retrieval-10051",
+        "retrieval-10052",
+        "retrieval-10053",
+        "retrieval-10054",
+        "retrieval-10055",
+        "retrieval-10056",
+        "retrieval-10057",
+        "retrieval-10058",
+        "retrieval-10059",
+        "retrieval-10061",
+        "retrieval-10062",
+        "retrieval-10063",
+        "retrieval-10064",
+        "retrieval-10065",
+        "retrieval-10066",
+        "retrieval-10067",
+        "retrieval-10068",
+        "retrieval-10069",
+        "retrieval-10070",
+        "retrieval-10071",
+        "retrieval-10072",
+        "retrieval-10073",
+        "retrieval-10074",
+        "retrieval-10075",
+        "retrieval-10076",
+        "retrieval-10077",
+        "retrieval-10078",
+        "retrieval-10079",
+        "retrieval-10080",
+        "retrieval-10081",
+        "retrieval-10082",
+        "retrieval-10083",
+        "retrieval-10084",
+        "retrieval-10085",
+        "retrieval-10086",
+        "retrieval-10087",
+        "retrieval-10088",
+        "retrieval-10089",
+        "retrieval-10090",
+        "retrieval-10091",
+        "retrieval-10092",
+        "retrieval-10093",
+        "retrieval-10094",
+        "retrieval-10095",
+        "retrieval-10096",
+        "retrieval-10097",
+        "retrieval-10098",
+        "retrieval-10099",
+        "retrieval-10100",
+        "retrieval-10101",
+        "retrieval-10102",
+        "retrieval-10103"
+      ],
+      "independent_groups": 100,
+      "jsonl_bytes": 10932147,
+      "processed_tokens": 7380374,
+      "response_tokens": {
+        "distribution": {
+          "4": 45,
+          "5": 660,
+          "6": 795
+        },
+        "mean": 5.5,
+        "total": 8250
+      },
+      "supervised_tokens": 8250
+    }
+  },
+  "tokenizer": {
+    "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+    "id": "Qwen/Qwen2.5-3B-Instruct",
+    "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "tokenizers": "0.22.0",
+    "transformers": "4.57.3"
+  },
+  "validation": {
+    "duplicates": "none",
+    "schema": "passed",
+    "split_isolation": "passed",
+    "tokenization_and_supervision": "passed"
+  }
+}

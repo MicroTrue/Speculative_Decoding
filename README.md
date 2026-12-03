@@ -2,7 +2,13 @@
 
 An MLSys course research project investigating whether dependency-aware knowledge distillation can make speculative decoding faster on long-context workloads while preserving short-context performance.
 
-**Status:** Model preparation, controlled retrieval data generation, and a conventional distillation smoke trainer are available. Decoder and evaluation code are pending.
+**Status:** Stage 2 mismatch characterization is complete at the pilot scale.
+Phase B2 adds validated sensitivity scores, training-only weights, and exact
+teacher caches for the next distillation experiments. The FP32 cached benchmark
+matched target outputs, and the untuned draft showed no end-to-end speedup in
+its small pilot. Training and final checkpoint comparisons remain pending.
+See the [roadmap](docs/roadmap.md), [B2 diagnostics](results/sensitivity-b2c-2026-12-04.md),
+and [cached systems results](results/cached-systems-2026-12-03.md).
 
 ## Research question
 
@@ -48,15 +54,15 @@ Record draft–target KL, top-1 agreement, teacher accuracy, proposed/accepted d
 
 ```text
 configs/          Shared experiment manifest template
-models/           Pinned snapshot preparation and tokenizer compatibility checks
-data/             Paired retrieval prompt generator and dataset preparation notes
-distillation/     Conventional distillation smoke trainer and run instructions
-decoding/         Planned target-only and speculative decoding
-analysis/         Planned mismatch analysis and plotting
-evaluation/       Planned benchmark runners and metrics
-experiments/      Planned reproducible launch scripts
+models/           Pinned preparation, tokenizer checks, and device-aware loading
+data/             Paired retrieval generation and frozen workload preparation
+distillation/     Teacher cache validation, normalization, and training weights
+decoding/         Reference and KV-cached target-only/speculative greedy decoders
+analysis/         Mismatch and sensitivity scoring, matched controls, and diagnostics
+evaluation/       Correctness, cached benchmarks, adapter checks, and rejection analysis
+experiments/      Slurm validation, scoring, and systems benchmark launchers
 results/          Curated summaries and artifact references
-tests/            Planned correctness and reproducibility checks
+tests/            Decoder equivalence, stopping/accounting, and loading guards
 docs/             Milestones and experiment protocol
 .github/          Issue and pull request templates
 ```
@@ -69,6 +75,12 @@ Raw data, model weights, checkpoints, caches, and run outputs are excluded from 
 2. Follow the [milestones](docs/roadmap.md) and agree on the [experiment protocol](docs/experiment-protocol.md). Use the [data preparation commands](data/README.md#paired-retrieval-data) to prepare the pinned snapshots and generate the paired prompts.
 3. Copy `configs/experiment.template.json` to a run-specific config and replace unresolved fields before collecting results.
 4. Establish G1: compatible models, reproducible tokenized inputs, and a target-only/assisted greedy output check. Run a small mismatch pilot before scaling training.
-5. Use the [distillation smoke trainer](distillation/README.md) to produce the first draft adapter.
+
+Follow [runtime setup](docs/runtime-setup.md) for the environment and reference checks,
+then [systems evaluation](docs/systems-evaluation.md) for the cached benchmark.
+The uncached reference is for correctness only. Cached M0 pilot measurements are
+available and include slowdowns; no training command is implemented yet.
+[B's handoff contract](docs/member-b-handoff.md)
+specifies the datasets and checkpoints needed for final evaluation.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the two-person workflow and experiment reporting requirements.

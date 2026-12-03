@@ -1,0 +1,246 @@
+{
+  "artifact": {
+    "bytes": 421940,
+    "path": "examples.jsonl",
+    "sha256": "fd8e05c9e7f332d0ed9db099691e928606648bab0b8eaf787a940b8f6cda5a31"
+  },
+  "code_sha256": {
+    "analysis/retrieval_controls.py": "4bd9d5b6d58330f9cb15ba49dc4b02837246b2f76979cd11c5d90ef7c0b485bf",
+    "data/dataset_manifest.py": "39430db343c6db0a6bbe916b5bc5b22544be48526918acb718108132635aa17c",
+    "data/generate_retrieval.py": "a9c1df452065791164682a25a5ae0c84acccf0f65dbf868398d198b956bb6794",
+    "data/natural_workloads.py": "b4e6cebad44e2f5e66dd66a8daa4adb9b79c761fafef8d089d2f7a4b57193d9b",
+    "data/prepare_b1.py": "9329b30efdefe5fad2144fb13e3578b7db338de4e2a4a813c1dc5c111b7f46f6",
+    "models/prepare_models.py": "c5b747b905073cc94c2c0a0827ae1e2b1d6ee27ea08bfeb65e701c4c15182141"
+  },
+  "config_sha256": "1e26fb3866eb1d4db423bf857d2ca39f2f62d380a07ac56611ab9f5a8c3060cd",
+  "dataset_name": "pg19",
+  "dataset_version": "b1-v1",
+  "max_sequence_tokens": 8704,
+  "model_pair_config_sha256": "0fd601843d1bf47a57fbffc2b1f21d9ebc6f1d800815ffe383ef646f31b8dc20",
+  "profile": "smoke",
+  "selection": {
+    "counts": {
+      "test": 6,
+      "train": 6,
+      "validation": 6
+    }
+  },
+  "settings": {
+    "asset_root": "https://storage.googleapis.com/deepmind-gutenberg/",
+    "context_lengths": [
+      2048,
+      4096,
+      8192
+    ],
+    "generation_budget": 256,
+    "license": "Apache-2.0",
+    "max_examples_per_book": 4,
+    "profiles": {
+      "pilot": {
+        "test": 100,
+        "train": 500,
+        "validation": 100
+      },
+      "smoke": {
+        "test": 6,
+        "train": 6,
+        "validation": 6
+      }
+    },
+    "response_lengths": [
+      128,
+      256,
+      512
+    ],
+    "revision": "4d28bd77e66947ad3835cf78ed7aaeb4dd87ad8b",
+    "seed": 42,
+    "source": "deepmind/pg19",
+    "source_splits": [
+      "train",
+      "validation",
+      "test"
+    ]
+  },
+  "source": {
+    "asset_root": "https://storage.googleapis.com/deepmind-gutenberg/",
+    "books_read": {
+      "test": {
+        "test/12204.txt": "e1c79655be744bc89fd291f84b77ddb1819d117f2bba142373f94d5ab309d0d0",
+        "test/2544.txt": "0c79ceaf5bcc208b8c924037613c2c7fb1606de21ec8d99d5c446a516c4af787",
+        "test/29594.txt": "f4590fbca52dedf54ce45d1ef6ad6d01875d8cde22796213c40dd01dc971696a",
+        "test/30754.txt": "f01af5df32ed5c8c4f5e99121f85d25667d45579da31856e9d572fd09810dd50",
+        "test/37328.txt": "5adf5e9ded08c343b60cb66b553a696a27e3724d9f4410839333d37699063ffe",
+        "test/38929.txt": "ad532648088c15a70d19ff3d66482e9c3a401c8cf399c44e6b2e7694c835f1d3",
+        "test/4047.txt": "a1126b6bec29256f9e92fb120c71520623694813d3a9772853c09ad1c5f75f8a",
+        "test/41603.txt": "f24c812cb32ad195a0a5d779d43579179a4e8e5add019d49de3536d9163ae3c6",
+        "test/42655.txt": "06b9d5036c9191b9ab7008931096f40ddcf467f98b1dd03accea1617aca495e6",
+        "test/49596.txt": "514b46b3b4b6b98886ad099f8876c518fd9210de49c1ac7e7cf6914b2c8170bc",
+        "test/53345.txt": "bfb2a98da02fbb42f1f8394ee09119cdffe75ab98fbfcd383a4b1fe86efc3382",
+        "test/55339.txt": "016fc415740042c97a07ef87779facf1ac5f73adbd87f5f733a92767aa7c9e59",
+        "test/8559.txt": "eed15b11e09b418eee4e8b38bd324b805934abbb22c340c7561514a89be4b981",
+        "test/8788.txt": "5e76554a61fcfb22932070305961f737c573134363f96ae18971b2428e2f7874",
+        "test/9315.txt": "0be37609fae1df19c234b8e5c54ea41f538d6963554fad9bc55ae073b3dec79b",
+        "test/9931.txt": "23935eb122717a05d7153e7c6ab95a9000c116139fa5af4b403513ead6f0c61a"
+      },
+      "train": {
+        "train/11934.txt": "2458a0eae45da8087c36158bb1a8674f4fb86527036ee7f89f77f3e34d780000",
+        "train/28292.txt": "0ed90e41efdddc7f9fc80a9fcab2b96e9578015e405f3a2597c12b1dd9d8e098",
+        "train/28681.txt": "4f13ec29cd04f916827dc0e4a805d2dae9a8957b30fd25c384f59c3b828c76b9",
+        "train/30201.txt": "40a6edbba8fde00c4263631dfd464ad6006922a1bf645f7f25c720ac9ed55f20",
+        "train/32123.txt": "d80226248f26d6ae815d5f646792bb893e366e115533ab1571fe4de42e68a875",
+        "train/34266.txt": "3325d3f9355fe5851e6460570a8e7b2a38fffa34df5e49a52db2fe797b8393d7",
+        "train/35331.txt": "8a4bd040089deaf51ce467ae28abf32db1688e0bd4989ecc5bbcfc8560d01a62",
+        "train/38556.txt": "72123f441e1b65669d42f7ef67721f25c9dd96279134be9141cc11990635896e",
+        "train/42719.txt": "6c571bc547275d003679cb6ebc005719a018adadbb88142c0bb2e7452a24ea8e",
+        "train/48923.txt": "37e960c91045e9b9020502a052633173a197a6d3afd66da8013ca5e3743a2681",
+        "train/51923.txt": "59ed614cd59152d157d5927bac7c71a5db3f4ce85a72bdf37112b8a4b1281147",
+        "train/53256.txt": "e10ebe2a6506f3e48871ae0b9bbb689a4a0561170685b5dc65719ec6c4570811",
+        "train/53652.txt": "5c8f583f9dafdc32bcc37658bc7b625529449afcbfcabd584bce0db4684333dd",
+        "train/55601.txt": "8062b2004426ffca266b5a3db0b10273976671204c9ec0a8f7db9ea753651972",
+        "train/58442.txt": "367824c2cbd7d522495aa86b211b89cdcdaa3286295a24ff76f1125087d490c4",
+        "train/6979.txt": "06c79fad1837528d981adce50e2ce342524516d1b2749e2acc96f66231d0ef03"
+      },
+      "validation": {
+        "validation/16959.txt": "a4954251686388083485ff0f7f92321f113c75783c043dfdc2a58dc4c56a9ab7",
+        "validation/28213.txt": "e2e03e26852a123ad619a2002c9d2552705d79d4d594a565abdcb8ea310026ae",
+        "validation/34056.txt": "d2ffe6d98b879348950da8b5d14103d25648c1a241d85c178f24d97e74590768",
+        "validation/35816.txt": "6e7c639346428b7ee3f8fc23ab954dbcf0ca5f4a0914dd9d394b3ff06667dbe5",
+        "validation/36402.txt": "f949b2673e1630e20560acdf32a24db5e3e35c3a55adc0a422511f3dc721b090",
+        "validation/38214.txt": "90882eec16aeaf052a578b3111c1c55e73240202a6ff5a4045860a913671522f",
+        "validation/4024.txt": "70d4de73ab7d9d8d05f7d2bca2826203cc0e45a264a9e37fd5309315df3c0dcc",
+        "validation/41074.txt": "6a182155ba40d92c9c5a68b0db494066f1c97d661f3798d1d50a7b8d041c88f0",
+        "validation/43423.txt": "a6498799e6745800a85e4c9ce02b03ee41204c5470df20c43b366371cdecb428",
+        "validation/4533.txt": "cc7b7c1a6173e0e5abb680bd8a4e1dfded794a2086f8ab931bba3690b87da6ee",
+        "validation/49091.txt": "80110648e98998d7807305ddbfb8eab3c811b4bdc7cc82ca87a279d2a42cd924",
+        "validation/5321.txt": "a55e0817099bce3aa567d06b6cf24c1aac81dc4b26f259cbd09f952df4125ba4",
+        "validation/53682.txt": "4e78bf89eff3b5061d926fc06d1fdcd522864bd993595f97372e72215b69c2f0",
+        "validation/6404.txt": "b262eda40fba85a7c11dd27462dfd4e7bf5625552931e9edc5e7e26e36458925",
+        "validation/7510.txt": "6fd10db2605118d8659f9a7e7b337b1730341830a6ac43c7ab087ba709e205de",
+        "validation/8545.txt": "5405bed8a7324feeb09c3b029567301b6efa00a281d2e528fc8efc501cfa3952"
+      }
+    },
+    "id": "deepmind/pg19",
+    "license": "Apache-2.0",
+    "revision": "4d28bd77e66947ad3835cf78ed7aaeb4dd87ad8b",
+    "split_lists": {
+      "test": {
+        "books": 100,
+        "file": "test_files.txt",
+        "sha256": "c84c08139695f3312df83239a1a41e7b9cde1baf7c08bfcf230ae09eaaf18d8c"
+      },
+      "train": {
+        "books": 28602,
+        "file": "train_files.txt",
+        "sha256": "145b5f0896cc2fff3231222874a0f324ee04559144ecf25a873d294eb161719c"
+      },
+      "validation": {
+        "books": 50,
+        "file": "validation_files.txt",
+        "sha256": "e66d9f76a39a7a73a62270e98395c9532d306ecd2b7a10ae4098dcdd133d179b"
+      }
+    },
+    "type": "official_pg19_books"
+  },
+  "splits": {
+    "test": {
+      "cells": {},
+      "context_tokens": {
+        "distribution": {
+          "2048": 2,
+          "4096": 2,
+          "8192": 2
+        },
+        "mean": 4778.666666666667,
+        "total": 28672
+      },
+      "examples": 6,
+      "group_ids": [
+        "38929",
+        "41603"
+      ],
+      "independent_groups": 2,
+      "jsonl_bytes": 141166,
+      "processed_tokens": 29824,
+      "response_tokens": {
+        "distribution": {
+          "128": 3,
+          "256": 3
+        },
+        "mean": 192.0,
+        "total": 1152
+      },
+      "supervised_tokens": 1152
+    },
+    "train": {
+      "cells": {},
+      "context_tokens": {
+        "distribution": {
+          "2048": 2,
+          "4096": 2,
+          "8192": 2
+        },
+        "mean": 4778.666666666667,
+        "total": 28672
+      },
+      "examples": 6,
+      "group_ids": [
+        "51923",
+        "53256"
+      ],
+      "independent_groups": 2,
+      "jsonl_bytes": 141228,
+      "processed_tokens": 29824,
+      "response_tokens": {
+        "distribution": {
+          "128": 3,
+          "256": 3
+        },
+        "mean": 192.0,
+        "total": 1152
+      },
+      "supervised_tokens": 1152
+    },
+    "validation": {
+      "cells": {},
+      "context_tokens": {
+        "distribution": {
+          "2048": 2,
+          "4096": 2,
+          "8192": 2
+        },
+        "mean": 4778.666666666667,
+        "total": 28672
+      },
+      "examples": 6,
+      "group_ids": [
+        "4533",
+        "6404"
+      ],
+      "independent_groups": 2,
+      "jsonl_bytes": 139546,
+      "processed_tokens": 29824,
+      "response_tokens": {
+        "distribution": {
+          "128": 3,
+          "256": 3
+        },
+        "mean": 192.0,
+        "total": 1152
+      },
+      "supervised_tokens": 1152
+    }
+  },
+  "tokenizer": {
+    "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+    "id": "Qwen/Qwen2.5-3B-Instruct",
+    "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "tokenizers": "0.22.0",
+    "transformers": "4.57.3"
+  },
+  "validation": {
+    "duplicates": "none",
+    "schema": "passed",
+    "split_isolation": "passed",
+    "tokenization_and_supervision": "passed"
+  }
+}

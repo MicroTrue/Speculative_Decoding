@@ -1,6 +1,22 @@
 # Research roadmap
 
-The team will complete the research and final report within four weeks of kickoff. Finish training by Day 19 and timed evaluation by Day 24. Use the Day 14 pilot review to set run sizes and cut extensions so the report and reproducibility package are ready by Day 28. Every gate below is currently pending. [Four-week schedule and scope cuts](distillation-workflow.md#four-week-deadline)
+The team will complete the research and final report within four weeks of kickoff. Finish training by Day 19 and timed evaluation by Day 24. Use the Day 14 pilot review to set run sizes and cut extensions so the report and reproducibility package are ready by Day 28. The G1 runtime reference passed full-pair checks in FP32. [Complete-answer validation](../results/answer-validation-2026-11-27.md) now covers 20 validation families, matched evidence/irrelevant controls, and local position checks. It supports a tiny M2/M3 KD smoke with a provisional 512-token sensitivity window; training and systems gates remain pending. A BF16 numerical mismatch is documented in the [runtime validation results](../results/g1-runtime-2026-11-27.md). [Four-week schedule and scope cuts](distillation-workflow.md#four-week-deadline)
+
+As of December 3, A's cached decoders, benchmark/profiling runner, adapter
+contract, and actual-rejection analysis are implemented. All 228 compute-node
+tests and FP32 CPU/GPU output checks passed. The completed M0 GPU pilot showed
+no end-to-end speedup; the 512-token sensitivity score correlated with actual
+rejection at r=0.284. BF16 output equivalence failed. See
+[the measured systems results](../results/cached-systems-2026-12-03.md).
+See [A's status](member-a-status.md), [systems evaluation](systems-evaluation.md),
+and [B's handoff](member-b-handoff.md) for current execution and dependencies.
+
+As of December 4, Stage 2 is complete at the pilot scale. The controlled
+length and distance sweeps report mismatch, teacher accuracy, and
+[actual verified-proposal rejection](../results/cached-systems-2026-12-03.md#actual-rejection-validation).
+[B1 dataset preparation](../results/dataset-b1-2026-12-03.md) and
+[B2 sensitivity diagnostics](../results/sensitivity-b2c-2026-12-04.md)
+support the next matched-budget distillation experiments.
 
 | Stage | Lead | Work | Completion gate |
 | --- | --- | --- | --- |

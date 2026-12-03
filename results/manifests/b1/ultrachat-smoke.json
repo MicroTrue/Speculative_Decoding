@@ -1,0 +1,253 @@
+{
+  "artifact": {
+    "bytes": 198213,
+    "path": "examples.jsonl",
+    "sha256": "9f8b0ea68832de589d3ec142231690818830528714497d3403c6de436e8d2c34"
+  },
+  "code_sha256": {
+    "analysis/retrieval_controls.py": "4bd9d5b6d58330f9cb15ba49dc4b02837246b2f76979cd11c5d90ef7c0b485bf",
+    "data/dataset_manifest.py": "39430db343c6db0a6bbe916b5bc5b22544be48526918acb718108132635aa17c",
+    "data/generate_retrieval.py": "a9c1df452065791164682a25a5ae0c84acccf0f65dbf868398d198b956bb6794",
+    "data/natural_workloads.py": "b4e6cebad44e2f5e66dd66a8daa4adb9b79c761fafef8d089d2f7a4b57193d9b",
+    "data/prepare_b1.py": "9329b30efdefe5fad2144fb13e3578b7db338de4e2a4a813c1dc5c111b7f46f6",
+    "models/prepare_models.py": "c5b747b905073cc94c2c0a0827ae1e2b1d6ee27ea08bfeb65e701c4c15182141"
+  },
+  "config_sha256": "1e26fb3866eb1d4db423bf857d2ca39f2f62d380a07ac56611ab9f5a8c3060cd",
+  "dataset_name": "ultrachat",
+  "dataset_version": "b1-v1",
+  "max_sequence_tokens": 8704,
+  "model_pair_config_sha256": "0fd601843d1bf47a57fbffc2b1f21d9ebc6f1d800815ffe383ef646f31b8dc20",
+  "profile": "smoke",
+  "selection": {
+    "counts": {
+      "test": 9,
+      "train": 9,
+      "validation": 9
+    }
+  },
+  "settings": {
+    "context_ranges": [
+      [
+        128,
+        512
+      ],
+      [
+        513,
+        1024
+      ],
+      [
+        1025,
+        2048
+      ]
+    ],
+    "generation_budget": 256,
+    "license": "MIT",
+    "profiles": {
+      "pilot": {
+        "test": 100,
+        "train": 1000,
+        "validation": 100
+      },
+      "smoke": {
+        "test": 9,
+        "train": 9,
+        "validation": 9
+      }
+    },
+    "response_caps": [
+      128,
+      256,
+      512
+    ],
+    "revision": "8049631c405ae6576f93f445c6b8166f76f5505a",
+    "seed": 42,
+    "source": "HuggingFaceH4/ultrachat_200k",
+    "source_splits": [
+      "train_sft",
+      "test_sft"
+    ],
+    "train_shards": 1
+  },
+  "source": {
+    "id": "HuggingFaceH4/ultrachat_200k",
+    "license": "MIT",
+    "revision": "8049631c405ae6576f93f445c6b8166f76f5505a",
+    "shards": {
+      "test_sft": [
+        {
+          "file": "test_sft-00000-of-00001-f7dfac4afe5b93f4.parquet",
+          "sha256": "c18fd6e77395577652bdefbc5a87044ea799e989451ecfca5c6cf977ae5c6f70"
+        }
+      ],
+      "train_sft": [
+        {
+          "file": "train_sft-00000-of-00003-a3ecf92756993583.parquet",
+          "sha256": "afa8fa7426081b2a0e732fb50dbb5cd402a28ad5f0dbe66c0d996d63e7220727"
+        }
+      ]
+    },
+    "type": "pinned_hugging_face_parquet"
+  },
+  "splits": {
+    "test": {
+      "cells": {},
+      "context_tokens": {
+        "distribution": {
+          "1087": 1,
+          "137": 1,
+          "1418": 1,
+          "1426": 1,
+          "288": 1,
+          "368": 1,
+          "535": 1,
+          "591": 1,
+          "817": 1
+        },
+        "mean": 740.7777777777778,
+        "total": 6667
+      },
+      "examples": 9,
+      "group_ids": [
+        "32508b1b13a12734a10ffa8887b0eb53aa8db401f620ac15efa22f058a17b3ff",
+        "3eef51654b4b82950bf63be9e0fee1249d2db6cbe88cd68a36a7e850ad84a659",
+        "5dac2c78448eef9976c010fcb2ca2bc26363fc188d0509a8c0e44b940bd47e28",
+        "6b8bab5c8afce4b5bc65feb3c798f9042f1a8370bd94402a3e61d02a6669c26d",
+        "7553be15ff70f250ec437e28f868b147a2cf030c1698ae05cc68e16ac04ad9e9",
+        "9ba063dd2105784eee058f187ab26b3203dbf23ce48347cc80a5c083d3426592",
+        "b2db815c80b83ac45c2d87bd82e57e23fc4e14d94cd8d2eeea837b579db278ca",
+        "f0d7301c05d230dfd3f2cca188d409aa41eb99bf613123c6673c3b3fdeea2ba4",
+        "f40a60fb96fc84c0e8d5e91718a55592fee466904136285ca0bab02ff3c4c1a6"
+      ],
+      "independent_groups": 9,
+      "jsonl_bytes": 64411,
+      "processed_tokens": 8828,
+      "response_tokens": {
+        "distribution": {
+          "108": 1,
+          "151": 1,
+          "222": 1,
+          "231": 1,
+          "248": 1,
+          "330": 1,
+          "340": 1,
+          "453": 1,
+          "78": 1
+        },
+        "mean": 240.11111111111111,
+        "total": 2161
+      },
+      "supervised_tokens": 2161
+    },
+    "train": {
+      "cells": {},
+      "context_tokens": {
+        "distribution": {
+          "1083": 1,
+          "1105": 1,
+          "1358": 1,
+          "332": 1,
+          "360": 1,
+          "405": 1,
+          "521": 1,
+          "526": 1,
+          "852": 1
+        },
+        "mean": 726.8888888888889,
+        "total": 6542
+      },
+      "examples": 9,
+      "group_ids": [
+        "1edcda1bb56312417a357c91280a0c7811b3d83358e5f52c50614215951c71a4",
+        "52be3119bcfb1ec6de98c453f57d99e42a7f6c4ed163e4bd136844bd894d9155",
+        "7f17d01dfb94789740fe33a5bc8eda1a36e98c7b3dd562bd2830b25ccd7e6f0b",
+        "9fb7541c13163171466f2b67a793b19c59b33a5b07abba06dd5a8607762d7fbd",
+        "a140696628264860acfe793750653c9d195bc654c3ec46abc5e6c8f61e9c71ae",
+        "a825b14c348c4ccc0d013ea56ef02b803a5309fa7530a05bc80c8247bc47e816",
+        "d8bd6368fa580c45ee998794099b360558316c8fc95417ce1fec18552eb24ee5",
+        "dd27fef14020d7b0080dd78cf4830576c3c6fea0676b7394aa9e7980e8b274d2",
+        "fce73de0ed9b8da865b007a016e8fdb73388425f65fb5a9805af979431d0b3b7"
+      ],
+      "independent_groups": 9,
+      "jsonl_bytes": 68418,
+      "processed_tokens": 9157,
+      "response_tokens": {
+        "distribution": {
+          "232": 1,
+          "240": 1,
+          "304": 1,
+          "305": 1,
+          "309": 1,
+          "335": 1,
+          "355": 1,
+          "466": 1,
+          "69": 1
+        },
+        "mean": 290.55555555555554,
+        "total": 2615
+      },
+      "supervised_tokens": 2615
+    },
+    "validation": {
+      "cells": {},
+      "context_tokens": {
+        "distribution": {
+          "1120": 1,
+          "1182": 1,
+          "1203": 1,
+          "295": 1,
+          "367": 1,
+          "448": 1,
+          "659": 1,
+          "705": 1,
+          "756": 1
+        },
+        "mean": 748.3333333333334,
+        "total": 6735
+      },
+      "examples": 9,
+      "group_ids": [
+        "05de7b721c62dbfe7330089d62a56fa3c954c5a8d9823eebf10f8e800ceebf28",
+        "293788d12c36381e9730da828e0d12296e6e82b5baab1574c5dee40100d07688",
+        "8cf168eb2bbb173c3164eb559c9fe4d57c0e8a7967a89114c9f854eadf03df2b",
+        "91243020f9e4e7d7162b56924836d0fd303f36b8949205bb2366adb7bc3a5622",
+        "9831744a5d7fc7e5193575bd19b611ab427966fe012c9bd0c3400cf3392eaaf2",
+        "9c2f3c3b6b2d5c70f60215b3220c65944057550492bcfd9b3f9b26c286b3d976",
+        "b36aa770d06b391fa7602aa8438bf56edd27aeae1a7febaca8dbe34b1608575d",
+        "b4c1297a857eee11cb391b6927b274cb0aa9e2ac5b201f354833fcd689d0e5c6",
+        "cc187f4c63c52c74dcea2b1b52bd97e8a874aebbcf76a34e44989fd45878b516"
+      ],
+      "independent_groups": 9,
+      "jsonl_bytes": 65384,
+      "processed_tokens": 8869,
+      "response_tokens": {
+        "distribution": {
+          "108": 1,
+          "178": 1,
+          "180": 1,
+          "213": 1,
+          "315": 1,
+          "328": 1,
+          "332": 1,
+          "383": 1,
+          "97": 1
+        },
+        "mean": 237.11111111111111,
+        "total": 2134
+      },
+      "supervised_tokens": 2134
+    }
+  },
+  "tokenizer": {
+    "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+    "id": "Qwen/Qwen2.5-3B-Instruct",
+    "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "tokenizers": "0.22.0",
+    "transformers": "4.57.3"
+  },
+  "validation": {
+    "duplicates": "none",
+    "schema": "passed",
+    "split_isolation": "passed",
+    "tokenization_and_supervision": "passed"
+  }
+}
