@@ -1,0 +1,438 @@
+{
+  "phase": "B5",
+  "status": "prepared_only",
+  "models": {
+    "context_limit": 8192,
+    "target": {
+      "id": "Qwen/Qwen2.5-3B-Instruct",
+      "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+    },
+    "draft": {
+      "id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+    }
+  },
+  "precision": "float32",
+  "optimizer": "AdamW",
+  "deterministic": true,
+  "training": {
+    "max_updates": 324,
+    "microbatch_size": 1,
+    "accumulation_steps": 10,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.01,
+    "gradient_clip": 1.0,
+    "scheduler": "constant",
+    "warmup_updates": 0,
+    "seed": 42,
+    "gradient_checkpointing": true,
+    "selective": true,
+    "trace_updates": true,
+    "profile_compute": true
+  },
+  "lora": {
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0.0,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ]
+  },
+  "cache": {
+    "manifest_sha256": "67a99de19cfb15e0eab672220d859dd94bfc9e4d99974590e04843e27aef81b9",
+    "spec_sha256": "b926c0e97346884a6fa0dd76540fedcd4bcf03c5dbcfeef498156b3b642dcc2a",
+    "vocabulary": 151936
+  },
+  "initial_adapter": {
+    "path": "initial.safetensors",
+    "sha256": "bb8888d77977402ab1f6d0d1c855eaa9841acae570c3fe8c9d398a73a52d13bc",
+    "tensor_sha256": "da5f38c15cf63471c37e82583ce15e00a0b810a234825e54b16af718007526a0"
+  },
+  "cohort_sha256": "4278e55cebc2d0ae558409efe11815a3793e2b3b1e6ea277d3a8e16f74cd821f",
+  "order_sha256": "982391460ee35878d7c66e46c87a4ea9fb60f50ddf119e86cbadc66a3075aadc",
+  "scheduled_checkpoints": {
+    "1": {
+      "updates": 108,
+      "examples": 1080,
+      "processed_input_tokens": 4990412,
+      "supervised_positions": 49987
+    },
+    "2": {
+      "updates": 216,
+      "examples": 2160,
+      "processed_input_tokens": 9980824,
+      "supervised_positions": 99974
+    },
+    "3": {
+      "updates": 324,
+      "examples": 3240,
+      "processed_input_tokens": 14971236,
+      "supervised_positions": 149961
+    }
+  },
+  "methods": [
+    "M2",
+    "M3",
+    "M3-Random",
+    "M-Entropy"
+  ],
+  "weightings": {
+    "1.0": {
+      "M2": {
+        "configuration": {
+          "mechanism": "M2",
+          "alpha": null,
+          "match_added_mass": false,
+          "sensitivity_alpha": 1.0
+        },
+        "cli": [
+          "--mechanism",
+          "M2"
+        ],
+        "effective_alpha": 0.0,
+        "weights_sha256": "bc7168902a6456eaf054ba15fecf14c2469979150b6c3da74b1822bb6023f35e",
+        "total_weight": 49987.0,
+        "added_weight": 0.0,
+        "minimum_weight": 1.0,
+        "maximum_weight": 1.0,
+        "effective_sample_size": 49987.0,
+        "relative_ess": 1.0,
+        "dataset_allocation": {
+          "pg19": {
+            "total_weight": 24960.0,
+            "total_share": 0.4993298257546962,
+            "added_weight": 0.0,
+            "added_share": null
+          },
+          "retrieval": {
+            "total_weight": 5025.0,
+            "total_share": 0.10052613679556685,
+            "added_weight": 0.0,
+            "added_share": null
+          },
+          "ultrachat": {
+            "total_weight": 20002.0,
+            "total_share": 0.4001440374497369,
+            "added_weight": 0.0,
+            "added_share": null
+          }
+        },
+        "context_allocation": {
+          "1024": {
+            "positions": 670,
+            "weight": 670.0,
+            "total_share": 0.01340348490607558,
+            "added_weight": 0.0
+          },
+          "2048": {
+            "positions": 9325,
+            "weight": 9325.0,
+            "total_share": 0.1865485026106788,
+            "added_weight": 0.0
+          },
+          "4096": {
+            "positions": 9532,
+            "weight": 9532.0,
+            "total_share": 0.19068957929061556,
+            "added_weight": 0.0
+          },
+          "8192": {
+            "positions": 10458,
+            "weight": 10458.0,
+            "total_share": 0.20921439574289316,
+            "added_weight": 0.0
+          },
+          "[1025, 2048]": {
+            "positions": 6766,
+            "weight": 6766.0,
+            "total_share": 0.135355192350011,
+            "added_weight": 0.0
+          },
+          "[128, 512]": {
+            "positions": 6608,
+            "weight": 6608.0,
+            "total_share": 0.13219437053633945,
+            "added_weight": 0.0
+          },
+          "[513, 1024]": {
+            "positions": 6628,
+            "weight": 6628.0,
+            "total_share": 0.1325944745633865,
+            "added_weight": 0.0
+          }
+        }
+      },
+      "M3": {
+        "configuration": {
+          "mechanism": "M3",
+          "alpha": 1.0,
+          "match_added_mass": false,
+          "sensitivity_alpha": 1.0
+        },
+        "cli": [
+          "--mechanism",
+          "M3",
+          "--alpha",
+          "1.0"
+        ],
+        "effective_alpha": 1.0,
+        "weights_sha256": "a81e650dedf373b100b1283ae083c4244f529a3532849e6c16ede399e1a4f339",
+        "total_weight": 53806.47272605235,
+        "added_weight": 3819.4727260523523,
+        "minimum_weight": 1.0,
+        "maximum_weight": 2.0,
+        "effective_sample_size": 47828.16137469929,
+        "relative_ess": 0.9568119986136253,
+        "dataset_allocation": {
+          "pg19": {
+            "total_weight": 25919.909458581446,
+            "total_share": 0.4817247469565383,
+            "added_weight": 959.9094585814461,
+            "added_share": 0.25131988822278317
+          },
+          "retrieval": {
+            "total_weight": 7551.640138468422,
+            "total_share": 0.1403481729218058,
+            "added_weight": 2526.6401384684214,
+            "added_share": 0.6615154288795907
+          },
+          "ultrachat": {
+            "total_weight": 20334.923129002487,
+            "total_share": 0.37792708012165604,
+            "added_weight": 332.92312900248464,
+            "added_share": 0.08716468289762605
+          }
+        },
+        "context_allocation": {
+          "1024": {
+            "positions": 670,
+            "weight": 701.764015577693,
+            "total_share": 0.013042371670609596,
+            "added_weight": 31.764015577693044
+          },
+          "2048": {
+            "positions": 9325,
+            "weight": 9970.701264359308,
+            "total_share": 0.18530672536599174,
+            "added_weight": 645.7012643593083
+          },
+          "4096": {
+            "positions": 9532,
+            "weight": 10536.054197778978,
+            "total_share": 0.1958138800776206,
+            "added_weight": 1004.054197778977
+          },
+          "8192": {
+            "positions": 10458,
+            "weight": 12263.03011933389,
+            "total_share": 0.22790994276412213,
+            "added_weight": 1805.0301193338894
+          },
+          "[1025, 2048]": {
+            "positions": 6766,
+            "weight": 7003.054829719284,
+            "total_share": 0.1301526466039559,
+            "added_weight": 237.05482971928325
+          },
+          "[128, 512]": {
+            "positions": 6608,
+            "weight": 6608.0,
+            "total_share": 0.12281050336905838,
+            "added_weight": 0.0
+          },
+          "[513, 1024]": {
+            "positions": 6628,
+            "weight": 6723.868299283201,
+            "total_share": 0.12496393014864171,
+            "added_weight": 95.8682992832014
+          }
+        }
+      },
+      "M3-Random": {
+        "configuration": {
+          "mechanism": "M3-Random",
+          "alpha": 1.0,
+          "match_added_mass": false,
+          "sensitivity_alpha": 1.0
+        },
+        "cli": [
+          "--mechanism",
+          "M3-Random",
+          "--alpha",
+          "1.0"
+        ],
+        "effective_alpha": 1.0,
+        "weights_sha256": "c1a6f83012f398d52fcb5ff240ca7b767fa6e376aed1611a0f75cea4a6a5d015",
+        "total_weight": 53806.47272605235,
+        "added_weight": 3819.4727260523523,
+        "minimum_weight": 1.0,
+        "maximum_weight": 2.0,
+        "effective_sample_size": 47828.16137469929,
+        "relative_ess": 0.9568119986136253,
+        "dataset_allocation": {
+          "pg19": {
+            "total_weight": 25919.909458581446,
+            "total_share": 0.4817247469565383,
+            "added_weight": 959.9094585814462,
+            "added_share": 0.25131988822278317
+          },
+          "retrieval": {
+            "total_weight": 7551.640138468421,
+            "total_share": 0.14034817292180576,
+            "added_weight": 2526.640138468422,
+            "added_share": 0.6615154288795908
+          },
+          "ultrachat": {
+            "total_weight": 20334.923129002484,
+            "total_share": 0.377927080121656,
+            "added_weight": 332.92312900248464,
+            "added_share": 0.08716468289762605
+          }
+        },
+        "context_allocation": {
+          "1024": {
+            "positions": 670,
+            "weight": 701.764015577693,
+            "total_share": 0.013042371670609596,
+            "added_weight": 31.764015577693048
+          },
+          "2048": {
+            "positions": 9325,
+            "weight": 9970.701264359308,
+            "total_share": 0.18530672536599174,
+            "added_weight": 645.7012643593084
+          },
+          "4096": {
+            "positions": 9532,
+            "weight": 10536.054197778976,
+            "total_share": 0.19581388007762054,
+            "added_weight": 1004.054197778977
+          },
+          "8192": {
+            "positions": 10458,
+            "weight": 12263.03011933389,
+            "total_share": 0.22790994276412213,
+            "added_weight": 1805.0301193338892
+          },
+          "[1025, 2048]": {
+            "positions": 6766,
+            "weight": 7003.054829719284,
+            "total_share": 0.1301526466039559,
+            "added_weight": 237.05482971928328
+          },
+          "[128, 512]": {
+            "positions": 6608,
+            "weight": 6608.0,
+            "total_share": 0.12281050336905838,
+            "added_weight": 0.0
+          },
+          "[513, 1024]": {
+            "positions": 6628,
+            "weight": 6723.868299283201,
+            "total_share": 0.12496393014864171,
+            "added_weight": 95.8682992832014
+          }
+        }
+      },
+      "M-Entropy": {
+        "configuration": {
+          "mechanism": "M-Entropy",
+          "alpha": null,
+          "match_added_mass": true,
+          "sensitivity_alpha": 1.0
+        },
+        "cli": [
+          "--mechanism",
+          "M-Entropy",
+          "--match-added-mass",
+          "--sensitivity-alpha",
+          "1.0"
+        ],
+        "effective_alpha": 0.22939834203354584,
+        "weights_sha256": "f10511381e0a1689ae4af22e8f569cb338c3e548062d127ba95cbcd5ddb40bd3",
+        "total_weight": 53806.47272605235,
+        "added_weight": 3819.4727260523523,
+        "minimum_weight": 1.0000000000041684,
+        "maximum_weight": 1.229398342033546,
+        "effective_sample_size": 49762.94156739804,
+        "relative_ess": 0.9955176659411055,
+        "dataset_allocation": {
+          "pg19": {
+            "total_weight": 27801.890353171617,
+            "total_share": 0.5167015963808073,
+            "added_weight": 2841.8903531716155,
+            "added_share": 0.7440530557496282
+          },
+          "retrieval": {
+            "total_weight": 5029.1428223006715,
+            "total_share": 0.0934672459929831,
+            "added_weight": 4.14282230067111,
+            "added_share": 0.0010846581708551584
+          },
+          "ultrachat": {
+            "total_weight": 20975.439550580064,
+            "total_share": 0.3898311576262096,
+            "added_weight": 973.4395505800659,
+            "added_share": 0.2548622860795166
+          }
+        },
+        "context_allocation": {
+          "1024": {
+            "positions": 670,
+            "weight": 670.1358558358619,
+            "total_share": 0.012454558380880287,
+            "added_weight": 0.13585583586178984
+          },
+          "2048": {
+            "positions": 9325,
+            "weight": 10238.811612747222,
+            "total_share": 0.1902895895978279,
+            "added_weight": 913.8116127472222
+          },
+          "4096": {
+            "positions": 9532,
+            "weight": 10526.497192966292,
+            "total_share": 0.19563626195235628,
+            "added_weight": 994.4971929662909
+          },
+          "8192": {
+            "positions": 10458,
+            "weight": 11395.588513922912,
+            "total_share": 0.2117884324427259,
+            "added_weight": 937.5885139229117
+          },
+          "[1025, 2048]": {
+            "positions": 6766,
+            "weight": 7085.62298312503,
+            "total_share": 0.1316871860231468,
+            "added_weight": 319.6229831250301
+          },
+          "[128, 512]": {
+            "positions": 6608,
+            "weight": 6933.417977130296,
+            "total_share": 0.12885843702170857,
+            "added_weight": 325.4179771302962
+          },
+          "[513, 1024]": {
+            "positions": 6628,
+            "weight": 6956.398590324739,
+            "total_share": 0.12928553458135433,
+            "added_weight": 328.39859032473964
+          }
+        }
+      }
+    }
+  },
+  "input_fingerprints": {
+    "normalization.json": "c7b7a1d7436de7ba1afe868aa2eb30bea25d465048a753cbb0fe37d9d0e61148",
+    "windows.json": "819ff7c8940f1b450469779b8e0b74b1c594b99021d6d1d7d8376413bede85ff",
+    "validation.json": "36d4673b8328869bf7db156628b3e3e68006842f0361ea19dac1b45f8e9342be",
+    "primary-weights.npz": "491d80c90e261913eaea4af5778e15948184b5667dfebcac46ac39c5703a7b47",
+    "diagnostic-workload-p95.npy": "994ad46347954640133d866a6ffb3d94ef1672ed955711e48c6a46828eb4ba1f",
+    "smoke-order.json": "1c453104d07c1e320802c0c4ae1abdfe04887e247b57cf52e51c74cef2248172",
+    "random-control/weights.json": "4920d058f6d3f29e020a680b08e42cc51993b0feb6e96fc701dbb974d2590cb3"
+  }
+}

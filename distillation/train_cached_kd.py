@@ -5,6 +5,7 @@ from dataclasses import asdict, fields
 import hashlib
 from importlib.metadata import version
 import json
+import math
 from pathlib import Path
 import platform
 import random
@@ -71,11 +72,14 @@ def build_provenance(args, cohort, dataset, config, lora, pair, model, device):
              "train_cached_kd", "sensitivity_weights", "supervision_sources", "supervision_cache")
     sources = {f"distillation/{name}.py": sha256(ROOT / f"distillation/{name}.py") for name in names}
     sources["analysis/measure_sensitivity.py"] = sha256(ROOT / "analysis/measure_sensitivity.py")
+    if args.profile == "b5":
+        sources["distillation/b5a3_training.py"] = sha256(ROOT / "distillation/b5a3_training.py")
     lora_settings = {**asdict(lora), "target_modules": list(lora.target_modules)}
     return {
         "models": {key: pair[key] for key in ("draft", "target")}, "tokenizer": cohort.identity["tokenizer"],
         "profile": args.profile, "sample_ids": [row["sample_id"] for row in dataset.index],
         "cohort_sha256": sha256(args.cohort_manifest) if args.cohort_manifest else None,
+        "order_sha256": sha256(args.order_manifest) if args.order_manifest else None,
         "data_sources": cohort.sources, "dataset_manifest_sha256": json_digest(cohort.sources),
         "teacher_cache": cache_fingerprint(cohort),
         "normalization": {"sensitivity_sha256": cohort.normalization_sha256,
@@ -103,6 +107,25 @@ def cohort_samples(args, cohort):
             or frozen["b2c_statistics_sha256"] != (sha256(args.b2c_statistics) if args.b2c_statistics else None)):
         raise ValueError("Frozen cohort manifest fingerprints differ")
     return [row["sample_id"] for row in frozen["rows"]]
+
+
+def frozen_orders(path, cohort_path, dataset, config):
+    if path is None:
+        return None
+    if cohort_path is None:
+        raise ValueError("A frozen order requires the corresponding cohort manifest")
+    manifest = json_file(path)
+    ids = [row["sample_id"] for row in dataset.index]
+    expected = list(range(len(ids)))
+    orders = manifest["orders"]
+    if (manifest["cohort_sha256"] != sha256(cohort_path) or manifest["sample_ids"] != ids
+            or manifest["microbatch_size"] != config.microbatch_size
+            or manifest["accumulation_steps"] != config.accumulation_steps
+            or manifest["seed"] != config.seed or not orders
+            or any(sorted(order) != expected for order in orders)
+            or config.max_updates != len(orders) * math.ceil(len(ids) / (config.microbatch_size * config.accumulation_steps))):
+        raise ValueError("Frozen order differs from the selected cohort or the complete-pass training budget")
+    return orders
 
 
 @torch.no_grad()
@@ -150,12 +173,14 @@ def verify_reload(model, draft, pair, checkpoint, dataset, indices, live, live_l
             "argmax_exact": True, "handoff_verified_sha256": manifest["verified_adapter_sha256"]}
 
 
-def run(args):
+def run(args, checkpoint_validator=None, *, cohort=None):
     started = time.perf_counter()
     config = TrainingSettings(**{field.name: getattr(args, field.name) for field in fields(TrainingSettings)})
     stop_after = config.max_updates if args.stop_after_update is None else args.stop_after_update
     if not 0 < stop_after <= config.max_updates or args.save_every < 0:
         raise ValueError("Stop and checkpoint intervals must fit the optimizer-update budget")
+    if any(not 0 < step <= config.max_updates for step in args.save_at_update):
+        raise ValueError("Checkpoint updates must fit the training budget")
     if args.output_dir.exists():
         raise FileExistsError(f"Choose a fresh output directory: {args.output_dir}")
     device = torch.device(args.device)
@@ -173,10 +198,14 @@ def run(args):
     if device.type == "cuda":
         torch.cuda.manual_seed(config.seed)
 
-    cohort = CachedKDCohort.from_profile(args.raw_dir, args.profile, args.b2c_statistics)
+    if cohort is None:
+        if args.profile == "b5":
+            raise ValueError("Run the frozen B5 plan through distillation.b5a3_training")
+        cohort = CachedKDCohort.from_profile(args.raw_dir, args.profile, args.b2c_statistics)
     dataset = cohort.dataset(WeightConfig(args.mechanism, args.alpha, args.match_added_mass, args.sensitivity_alpha),
                              cohort_samples(args, cohort))
     indices = list(range(len(dataset)))
+    orders = frozen_orders(args.order_manifest, args.cohort_manifest, dataset, config)
     diagnostic_ids = set(args.diagnostic_sample_id or ())
     diagnostic_indices = [i for i, row in enumerate(dataset.index) if row["sample_id"] in diagnostic_ids]
     if len(diagnostic_indices) != len(diagnostic_ids) or args.verify_reload and not diagnostic_indices:
@@ -187,6 +216,8 @@ def run(args):
     if args.initial_adapter:
         restore_initial_adapter(model, args.initial_adapter)
     provenance = build_provenance(args, cohort, dataset, config, lora, pair, model, device)
+    if args.expected_initialization_id and provenance["initialization_id"] != args.expected_initialization_id:
+        raise ValueError("Initial adapter does not match the frozen tensor fingerprint")
     model.to(device)
     trainable = sum(parameter.numel() for parameter in trainable_parameters(model).values())
     frozen = sum(parameter.numel() for parameter in model.parameters() if not parameter.requires_grad)
@@ -194,6 +225,8 @@ def run(args):
     state = restore_checkpoint(args.resume, model, optimizer, scheduler, provenance) if args.resume else TrainingState()
     if stop_after <= state.updates:
         raise ValueError("Resume requires a stop update beyond the checkpoint cursor")
+    if orders is not None and not 0 <= state.epoch < len(orders):
+        raise ValueError("Checkpoint cursor is outside the frozen training order")
     args.output_dir.mkdir(parents=True, exist_ok=False)
     write_json(args.output_dir / "run.json", provenance)
 
@@ -207,20 +240,28 @@ def run(args):
     initial_adapter = initialization_id(model)
     frozen_versions = [parameter._version for parameter in model.parameters() if not parameter.requires_grad]
     initial_diagnostic = diagnostic(model, dataset, diagnostic_indices)[0] if diagnostic_indices else None
+
+    def frozen_unchanged():
+        return frozen_versions == [parameter._version for parameter in model.parameters() if not parameter.requires_grad]
+
     with (args.output_dir / "metrics.jsonl").open("x", encoding="utf-8", buffering=1) as stream:
         def log(event):
             stream.write(json.dumps(event, allow_nan=False) + "\n")
 
         def on_update(current):
-            if current.updates == stop_after or args.save_every and current.updates % args.save_every == 0:
-                save_checkpoint(args.output_dir / f"step-{current.updates:06d}", model, optimizer, scheduler,
-                                current, provenance)
+            if (current.updates == stop_after or current.updates in args.save_at_update
+                    or args.save_every and current.updates % args.save_every == 0):
+                if not frozen_unchanged():
+                    raise ValueError("Frozen student parameters were modified during training")
+                checkpoint = args.output_dir / f"step-{current.updates:06d}"
+                save_checkpoint(checkpoint, model, optimizer, scheduler, current, provenance)
+                if checkpoint_validator is not None:
+                    checkpoint_validator(checkpoint, current, provenance)
 
         train(model, dataset, indices, config, optimizer, scheduler, state, log=log, on_update=on_update,
-              stop_after=stop_after)
+              stop_after=stop_after, orders=orders)
 
-    frozen_unchanged = frozen_versions == [parameter._version for parameter in model.parameters() if not parameter.requires_grad]
-    if not frozen_unchanged:
+    if not frozen_unchanged():
         raise ValueError("Frozen student parameters were modified during training")
     final_adapter = initialization_id(model)
     final_diagnostic, logits = diagnostic(model, dataset, diagnostic_indices, args.verify_reload) if diagnostic_indices else (None, [])
@@ -229,7 +270,7 @@ def run(args):
                            logits, device) if args.verify_reload else None
     checkpoint_bytes = sum(p.stat().st_size for p in checkpoint.iterdir() if p.is_file())
     summary = {**asdict(state), **ratios(state), "projection_validation": projection,
-               "trainable_parameters": trainable, "frozen_parameters": frozen, "frozen_unchanged": frozen_unchanged,
+               "trainable_parameters": trainable, "frozen_parameters": frozen, "frozen_unchanged": True,
                "adapter_changed": final_adapter != initial_adapter, "final_adapter_sha256": final_adapter,
                "initial_diagnostic": initial_diagnostic, "final_diagnostic": final_diagnostic, "reload_validation": reload,
                "elapsed_seconds": time.perf_counter() - started, "final_checkpoint_bytes": checkpoint_bytes}
@@ -238,15 +279,17 @@ def run(args):
           f"supervised={state.supervised_tokens} weighted_kl={summary['weighted_kd']:.6f}", flush=True)
 
 
-def main():
+def training_parser():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--raw-dir", type=Path, default=Path("results/raw"))
-    parser.add_argument("--profile", choices=("pilot", "smoke"), required=True)
+    parser.add_argument("--profile", choices=("pilot", "smoke", "b5"), required=True)
     parser.add_argument("--b2c-statistics", type=Path)
     cohort_options = parser.add_mutually_exclusive_group()
     cohort_options.add_argument("--sample-id", action="append")
     cohort_options.add_argument("--cohort-manifest", type=Path)
     parser.add_argument("--initial-adapter", type=Path)
+    parser.add_argument("--expected-initialization-id")
+    parser.add_argument("--order-manifest", type=Path)
     parser.add_argument("--diagnostic-sample-id", action="append")
     parser.add_argument("--mechanism", choices=MECHANISMS, default="M2")
     parser.add_argument("--alpha", type=float)
@@ -258,10 +301,12 @@ def main():
     parser.add_argument("--resume", type=Path)
     parser.add_argument("--stop-after-update", type=int)
     parser.add_argument("--save-every", type=int, default=0)
+    parser.add_argument("--save-at-update", type=int, action="append", default=[])
     parser.add_argument("--verify-projection", action="store_true")
     parser.add_argument("--verify-reload", action="store_true")
     parser.add_argument("--deterministic", action="store_true")
     parser.add_argument("--trace-updates", action="store_true")
+    parser.add_argument("--profile-compute", action="store_true")
     parser.add_argument("--rank", type=int, default=LoRASettings.rank)
     parser.add_argument("--lora-alpha", type=int, default=LoRASettings.alpha)
     parser.add_argument("--lora-dropout", type=float, default=LoRASettings.dropout)
@@ -274,7 +319,11 @@ def main():
                  "learning_rate", "weight_decay", "gradient_clip"):
         default = getattr(TrainingSettings, name)
         parser.add_argument("--" + name.replace("_", "-"), type=type(default), default=default)
-    run(parser.parse_args())
+    return parser
+
+
+def main():
+    run(training_parser().parse_args())
 
 
 if __name__ == "__main__":

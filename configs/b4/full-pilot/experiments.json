@@ -1,0 +1,1130 @@
+{
+  "status": "prepared_only",
+  "models": {
+    "context_limit": 8192,
+    "target": {
+      "id": "Qwen/Qwen2.5-3B-Instruct",
+      "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+    },
+    "draft": {
+      "id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+    }
+  },
+  "precision": "float32",
+  "optimizer": "AdamW",
+  "deterministic": true,
+  "training": {
+    "max_updates": 60,
+    "microbatch_size": 1,
+    "accumulation_steps": 10,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.01,
+    "gradient_clip": 1.0,
+    "scheduler": "constant",
+    "warmup_updates": 0,
+    "seed": 42,
+    "gradient_checkpointing": true,
+    "selective": true,
+    "trace_updates": false,
+    "profile_compute": false
+  },
+  "lora": {
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0.0,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ]
+  },
+  "normalization": {
+    "method": "global_linear_p95",
+    "sensitivity_sha256": "e5765e20b0c66062cc075cdfbdcd248cdd5d84dd9dca7f3476f76b9fde16e195",
+    "sensitivity_p95": 0.5254818975925428,
+    "mismatch_p95": 1.9675238728523252,
+    "teacher_entropy_p95": 4.509000778198241,
+    "epsilon": 1e-06,
+    "fit_split": "train",
+    "positions": 7443,
+    "random_seed": 42
+  },
+  "order_sha256": "d91d2488d92be424e05bac9ab947b2aee48492a8d0719e90c36c63f46c937169",
+  "cohort_sha256": "6940e7a43b1cbba508852ffc82529ad898b7c16fc5a6a76794107bebbf251d05",
+  "initial_adapter": {
+    "path": "checkpoints/b3c-validation/initial.safetensors",
+    "sha256": "bb8888d77977402ab1f6d0d1c855eaa9841acae570c3fe8c9d398a73a52d13bc",
+    "tensor_sha256": "da5f38c15cf63471c37e82583ce15e00a0b810a234825e54b16af718007526a0"
+  },
+  "scheduled_checkpoints": {
+    "1": {
+      "updates": 12,
+      "examples": 117,
+      "processed_input_tokens": 518482,
+      "supervised_positions": 7443
+    },
+    "3": {
+      "updates": 36,
+      "examples": 351,
+      "processed_input_tokens": 1555446,
+      "supervised_positions": 22329
+    },
+    "5": {
+      "updates": 60,
+      "examples": 585,
+      "processed_input_tokens": 2592410,
+      "supervised_positions": 37215
+    }
+  },
+  "primary_alpha": 1.0,
+  "conservative_alpha": 0.5,
+  "M0": {
+    "evaluation_only": true,
+    "model": {
+      "id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+    }
+  },
+  "weightings": {
+    "1.0": {
+      "M2": {
+        "configuration": {
+          "mechanism": "M2",
+          "alpha": null,
+          "match_added_mass": false,
+          "sensitivity_alpha": 1.0
+        },
+        "cli": [
+          "--mechanism",
+          "M2"
+        ],
+        "effective_alpha": 0.0,
+        "weights_sha256": "356b24f2dfbf6299c25be2b985f91bb442fd613c25a642408e3570cc8857dbb7",
+        "total_weight": 7443.0,
+        "added_weight": 0.0,
+        "minimum_weight": 1.0,
+        "maximum_weight": 1.0,
+        "effective_sample_size": 7443.0,
+        "relative_ess": 1.0,
+        "dataset_allocation": {
+          "pg19": {
+            "total_weight": 3200.0,
+            "total_share": 0.4299341663307806,
+            "added_weight": 0.0,
+            "added_share": null
+          },
+          "retrieval": {
+            "total_weight": 510.0,
+            "total_share": 0.06852075775896815,
+            "added_weight": 0.0,
+            "added_share": null
+          },
+          "ultrachat": {
+            "total_weight": 3733.0,
+            "total_share": 0.5015450759102512,
+            "added_weight": 0.0,
+            "added_share": null
+          }
+        },
+        "context_allocation": {
+          "1024": {
+            "positions": 68,
+            "weight": 68.0,
+            "total_share": 0.009136101034529089,
+            "added_weight": 0.0
+          },
+          "2048": {
+            "positions": 742,
+            "weight": 742.0,
+            "total_share": 0.09969098481794975,
+            "added_weight": 0.0
+          },
+          "4096": {
+            "positions": 1544,
+            "weight": 1544.0,
+            "total_share": 0.20744323525460165,
+            "added_weight": 0.0
+          },
+          "8192": {
+            "positions": 1356,
+            "weight": 1356.0,
+            "total_share": 0.18218460298266828,
+            "added_weight": 0.0
+          },
+          "[1025, 2048]": {
+            "positions": 1349,
+            "weight": 1349.0,
+            "total_share": 0.1812441219938197,
+            "added_weight": 0.0
+          },
+          "[128, 512]": {
+            "positions": 1034,
+            "weight": 1034.0,
+            "total_share": 0.13892247749563347,
+            "added_weight": 0.0
+          },
+          "[513, 1024]": {
+            "positions": 1350,
+            "weight": 1350.0,
+            "total_share": 0.18137847642079807,
+            "added_weight": 0.0
+          }
+        }
+      },
+      "M3": {
+        "configuration": {
+          "mechanism": "M3",
+          "alpha": 1.0,
+          "match_added_mass": false,
+          "sensitivity_alpha": 1.0
+        },
+        "cli": [
+          "--mechanism",
+          "M3",
+          "--alpha",
+          "1.0"
+        ],
+        "effective_alpha": 1.0,
+        "weights_sha256": "4e8a121721b228898efa48972eaff0f1e22409f0fdd9d592d8a2defd50024f8c",
+        "total_weight": 8310.501162514956,
+        "added_weight": 867.5011625149557,
+        "minimum_weight": 1.0,
+        "maximum_weight": 2.0,
+        "effective_sample_size": 7128.014241552688,
+        "relative_ess": 0.9576802689174645,
+        "dataset_allocation": {
+          "pg19": {
+            "total_weight": 3631.4204523487388,
+            "total_share": 0.43696768478037057,
+            "added_weight": 431.4204523487389,
+            "added_share": 0.4973139760389672
+          },
+          "retrieval": {
+            "total_weight": 774.0605437434671,
+            "total_share": 0.09314246260320813,
+            "added_weight": 264.06054374346706,
+            "added_share": 0.3043921497210843
+          },
+          "ultrachat": {
+            "total_weight": 3905.0201664227498,
+            "total_share": 0.4698898526164212,
+            "added_weight": 172.02016642274975,
+            "added_share": 0.19829387423994851
+          }
+        },
+        "context_allocation": {
+          "1024": {
+            "positions": 68,
+            "weight": 75.47470958068972,
+            "total_share": 0.009081848146670528,
+            "added_weight": 7.474709580689711
+          },
+          "2048": {
+            "positions": 742,
+            "weight": 833.825470560967,
+            "total_share": 0.10033395751413762,
+            "added_weight": 91.82547056096702
+          },
+          "4096": {
+            "positions": 1544,
+            "weight": 1825.9631081984548,
+            "total_share": 0.21971756847042842,
+            "added_weight": 281.96310819845473
+          },
+          "8192": {
+            "positions": 1356,
+            "weight": 1670.2177077520946,
+            "total_share": 0.2009767732523422,
+            "added_weight": 314.21770775209444
+          },
+          "[1025, 2048]": {
+            "positions": 1349,
+            "weight": 1458.2161392735934,
+            "total_share": 0.17546669096816567,
+            "added_weight": 109.21613927359337
+          },
+          "[128, 512]": {
+            "positions": 1034,
+            "weight": 1034.0,
+            "total_share": 0.12442089589782175,
+            "added_weight": 0.0
+          },
+          "[513, 1024]": {
+            "positions": 1350,
+            "weight": 1412.8040271491564,
+            "total_share": 0.17000226575043376,
+            "added_weight": 62.80402714915637
+          }
+        }
+      },
+      "M3-Random": {
+        "configuration": {
+          "mechanism": "M3-Random",
+          "alpha": 1.0,
+          "match_added_mass": false,
+          "sensitivity_alpha": 1.0
+        },
+        "cli": [
+          "--mechanism",
+          "M3-Random",
+          "--alpha",
+          "1.0"
+        ],
+        "effective_alpha": 1.0,
+        "weights_sha256": "476436b7bca5e449567b61677459b62d01edf5c9f4af0ae6754f7e0d19a86927",
+        "total_weight": 8310.501162514956,
+        "added_weight": 867.5011625149556,
+        "minimum_weight": 1.0,
+        "maximum_weight": 2.0,
+        "effective_sample_size": 7128.014241552688,
+        "relative_ess": 0.9576802689174645,
+        "dataset_allocation": {
+          "pg19": {
+            "total_weight": 3631.4204523487388,
+            "total_share": 0.43696768478037057,
+            "added_weight": 431.4204523487389,
+            "added_share": 0.49731397603896726
+          },
+          "retrieval": {
+            "total_weight": 774.060543743467,
+            "total_share": 0.09314246260320812,
+            "added_weight": 264.06054374346706,
+            "added_share": 0.3043921497210843
+          },
+          "ultrachat": {
+            "total_weight": 3905.0201664227498,
+            "total_share": 0.4698898526164212,
+            "added_weight": 172.02016642274975,
+            "added_share": 0.19829387423994854
+          }
+        },
+        "context_allocation": {
+          "1024": {
+            "positions": 68,
+            "weight": 75.4747095806897,
+            "total_share": 0.009081848146670526,
+            "added_weight": 7.47470958068971
+          },
+          "2048": {
+            "positions": 742,
+            "weight": 833.825470560967,
+            "total_share": 0.10033395751413762,
+            "added_weight": 91.825470560967
+          },
+          "4096": {
+            "positions": 1544,
+            "weight": 1825.9631081984548,
+            "total_share": 0.21971756847042842,
+            "added_weight": 281.9631081984548
+          },
+          "8192": {
+            "positions": 1356,
+            "weight": 1670.2177077520942,
+            "total_share": 0.20097677325234214,
+            "added_weight": 314.21770775209444
+          },
+          "[1025, 2048]": {
+            "positions": 1349,
+            "weight": 1458.2161392735934,
+            "total_share": 0.17546669096816567,
+            "added_weight": 109.21613927359337
+          },
+          "[128, 512]": {
+            "positions": 1034,
+            "weight": 1034.0,
+            "total_share": 0.12442089589782175,
+            "added_weight": 0.0
+          },
+          "[513, 1024]": {
+            "positions": 1350,
+            "weight": 1412.8040271491564,
+            "total_share": 0.17000226575043376,
+            "added_weight": 62.80402714915637
+          }
+        }
+      },
+      "M4": {
+        "configuration": {
+          "mechanism": "M4",
+          "alpha": null,
+          "match_added_mass": true,
+          "sensitivity_alpha": 1.0
+        },
+        "cli": [
+          "--mechanism",
+          "M4",
+          "--match-added-mass",
+          "--sensitivity-alpha",
+          "1.0"
+        ],
+        "effective_alpha": 0.43193404186179013,
+        "weights_sha256": "95ad0aef21c541b814ec50626fd4d36b51eb4abeed7e9f524a461d9677f098b2",
+        "total_weight": 8310.501162514955,
+        "added_weight": 867.5011625149557,
+        "minimum_weight": 1.000000124668867,
+        "maximum_weight": 1.43193404186179,
+        "effective_sample_size": 7356.456715023092,
+        "relative_ess": 0.9883725265381019,
+        "dataset_allocation": {
+          "pg19": {
+            "total_weight": 3607.9354770527307,
+            "total_share": 0.4341417450642512,
+            "added_weight": 407.9354770527309,
+            "added_share": 0.4702419946851634
+          },
+          "retrieval": {
+            "total_weight": 545.5820923529034,
+            "total_share": 0.06564972216282047,
+            "added_weight": 35.582092352903416,
+            "added_share": 0.04101676619054673
+          },
+          "ultrachat": {
+            "total_weight": 4156.983593109322,
+            "total_share": 0.5002085327729285,
+            "added_weight": 423.9835931093213,
+            "added_share": 0.48874123912428974
+          }
+        },
+        "context_allocation": {
+          "1024": {
+            "positions": 68,
+            "weight": 72.54268509422585,
+            "total_share": 0.008729038559242883,
+            "added_weight": 4.542685094225847
+          },
+          "2048": {
+            "positions": 742,
+            "weight": 821.6588853223742,
+            "total_share": 0.09886995612593366,
+            "added_weight": 79.6588853223742
+          },
+          "4096": {
+            "positions": 1544,
+            "weight": 1739.1019761884481,
+            "total_share": 0.20926559568185593,
+            "added_weight": 195.1019761884482
+          },
+          "8192": {
+            "positions": 1356,
+            "weight": 1520.214022800586,
+            "total_share": 0.18292687686003922,
+            "added_weight": 164.2140228005861
+          },
+          "[1025, 2048]": {
+            "positions": 1349,
+            "weight": 1484.684286553436,
+            "total_share": 0.17865159483403953,
+            "added_weight": 135.68428655343618
+          },
+          "[128, 512]": {
+            "positions": 1034,
+            "weight": 1162.0594794672475,
+            "total_share": 0.13983025292250614,
+            "added_weight": 128.05947946724757
+          },
+          "[513, 1024]": {
+            "positions": 1350,
+            "weight": 1510.2398270886374,
+            "total_share": 0.1817266850163827,
+            "added_weight": 160.23982708863758
+          }
+        }
+      },
+      "M5": {
+        "configuration": {
+          "mechanism": "M5",
+          "alpha": null,
+          "match_added_mass": true,
+          "sensitivity_alpha": 1.0
+        },
+        "cli": [
+          "--mechanism",
+          "M5",
+          "--match-added-mass",
+          "--sensitivity-alpha",
+          "1.0"
+        ],
+        "effective_alpha": 3.0678283251004945,
+        "weights_sha256": "f6df32a72215e7a5be1345385e37ee755dbe9033bccad5409b7d1d215b3ef013",
+        "total_weight": 8310.501162514956,
+        "added_weight": 867.5011625149557,
+        "minimum_weight": 1.0,
+        "maximum_weight": 4.0678283251004945,
+        "effective_sample_size": 6752.121952661296,
+        "relative_ess": 0.907177475837874,
+        "dataset_allocation": {
+          "pg19": {
+            "total_weight": 3692.0227339372623,
+            "total_share": 0.44425993832843264,
+            "added_weight": 492.0227339372624,
+            "added_share": 0.5671724202776269
+          },
+          "retrieval": {
+            "total_weight": 672.9272543604767,
+            "total_share": 0.08097312559148151,
+            "added_weight": 162.92725436047664,
+            "added_share": 0.18781214527498433
+          },
+          "ultrachat": {
+            "total_weight": 3945.5511742172166,
+            "total_share": 0.47476693608008574,
+            "added_weight": 212.55117421721664,
+            "added_share": 0.2450154344473887
+          }
+        },
+        "context_allocation": {
+          "1024": {
+            "positions": 68,
+            "weight": 74.89065268046176,
+            "total_share": 0.009011568762935839,
+            "added_weight": 6.89065268046176
+          },
+          "2048": {
+            "positions": 742,
+            "weight": 820.3811533014156,
+            "total_share": 0.09871620703235046,
+            "added_weight": 78.38115330141562
+          },
+          "4096": {
+            "positions": 1544,
+            "weight": 1822.7002580844305,
+            "total_share": 0.21932495073893207,
+            "added_weight": 278.7002580844305
+          },
+          "8192": {
+            "positions": 1356,
+            "weight": 1646.9779242314312,
+            "total_share": 0.1981803373856958,
+            "added_weight": 290.97792423143113
+          },
+          "[1025, 2048]": {
+            "positions": 1349,
+            "weight": 1476.6973495779257,
+            "total_share": 0.17769052921124215,
+            "added_weight": 127.69734957792573
+          },
+          "[128, 512]": {
+            "positions": 1034,
+            "weight": 1034.0,
+            "total_share": 0.12442089589782175,
+            "added_weight": 0.0
+          },
+          "[513, 1024]": {
+            "positions": 1350,
+            "weight": 1434.853824639291,
+            "total_share": 0.17265551097102186,
+            "added_weight": 84.8538246392909
+          }
+        }
+      },
+      "M-Entropy": {
+        "configuration": {
+          "mechanism": "M-Entropy",
+          "alpha": null,
+          "match_added_mass": true,
+          "sensitivity_alpha": 1.0
+        },
+        "cli": [
+          "--mechanism",
+          "M-Entropy",
+          "--match-added-mass",
+          "--sensitivity-alpha",
+          "1.0"
+        ],
+        "effective_alpha": 0.3436655223414846,
+        "weights_sha256": "8e2ad8b4dd55b3f177e324f248c84fa41f731710172dc090a21d7fa982c327a5",
+        "total_weight": 8310.501162514956,
+        "added_weight": 867.5011625149557,
+        "minimum_weight": 1.0000000000783777,
+        "maximum_weight": 1.3436655223414846,
+        "effective_sample_size": 7378.168612468645,
+        "relative_ess": 0.9912896160780122,
+        "dataset_allocation": {
+          "pg19": {
+            "total_weight": 3780.324576621325,
+            "total_share": 0.4548852713808307,
+            "added_weight": 580.3245766213247,
+            "added_share": 0.6689611515204396
+          },
+          "retrieval": {
+            "total_weight": 510.40100350362997,
+            "total_share": 0.06141639276892543,
+            "added_weight": 0.401003503629926,
+            "added_share": 0.0004622512579319024
+          },
+          "ultrachat": {
+            "total_weight": 4019.775582390001,
+            "total_share": 0.4836983358502438,
+            "added_weight": 286.7755823900011,
+            "added_share": 0.33057659722162863
+          }
+        },
+        "context_allocation": {
+          "1024": {
+            "positions": 68,
+            "weight": 68.00754369459378,
+            "total_share": 0.008183326416142762,
+            "added_weight": 0.007543694593775685
+          },
+          "2048": {
+            "positions": 742,
+            "weight": 852.2344291336619,
+            "total_share": 0.10254910172899313,
+            "added_weight": 110.23442913366189
+          },
+          "4096": {
+            "positions": 1544,
+            "weight": 1802.6325126846034,
+            "total_share": 0.21691020522510626,
+            "added_weight": 258.63251268460334
+          },
+          "8192": {
+            "positions": 1356,
+            "weight": 1567.8510946120957,
+            "total_share": 0.18865903077951396,
+            "added_weight": 211.85109461209558
+          },
+          "[1025, 2048]": {
+            "positions": 1349,
+            "weight": 1438.4257132065422,
+            "total_share": 0.17308531520272843,
+            "added_weight": 89.4257132065423
+          },
+          "[128, 512]": {
+            "positions": 1034,
+            "weight": 1117.1595317174706,
+            "total_share": 0.1344274562834417,
+            "added_weight": 83.15953171747068
+          },
+          "[513, 1024]": {
+            "positions": 1350,
+            "weight": 1464.1903374659883,
+            "total_share": 0.1761855643640737,
+            "added_weight": 114.19033746598811
+          }
+        }
+      }
+    },
+    "0.5": {
+      "M2": {
+        "configuration": {
+          "mechanism": "M2",
+          "alpha": null,
+          "match_added_mass": false,
+          "sensitivity_alpha": 0.5
+        },
+        "cli": [
+          "--mechanism",
+          "M2"
+        ],
+        "effective_alpha": 0.0,
+        "weights_sha256": "356b24f2dfbf6299c25be2b985f91bb442fd613c25a642408e3570cc8857dbb7",
+        "total_weight": 7443.0,
+        "added_weight": 0.0,
+        "minimum_weight": 1.0,
+        "maximum_weight": 1.0,
+        "effective_sample_size": 7443.0,
+        "relative_ess": 1.0,
+        "dataset_allocation": {
+          "pg19": {
+            "total_weight": 3200.0,
+            "total_share": 0.4299341663307806,
+            "added_weight": 0.0,
+            "added_share": null
+          },
+          "retrieval": {
+            "total_weight": 510.0,
+            "total_share": 0.06852075775896815,
+            "added_weight": 0.0,
+            "added_share": null
+          },
+          "ultrachat": {
+            "total_weight": 3733.0,
+            "total_share": 0.5015450759102512,
+            "added_weight": 0.0,
+            "added_share": null
+          }
+        },
+        "context_allocation": {
+          "1024": {
+            "positions": 68,
+            "weight": 68.0,
+            "total_share": 0.009136101034529089,
+            "added_weight": 0.0
+          },
+          "2048": {
+            "positions": 742,
+            "weight": 742.0,
+            "total_share": 0.09969098481794975,
+            "added_weight": 0.0
+          },
+          "4096": {
+            "positions": 1544,
+            "weight": 1544.0,
+            "total_share": 0.20744323525460165,
+            "added_weight": 0.0
+          },
+          "8192": {
+            "positions": 1356,
+            "weight": 1356.0,
+            "total_share": 0.18218460298266828,
+            "added_weight": 0.0
+          },
+          "[1025, 2048]": {
+            "positions": 1349,
+            "weight": 1349.0,
+            "total_share": 0.1812441219938197,
+            "added_weight": 0.0
+          },
+          "[128, 512]": {
+            "positions": 1034,
+            "weight": 1034.0,
+            "total_share": 0.13892247749563347,
+            "added_weight": 0.0
+          },
+          "[513, 1024]": {
+            "positions": 1350,
+            "weight": 1350.0,
+            "total_share": 0.18137847642079807,
+            "added_weight": 0.0
+          }
+        }
+      },
+      "M3": {
+        "configuration": {
+          "mechanism": "M3",
+          "alpha": 0.5,
+          "match_added_mass": false,
+          "sensitivity_alpha": 0.5
+        },
+        "cli": [
+          "--mechanism",
+          "M3",
+          "--alpha",
+          "0.5"
+        ],
+        "effective_alpha": 0.5,
+        "weights_sha256": "b49e59dd28111f32eef62d5d05c5559a4a81abd632199b102945ae735fd1d166",
+        "total_weight": 7876.750581257478,
+        "added_weight": 433.75058125747785,
+        "minimum_weight": 1.0,
+        "maximum_weight": 1.5,
+        "effective_sample_size": 7352.580438908382,
+        "relative_ess": 0.9878517316819001,
+        "dataset_allocation": {
+          "pg19": {
+            "total_weight": 3415.7102261743694,
+            "total_share": 0.4336445836309661,
+            "added_weight": 215.71022617436944,
+            "added_share": 0.4973139760389672
+          },
+          "retrieval": {
+            "total_weight": 642.0302718717335,
+            "total_share": 0.08150953432490649,
+            "added_weight": 132.03027187173353,
+            "added_share": 0.3043921497210843
+          },
+          "ultrachat": {
+            "total_weight": 3819.010083211375,
+            "total_share": 0.4848458820441274,
+            "added_weight": 86.01008321137485,
+            "added_share": 0.19829387423994843
+          }
+        },
+        "context_allocation": {
+          "1024": {
+            "positions": 68,
+            "weight": 71.73735479034485,
+            "total_share": 0.00910748081334986,
+            "added_weight": 3.7373547903448556
+          },
+          "2048": {
+            "positions": 742,
+            "weight": 787.9127352804835,
+            "total_share": 0.10003017451832247,
+            "added_weight": 45.91273528048352
+          },
+          "4096": {
+            "positions": 1544,
+            "weight": 1684.9815540992272,
+            "total_share": 0.2139183584292483,
+            "added_weight": 140.9815540992274
+          },
+          "8192": {
+            "positions": 1356,
+            "weight": 1513.108853876047,
+            "total_share": 0.1920981041949519,
+            "added_weight": 157.10885387604722
+          },
+          "[1025, 2048]": {
+            "positions": 1349,
+            "weight": 1403.6080696367967,
+            "total_share": 0.1781963330128347,
+            "added_weight": 54.608069636796685
+          },
+          "[128, 512]": {
+            "positions": 1034,
+            "weight": 1034.0,
+            "total_share": 0.13127240596653852,
+            "added_weight": 0.0
+          },
+          "[513, 1024]": {
+            "positions": 1350,
+            "weight": 1381.4020135745782,
+            "total_share": 0.17537714306475416,
+            "added_weight": 31.40201357457818
+          }
+        }
+      },
+      "M3-Random": {
+        "configuration": {
+          "mechanism": "M3-Random",
+          "alpha": 0.5,
+          "match_added_mass": false,
+          "sensitivity_alpha": 0.5
+        },
+        "cli": [
+          "--mechanism",
+          "M3-Random",
+          "--alpha",
+          "0.5"
+        ],
+        "effective_alpha": 0.5,
+        "weights_sha256": "20bbf1b82861f1c2dc068ba2f8afd5748e665ccfccd553e1921b0262211fcca5",
+        "total_weight": 7876.750581257477,
+        "added_weight": 433.75058125747785,
+        "minimum_weight": 1.0,
+        "maximum_weight": 1.5,
+        "effective_sample_size": 7352.580438908381,
+        "relative_ess": 0.9878517316819,
+        "dataset_allocation": {
+          "pg19": {
+            "total_weight": 3415.7102261743694,
+            "total_share": 0.43364458363096614,
+            "added_weight": 215.71022617436944,
+            "added_share": 0.4973139760389672
+          },
+          "retrieval": {
+            "total_weight": 642.0302718717335,
+            "total_share": 0.08150953432490649,
+            "added_weight": 132.03027187173353,
+            "added_share": 0.3043921497210843
+          },
+          "ultrachat": {
+            "total_weight": 3819.010083211375,
+            "total_share": 0.48484588204412743,
+            "added_weight": 86.01008321137488,
+            "added_share": 0.19829387423994851
+          }
+        },
+        "context_allocation": {
+          "1024": {
+            "positions": 68,
+            "weight": 71.73735479034485,
+            "total_share": 0.009107480813349863,
+            "added_weight": 3.7373547903448556
+          },
+          "2048": {
+            "positions": 742,
+            "weight": 787.9127352804835,
+            "total_share": 0.10003017451832248,
+            "added_weight": 45.91273528048351
+          },
+          "4096": {
+            "positions": 1544,
+            "weight": 1684.9815540992274,
+            "total_share": 0.21391835842924836,
+            "added_weight": 140.9815540992274
+          },
+          "8192": {
+            "positions": 1356,
+            "weight": 1513.1088538760473,
+            "total_share": 0.19209810419495196,
+            "added_weight": 157.1088538760472
+          },
+          "[1025, 2048]": {
+            "positions": 1349,
+            "weight": 1403.6080696367967,
+            "total_share": 0.1781963330128347,
+            "added_weight": 54.608069636796685
+          },
+          "[128, 512]": {
+            "positions": 1034,
+            "weight": 1034.0,
+            "total_share": 0.13127240596653855,
+            "added_weight": 0.0
+          },
+          "[513, 1024]": {
+            "positions": 1350,
+            "weight": 1381.4020135745782,
+            "total_share": 0.17537714306475416,
+            "added_weight": 31.40201357457818
+          }
+        }
+      },
+      "M4": {
+        "configuration": {
+          "mechanism": "M4",
+          "alpha": null,
+          "match_added_mass": true,
+          "sensitivity_alpha": 0.5
+        },
+        "cli": [
+          "--mechanism",
+          "M4",
+          "--match-added-mass",
+          "--sensitivity-alpha",
+          "0.5"
+        ],
+        "effective_alpha": 0.21596702093089507,
+        "weights_sha256": "82a91115d4bb076839d2472a276e76a7e56cdb92903a4917dbd858bf4f4760db",
+        "total_weight": 7876.750581257477,
+        "added_weight": 433.75058125747785,
+        "minimum_weight": 1.0000000623344336,
+        "maximum_weight": 1.215967020930895,
+        "effective_sample_size": 7418.71190523407,
+        "relative_ess": 0.9967367869453272,
+        "dataset_allocation": {
+          "pg19": {
+            "total_weight": 3403.967738526366,
+            "total_share": 0.4321538054824306,
+            "added_weight": 203.96773852636545,
+            "added_share": 0.4702419946851634
+          },
+          "retrieval": {
+            "total_weight": 527.7910461764517,
+            "total_share": 0.0670061900185486,
+            "added_weight": 17.791046176451708,
+            "added_share": 0.04101676619054673
+          },
+          "ultrachat": {
+            "total_weight": 3944.991796554661,
+            "total_share": 0.500840004499021,
+            "added_weight": 211.99179655466065,
+            "added_share": 0.48874123912428974
+          }
+        },
+        "context_allocation": {
+          "1024": {
+            "positions": 68,
+            "weight": 70.27134254711294,
+            "total_share": 0.00892136190199062,
+            "added_weight": 2.2713425471129236
+          },
+          "2048": {
+            "positions": 742,
+            "weight": 781.8294426611872,
+            "total_share": 0.09925786459730361,
+            "added_weight": 39.8294426611871
+          },
+          "4096": {
+            "positions": 1544,
+            "weight": 1641.550988094224,
+            "total_share": 0.20840459160916583,
+            "added_weight": 97.5509880942241
+          },
+          "8192": {
+            "positions": 1356,
+            "weight": 1438.1070114002932,
+            "total_share": 0.1825761773925191,
+            "added_weight": 82.10701140029305
+          },
+          "[1025, 2048]": {
+            "positions": 1349,
+            "weight": 1416.8421432767182,
+            "total_share": 0.17987647681114305,
+            "added_weight": 67.8421432767181
+          },
+          "[128, 512]": {
+            "positions": 1034,
+            "weight": 1098.0297397336237,
+            "total_share": 0.13940135953350571,
+            "added_weight": 64.02973973362379
+          },
+          "[513, 1024]": {
+            "positions": 1350,
+            "weight": 1430.119913544319,
+            "total_share": 0.18156216815437218,
+            "added_weight": 80.11991354431879
+          }
+        }
+      },
+      "M5": {
+        "configuration": {
+          "mechanism": "M5",
+          "alpha": null,
+          "match_added_mass": true,
+          "sensitivity_alpha": 0.5
+        },
+        "cli": [
+          "--mechanism",
+          "M5",
+          "--match-added-mass",
+          "--sensitivity-alpha",
+          "0.5"
+        ],
+        "effective_alpha": 1.5339141625502473,
+        "weights_sha256": "f5208e4674dc54d8c6cbf9e624012b2066bd63b4a35a111d69d3ce9209d760b8",
+        "total_weight": 7876.750581257478,
+        "added_weight": 433.75058125747785,
+        "minimum_weight": 1.0,
+        "maximum_weight": 2.5339141625502473,
+        "effective_sample_size": 7236.929553948107,
+        "relative_ess": 0.972313523303521,
+        "dataset_allocation": {
+          "pg19": {
+            "total_weight": 3446.0113669686316,
+            "total_share": 0.4374914923887936,
+            "added_weight": 246.0113669686312,
+            "added_share": 0.5671724202776269
+          },
+          "retrieval": {
+            "total_weight": 591.4636271802383,
+            "total_share": 0.07508980017567275,
+            "added_weight": 81.4636271802383,
+            "added_share": 0.18781214527498427
+          },
+          "ultrachat": {
+            "total_weight": 3839.2755871086083,
+            "total_share": 0.4874187074355336,
+            "added_weight": 106.2755871086083,
+            "added_share": 0.24501543444738869
+          }
+        },
+        "context_allocation": {
+          "1024": {
+            "positions": 68,
+            "weight": 71.44532634023088,
+            "total_share": 0.009070406077124386,
+            "added_weight": 3.4453263402308805
+          },
+          "2048": {
+            "positions": 742,
+            "weight": 781.1905766507078,
+            "total_share": 0.09917675678464802,
+            "added_weight": 39.190576650707804
+          },
+          "4096": {
+            "positions": 1544,
+            "weight": 1683.3501290422153,
+            "total_share": 0.21371123938438558,
+            "added_weight": 139.35012904221526
+          },
+          "8192": {
+            "positions": 1356,
+            "weight": 1501.4889621157154,
+            "total_share": 0.19062289031830829,
+            "added_weight": 145.48896211571557
+          },
+          "[1025, 2048]": {
+            "positions": 1349,
+            "weight": 1412.8486747889629,
+            "total_share": 0.179369482404432,
+            "added_weight": 63.84867478896286
+          },
+          "[128, 512]": {
+            "positions": 1034,
+            "weight": 1034.0,
+            "total_share": 0.13127240596653852,
+            "added_weight": 0.0
+          },
+          "[513, 1024]": {
+            "positions": 1350,
+            "weight": 1392.4269123196455,
+            "total_share": 0.1767768190645631,
+            "added_weight": 42.42691231964545
+          }
+        }
+      },
+      "M-Entropy": {
+        "configuration": {
+          "mechanism": "M-Entropy",
+          "alpha": null,
+          "match_added_mass": true,
+          "sensitivity_alpha": 0.5
+        },
+        "cli": [
+          "--mechanism",
+          "M-Entropy",
+          "--match-added-mass",
+          "--sensitivity-alpha",
+          "0.5"
+        ],
+        "effective_alpha": 0.1718327611707423,
+        "weights_sha256": "e43612ff76af0a4e9c9abded873f45593e4edeb6aa592cae1ddadfb6311f8b82",
+        "total_weight": 7876.750581257478,
+        "added_weight": 433.75058125747773,
+        "minimum_weight": 1.0000000000391889,
+        "maximum_weight": 1.1718327611707422,
+        "effective_sample_size": 7424.843826911962,
+        "relative_ess": 0.9975606377686367,
+        "dataset_allocation": {
+          "pg19": {
+            "total_weight": 3490.162288310662,
+            "total_share": 0.4430967125727469,
+            "added_weight": 290.16228831066223,
+            "added_share": 0.6689611515204394
+          },
+          "retrieval": {
+            "total_weight": 510.20050175181495,
+            "total_share": 0.0647729665283326,
+            "added_weight": 0.20050175181496277,
+            "added_share": 0.000462251257931902
+          },
+          "ultrachat": {
+            "total_weight": 3876.3877911950003,
+            "total_share": 0.4921303208989204,
+            "added_weight": 143.38779119500055,
+            "added_share": 0.3305765972216287
+          }
+        },
+        "context_allocation": {
+          "1024": {
+            "positions": 68,
+            "weight": 68.0037718472969,
+            "total_share": 0.008633480411212981,
+            "added_weight": 0.0037718472968877315
+          },
+          "2048": {
+            "positions": 742,
+            "weight": 797.1172145668309,
+            "total_share": 0.101198737517924,
+            "added_weight": 55.11721456683094
+          },
+          "4096": {
+            "positions": 1544,
+            "weight": 1673.3162563423016,
+            "total_share": 0.21243737999320605,
+            "added_weight": 129.31625634230164
+          },
+          "8192": {
+            "positions": 1356,
+            "weight": 1461.9255473060477,
+            "total_share": 0.1856000811787365,
+            "added_weight": 105.92554730604778
+          },
+          "[1025, 2048]": {
+            "positions": 1349,
+            "weight": 1393.7128566032711,
+            "total_share": 0.1769400772851148,
+            "added_weight": 44.71285660327115
+          },
+          "[128, 512]": {
+            "positions": 1034,
+            "weight": 1075.5797658587353,
+            "total_share": 0.13655120277872568,
+            "added_weight": 41.579765858735335
+          },
+          "[513, 1024]": {
+            "positions": 1350,
+            "weight": 1407.095168732994,
+            "total_share": 0.1786390408350799,
+            "added_weight": 57.09516873299406
+          }
+        }
+      }
+    }
+  }
+}

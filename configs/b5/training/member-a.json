@@ -1,0 +1,73 @@
+{
+  "models": {
+    "context_limit": 8192,
+    "target": {
+      "id": "Qwen/Qwen2.5-3B-Instruct",
+      "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+    },
+    "draft": {
+      "id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+    }
+  },
+  "adapter_loader": "evaluation.adapters.load_adapter",
+  "adapter_files": [
+    "adapter_config.json",
+    "adapter_model.safetensors",
+    "handoff.json"
+  ],
+  "resume_state": "trainer_state.pt stays with production checkpoints on the training host",
+  "training_experiment_sha256": "56294b196f4c289e599c5e5e0c33feddd50f6928bfe0e30de74508dd192e2e0b",
+  "validation_analysis_sha256": "36d4673b8328869bf7db156628b3e3e68006842f0361ea19dac1b45f8e9342be",
+  "generation_manifest": "data/processed/b5a1/member-a.json",
+  "generation_manifest_sha256": "a4dd30d4f5795e6ad8a75479e3db594e5a02032dbcb644d49df7ed99895695b8",
+  "generation": {
+    "pg19": {
+      "examples": 141,
+      "max_new_tokens": 128,
+      "path": "generation/pg19.jsonl",
+      "sha256": "55c48cf1ecb5e35c89f6286f27e2cdf4821870f4b0a9fd52b367546fc43971dc",
+      "validation_manifest_sha256": "07949d80d79589e14e4610b0ecfc1689624c08051ddf00451c72e043c213129c"
+    },
+    "retrieval": {
+      "examples": 320,
+      "max_new_tokens": 16,
+      "path": "generation/retrieval.jsonl",
+      "sha256": "e97a226cff068c1df4ad4dff355ed784e8f4a26265f9605bafe61c3a154cd0b2",
+      "validation_manifest_sha256": "0aee32fbf020bd8d2a4a7642acd37236d53e4a6ba50104f2110e1a7109563c94"
+    },
+    "ultrachat": {
+      "examples": 60,
+      "max_new_tokens": 64,
+      "path": "generation/ultrachat.jsonl",
+      "sha256": "b79b1f2a91301cac3ce90dcbeeab1beccc726f6d0fb5d402f2b2a22a2979b909",
+      "validation_manifest_sha256": "085da183eccc1b44d1d1cb6a902756a35316632b68ab73bd8f2598234564f864"
+    }
+  },
+  "methods": [
+    "M2",
+    "M3",
+    "M3-Random",
+    "M-Entropy"
+  ],
+  "scheduled_checkpoints": {
+    "1": {
+      "updates": 108,
+      "examples": 1080,
+      "processed_input_tokens": 4990412,
+      "supervised_positions": 49987
+    },
+    "2": {
+      "updates": 216,
+      "examples": 2160,
+      "processed_input_tokens": 9980824,
+      "supervised_positions": 99974
+    },
+    "3": {
+      "updates": 324,
+      "examples": 3240,
+      "processed_input_tokens": 14971236,
+      "supervised_positions": 149961
+    }
+  }
+}

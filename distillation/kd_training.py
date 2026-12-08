@@ -27,6 +27,7 @@ class TrainingSettings:
     gradient_checkpointing: bool = False
     selective: bool = True
     trace_updates: bool = False
+    profile_compute: bool = False
 
     def __post_init__(self):
         if (min(self.max_updates, self.microbatch_size, self.accumulation_steps) < 1
@@ -56,6 +57,8 @@ class TrainingState:
     nonfinite_events: int = 0
     wall_seconds: float = 0.0
     cache_read_seconds: float = 0.0
+    forward_backward_seconds: float = 0.0
+    optimizer_seconds: float = 0.0
     peak_gpu_allocated_bytes: int = 0
     peak_gpu_reserved_bytes: int = 0
 
@@ -83,6 +86,7 @@ def record_exposure(totals, batch):
 def accumulate_window(model, dataset, indices, config, optimizer, log, trace=None):
     """Backpropagate each numerator, then normalize the full window's gradients."""
     totals = TrainingState()
+    device = next(model.parameters()).device
     optimizer.zero_grad(set_to_none=True)
     for start in range(0, len(indices), config.microbatch_size):
         read_start = time.perf_counter()
@@ -93,6 +97,7 @@ def accumulate_window(model, dataset, indices, config, optimizer, log, trace=Non
         if not batch.positions.numel():
             totals.empty_microbatches += 1
             continue
+        compute_start = time.perf_counter()
         try:
             outputs = kd_objective(student_logits(model, batch, selective=config.selective), batch.teacher_logp,
                                    batch.weights)
@@ -106,6 +111,10 @@ def accumulate_window(model, dataset, indices, config, optimizer, log, trace=Non
             log({"event": "nonfinite_loss", "sample_ids": list(batch.sample_ids), "message": str(error)})
             raise
         outputs.weighted_numerator.backward()
+        if config.profile_compute:
+            if device.type == "cuda":
+                torch.cuda.synchronize(device)
+            totals.forward_backward_seconds += time.perf_counter() - compute_start
         totals.weighted_numerator += numerator
         totals.weight_denominator += denominator
         totals.unweighted_numerator += unweighted
@@ -158,7 +167,8 @@ def epoch_order(indices, seed, epoch):
 
 def merge_window(state, window):
     for key in ("examples", "input_tokens", "supervised_tokens", "weighted_numerator", "weight_denominator",
-                "unweighted_numerator", "empty_microbatches", "empty_windows", "cache_read_seconds"):
+                "unweighted_numerator", "empty_microbatches", "empty_windows", "cache_read_seconds",
+                "forward_backward_seconds", "optimizer_seconds"):
         setattr(state, key, getattr(state, key) + getattr(window, key))
     for total, part in ((state.exposure, window.exposure), (state.short_long, window.short_long)):
         for key, row in part.items():
@@ -167,14 +177,14 @@ def merge_window(state, window):
                 counts[field] += value
 
 
-def train(model, dataset, indices, config, optimizer, scheduler, state, *, log, on_update, stop_after):
+def train(model, dataset, indices, config, optimizer, scheduler, state, *, log, on_update, stop_after, orders=None):
     if (not indices or not 0 <= state.offset < len(indices) or state.epoch < 0
             or not 0 <= state.updates < stop_after <= config.max_updates):
         raise ValueError("Invalid training order, cursor, or optimizer-update budget")
     model.train()
     device = next(model.parameters()).device
     capacity = config.microbatch_size * config.accumulation_steps
-    order = epoch_order(indices, config.seed, state.epoch)
+    order = orders[state.epoch] if orders is not None else epoch_order(indices, config.seed, state.epoch)
     epoch_had_update = state.offset > 0
     while state.updates < stop_after:
         started = time.perf_counter()
@@ -189,8 +199,13 @@ def train(model, dataset, indices, config, optimizer, scheduler, state, *, log, 
         window, gradient_norm = accumulate_window(model, dataset, window_indices, config, optimizer, log_failure, trace)
         lr = optimizer.param_groups[0]["lr"]
         if gradient_norm is not None:
+            optimizer_started = time.perf_counter()
             optimizer.step()
             scheduler.step()
+            if config.profile_compute:
+                if device.type == "cuda":
+                    torch.cuda.synchronize(device)
+                window.optimizer_seconds = time.perf_counter() - optimizer_started
             if trace is not None:
                 trace["adapter_sha256"] = initialization_id(model)
             state.updates += 1
@@ -220,5 +235,6 @@ def train(model, dataset, indices, config, optimizer, scheduler, state, *, log, 
             if not epoch_had_update:
                 raise ValueError("An entire training cohort had no supervised positions")
             epoch_had_update = False
-            order = epoch_order(indices, config.seed, state.epoch)
+            if state.updates < stop_after:
+                order = orders[state.epoch] if orders is not None else epoch_order(indices, config.seed, state.epoch)
     return state

@@ -1,0 +1,28 @@
+{
+  "seed": 42,
+  "training_positions": {"retrieval": 5000, "pg19": 25000, "ultrachat": 20000},
+  "validation_groups": {"retrieval": 40, "pg19": 40, "ultrachat": 60},
+  "new_retrieval_seed_start": 40000,
+  "generation_tokens": {"retrieval": 16, "pg19": 128, "ultrachat": 64},
+  "pilot_manifest_sha256": {
+    "retrieval": "dcc36a9bd2ecf4638ca430ce6ee5cbd21b4e063c875d7a3701a1e3e158bcf611",
+    "pg19": "859d9eb1b5d9231b653d44bb51a2994a97973e0ef5e0ab9d7c65940ad47782ce",
+    "ultrachat": "2a5d40cb1ef445aa4caaa92cb0849c31a1179b7c6111ddd5a262fa219f08eac3"
+  },
+  "supplemental_pg19_validation": {
+    "32629": "e915674df53acff150f3848e249de557c40aa4fcce53395afd1347bff5cd58a1",
+    "44912": "b1d9ff5bb400620699faab5782e5c6ea02ee3bc06ac0b3a0f8f254aec0d996b4",
+    "50355": "ceedd5a8f0e91399ebee63340c8759efedf0c9e7b3ace230722ee9d36610168f",
+    "5195": "5021ba894b95d4bc92606cf5738f569e3f2c227468b6f0aa08ce56512fb37ec0",
+    "555": "a08e6cdef563d273e6326e8ab14946db7d7a78213599dd43af2f300457b0ce26",
+    "55658": "cb6f11d0aa12886613f08d0f85f6b24aa3edd85be6f2c0118d3108d08778c09d",
+    "13089": "a3eb3813dd81bf2ec2694c9de68f27624b586f73f15156ab06d6efb10a4d44ca",
+    "1925": "afc8bf875adc83b0aba63f11aeafd7e207487f41b11a249aeb1da5d4052509a6",
+    "2383": "fbc6fae5fe29d74c53e0764cb0b623d671d2efcbb06cfb3f72f01bf3bb41ba31",
+    "25066": "9a7b3ac8d3bef8fe2d729ca6ee7ff13b13571e8cc910d081841d0b0890352f0f",
+    "27688": "b591faa7f95822897c840a5e0211576ee2f67b746269f8d9cdc48c1d163304c6",
+    "28776": "d1f650d773ab90c7fdd20df001dc4657d10d3e628173ecb82c02b176b41f00e1",
+    "29981": "8e84fd40da79d37bf3137a2c74294b87722fcc95b399e653d6290c8463f6c387",
+    "34100": "7cba01945a9b671e0daa33138f5d05e7669068544668536b65ca16f4274615ce"
+  }
+}

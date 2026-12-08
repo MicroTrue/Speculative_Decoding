@@ -1,5 +1,35 @@
 # Results
 
+[Phase B5-C scientific evaluation](scientific-evaluation-b5c-2026-12-08.md)
+compares M0 and all 12 B5 checkpoints on the frozen B5 and historical B4
+cohorts, with paired intervals, sensitivity analysis and the B5-D recommendation.
+
+[Phase B5-B scaled comparative distillation](scaled-training-b5b-2026-12-08.md)
+records four completed runs, 12 validated checkpoints, portable adapter
+packages, training curves, and measured GPU use.
+
+[Phase B5-A3 weighting and training preparation](training-preparation-b5a3-2026-12-05.md)
+records the four frozen primary methods, matched three-pass windows,
+held-out analysis protocol, and four verified disposable updates.
+
+[Phase B5-A2 teacher supervision and dependency scoring](teacher-supervision-b5a2-2026-12-04.md)
+records the verified training cache, scalar validation scores, B4 comparison,
+and measured resource use.
+
+[Phase B5-A1 larger-scale dataset preparation](dataset-preparation-b5a1-2026-12-04.md)
+records 49,987 train positions, 140 validation source groups, the leakage
+audit, generation manifests, and storage estimates for teacher supervision.
+
+[Phase B4-C scientific evaluation](scientific-evaluation-b4c-2026-12-04.md)
+compares M0 and all 18 frozen checkpoints on 5,162 held-out positions and
+provides paired intervals, research figures, and a Member A integration table.
+
+[Phase B4-B matched-budget distillation](matched-budget-training-b4b-2026-12-04.md)
+records six completed runs, 18 validated checkpoints, and the training curves.
+
+[Phase B4-A long-context preparation](long-context-preparation-b4a-2026-12-04.md)
+records the 8K training checks, full-pilot budgets, and independent validation cohorts.
+
 [Phase B3-C real-model KD validation](kd-validation-b3c-2026-12-04.md)
 records the alpha-zero and resume gates, all weighting smokes, and the B4 budget.
 

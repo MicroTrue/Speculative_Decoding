@@ -1,0 +1,62 @@
+{
+  "score_configuration": {
+    "model": {
+      "id": "Qwen/Qwen2.5-3B-Instruct",
+      "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+    },
+    "model_pair_sha256": "0fd601843d1bf47a57fbffc2b1f21d9ebc6f1d800815ffe383ef646f31b8dc20",
+    "tokenizer": {
+      "id": "Qwen/Qwen2.5-3B-Instruct",
+      "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+    },
+    "vocabulary_size": 151936,
+    "precision": "float32",
+    "window_policy": "fixed_prompt_suffix_plus_identical_preceding_reference_tokens",
+    "window": "512_preserved",
+    "attention_backend": "sdpa"
+  },
+  "sources": [
+    {
+      "run": "retrieval",
+      "summary_sha256": "a8cc4a250bb6061e8108c1c4f29f4ac7d51fcf6b06ea5f0115844a18f4cad276",
+      "scores_sha256": "c6a843107eddf906bd67e973bdedc831a7c5a89cb0a600553491df7df30fee0f",
+      "dataset": "retrieval",
+      "dataset_version": "b1-v1",
+      "dataset_manifest_sha256": "3571346000952244283f3c931fa58660f759cffe819ff464979c8183f911e583",
+      "dataset_manifest_path": "data/processed/b5a1/train/retrieval/manifest.json",
+      "split": "train",
+      "positions": 5025
+    },
+    {
+      "run": "pg19",
+      "summary_sha256": "79121542cd3671b4e79850ae907fa16745147d5cd236479720b58b0f583e675f",
+      "scores_sha256": "7a58a347d26985a0c1319b221608847b0a362b6913bbfcaae298016ec52e5f8b",
+      "dataset": "pg19",
+      "dataset_version": "b1-v1",
+      "dataset_manifest_sha256": "7f24b4b590393baccfce074b6b77e158dda964acc92654c341fc7e2eb3bacfaa",
+      "dataset_manifest_path": "data/processed/b5a1/train/pg19/manifest.json",
+      "split": "train",
+      "positions": 24960
+    },
+    {
+      "run": "ultrachat",
+      "summary_sha256": "9ecebd90eb8566e57ccb6ad0a661ed1879914e236922137ad8270f34b2f9be5a",
+      "scores_sha256": "aa666474390f18edc74ac88d17e5dc0d7ebe9673758540ddeba2e75229be7ea5",
+      "dataset": "ultrachat",
+      "dataset_version": "b1-v1",
+      "dataset_manifest_sha256": "7cdb06e6928c1d165737ea6538309b55e33bd7fb58317f44c4d12c9656bc432a",
+      "dataset_manifest_path": "data/processed/b5a1/train/ultrachat/manifest.json",
+      "split": "train",
+      "positions": 20002
+    }
+  ],
+  "primary": "global_linear_p95",
+  "normalization_sha256": "c7b7a1d7436de7ba1afe868aa2eb30bea25d465048a753cbb0fe37d9d0e61148",
+  "random": {
+    "seed": 42
+  },
+  "artifacts": {
+    "positions.json": "a77ad907e5465a1756eb61a4f9cae217f154f2bd41e9cf94fa5f796cd421c97f",
+    "weights.npz": "973714aef09691f6b94f0a8c4cbce6e6eda211bf8f78cec6d3ebb8a389dcbbfd"
+  }
+}

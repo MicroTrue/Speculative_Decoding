@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "fit_split": "train",
+  "score_configuration": {
+    "model": {
+      "id": "Qwen/Qwen2.5-3B-Instruct",
+      "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+    },
+    "model_pair_sha256": "0fd601843d1bf47a57fbffc2b1f21d9ebc6f1d800815ffe383ef646f31b8dc20",
+    "tokenizer": {
+      "id": "Qwen/Qwen2.5-3B-Instruct",
+      "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+    },
+    "vocabulary_size": 151936,
+    "precision": "float32",
+    "window_policy": "fixed_prompt_suffix_plus_identical_preceding_reference_tokens",
+    "window": "512_preserved",
+    "attention_backend": "sdpa"
+  },
+  "training_sources": [
+    {
+      "run": "retrieval",
+      "summary_sha256": "a8cc4a250bb6061e8108c1c4f29f4ac7d51fcf6b06ea5f0115844a18f4cad276",
+      "scores_sha256": "c6a843107eddf906bd67e973bdedc831a7c5a89cb0a600553491df7df30fee0f",
+      "dataset": "retrieval",
+      "dataset_version": "b1-v1",
+      "dataset_manifest_sha256": "3571346000952244283f3c931fa58660f759cffe819ff464979c8183f911e583",
+      "dataset_manifest_path": "data/processed/b5a1/train/retrieval/manifest.json",
+      "split": "train",
+      "positions": 5025
+    },
+    {
+      "run": "pg19",
+      "summary_sha256": "79121542cd3671b4e79850ae907fa16745147d5cd236479720b58b0f583e675f",
+      "scores_sha256": "7a58a347d26985a0c1319b221608847b0a362b6913bbfcaae298016ec52e5f8b",
+      "dataset": "pg19",
+      "dataset_version": "b1-v1",
+      "dataset_manifest_sha256": "7f24b4b590393baccfce074b6b77e158dda964acc92654c341fc7e2eb3bacfaa",
+      "dataset_manifest_path": "data/processed/b5a1/train/pg19/manifest.json",
+      "split": "train",
+      "positions": 24960
+    },
+    {
+      "run": "ultrachat",
+      "summary_sha256": "9ecebd90eb8566e57ccb6ad0a661ed1879914e236922137ad8270f34b2f9be5a",
+      "scores_sha256": "aa666474390f18edc74ac88d17e5dc0d7ebe9673758540ddeba2e75229be7ea5",
+      "dataset": "ultrachat",
+      "dataset_version": "b1-v1",
+      "dataset_manifest_sha256": "7cdb06e6928c1d165737ea6538309b55e33bd7fb58317f44c4d12c9656bc432a",
+      "dataset_manifest_path": "data/processed/b5a1/train/ultrachat/manifest.json",
+      "split": "train",
+      "positions": 20002
+    }
+  ],
+  "fit_mixture": "one weight per B5 training position",
+  "epsilon": 1e-06,
+  "percentile_method": "numpy linear",
+  "groups": {
+    "all": {
+      "positions": 49987,
+      "raw": {
+        "min": 0.0,
+        "median": 0.016826555132865906,
+        "p90": 0.21749955117702485,
+        "p95": 2.3022599458694453,
+        "p99": 3.7199906682968074,
+        "max": 25.281938552856445
+      },
+      "degenerate": false
+    },
+    "pg19": {
+      "positions": 24960,
+      "raw": {
+        "min": 4.360417449333909e-08,
+        "median": 0.03377164527773857,
+        "p90": 0.16753527820110325,
+        "p95": 0.2962431550025939,
+        "p99": 1.247974501848221,
+        "max": 11.441512107849121
+      },
+      "degenerate": false
+    },
+    "retrieval": {
+      "positions": 5025,
+      "raw": {
+        "min": 0.0,
+        "median": 1.5769050121307373,
+        "p90": 3.427469491958619,
+        "p95": 5.891596984863282,
+        "p99": 10.77898616790772,
+        "max": 25.281938552856445
+      },
+      "degenerate": false
+    },
+    "ultrachat": {
+      "positions": 20002,
+      "raw": {
+        "min": 0.0,
+        "median": 0.0014336112653836608,
+        "p90": 0.058808913081884455,
+        "p95": 0.12082829102873804,
+        "p99": 0.7440628284215951,
+        "max": 13.902055740356445
+      },
+      "degenerate": false
+    }
+  }
+}
