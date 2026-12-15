@@ -101,12 +101,11 @@ def target_cached(model, input_ids, max_new_tokens, eos_token_ids=None, profile=
 
 @torch.inference_mode()
 def speculative_cached(target, draft, input_ids, max_new_tokens, draft_length=4,
-                       eos_token_ids=None, profile=False):
+                       eos_token_ids=None, profile=False, *, shared_vocab_size=None):
     _validate(input_ids, max_new_tokens, [target, draft])
     if draft_length <= 0:
         raise ValueError("draft_length must be positive")
-    if target.config.vocab_size != draft.config.vocab_size:
-        raise ValueError("Draft and target vocabularies differ")
+    check_pair(target, draft, shared_vocab_size)
     result = CachedResult([], prefill_tokens=input_ids.shape[1])
     if max_new_tokens == 0:
         return result
@@ -172,6 +171,7 @@ def speculative_cached(target, draft, input_ids, max_new_tokens, draft_length=4,
         result.rounds.append({"output_offset": len(result.token_ids), "proposed": len(proposal),
                               "accepted": accepted, "correction": correction, "bonus": bonus,
                               "rejection_index": accepted if correction else None})
+        check_ids(emitted, shared_vocab_size)
         result.token_ids.extend(emitted)
         if emitted[-1] in eos or len(result.token_ids) == max_new_tokens:
             break
@@ -191,3 +191,17 @@ def speculative_cached(target, draft, input_ids, max_new_tokens, draft_length=4,
     result.total_seconds = end - start
     result.forward_seconds = profiler.finish()
     return result
+
+
+def check_pair(target, draft, support):
+    t, d = target.config.vocab_size, draft.config.vocab_size
+    if support is None and t != d:
+        raise ValueError("Draft and target vocabularies differ")
+    if support is not None and not 0 < support <= d <= t:
+        raise ValueError("Unsafe shared vocabulary dimensions")
+
+
+def check_ids(tokens, support):
+    # Raw target decisions must never be silently remapped or masked.
+    if support is not None and any(x >= support or x < 0 for x in tokens):
+        raise ValueError("Target selected an ID outside tokenizer support")

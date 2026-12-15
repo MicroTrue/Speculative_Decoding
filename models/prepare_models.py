@@ -16,11 +16,11 @@ def snapshot_path(model):
     return CACHE_DIR / f"models--{model['id'].replace('/', '--')}" / "snapshots" / model["revision"]
 
 
-def prepare_models(weights="none", offline=False):
+def prepare_models(weights="none", offline=False, config_path=MODEL_CONFIG):
     from huggingface_hub import snapshot_download
     from transformers import AutoConfig, AutoTokenizer
 
-    settings = json.loads(MODEL_CONFIG.read_text(encoding="utf-8"))
+    settings = json.loads(Path(config_path).read_text(encoding="utf-8"))
     tokenizers = {}
     configs = {}
     for role in ("draft", "target"):
@@ -56,7 +56,13 @@ def prepare_models(weights="none", offline=False):
             or target.chat_template != draft.chat_template
             or target.backend_tokenizer.to_str() != draft.backend_tokenizer.to_str()):
         raise ValueError("The draft and target do not have identical tokenizers and chat templates")
-    if configs["target"].vocab_size != configs["draft"].vocab_size:
+    if "support" in settings:
+        size = settings["support"]
+        if (set(target.get_vocab().values()) != set(range(size))
+                or size > min(c.vocab_size for c in configs.values())
+                or {k: c.vocab_size for k, c in configs.items()} != settings["widths"]):
+            raise ValueError("Unexpected shared tokenizer support or native head widths")
+    elif configs["target"].vocab_size != configs["draft"].vocab_size:
         raise ValueError("The draft and target have different model vocabulary dimensions")
     for role, config in configs.items():
         if config.max_position_embeddings <= settings["context_limit"]:
@@ -69,8 +75,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--weights", choices=("none", "draft", "both"), default="none")
     parser.add_argument("--offline", action="store_true", help="Use the local workspace cache only")
+    parser.add_argument("--config-path", type=Path, default=MODEL_CONFIG)
     args = parser.parse_args()
-    prepare_models(weights=args.weights, offline=args.offline)
+    prepare_models(weights=args.weights, offline=args.offline, config_path=args.config_path)
 
 
 if __name__ == "__main__":
