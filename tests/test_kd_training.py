@@ -154,6 +154,19 @@ def test_empty_windows_across_epochs_and_empty_cohort(monkeypatch):
               on_update=pytest.fail, stop_after=1)
 
 
+def test_frozen_epoch_orders_drive_optimizer_windows():
+    model, data = tiny_adapter(), examples()
+    settings = TrainingSettings(4, accumulation_steps=2)
+    optimizer, scheduler = make_optimizer(model, settings)
+    events = []
+    orders = [[1, 3, 0], [3, 0, 1]]
+    state = train(model, data, [0, 1, 3], settings, optimizer, scheduler, TrainingState(),
+                  log=events.append, on_update=lambda _: None, stop_after=4, orders=orders)
+    assert [event["sample_indices"] for event in events] == [[1, 3], [0], [3, 0], [1]]
+    assert (state.updates, state.epoch, state.offset, state.examples) == (4, 2, 0, 6)
+    assert state.supervised_tokens == 12 and state.weight_denominator == 30
+
+
 def test_checkpoint_handoff_resume_and_budget(tmp_path, monkeypatch):
     monkeypatch.setenv("HF_HUB_OFFLINE", "1")
     settings = TrainingSettings(3, microbatch_size=2, accumulation_steps=2, scheduler="linear", warmup_updates=1)

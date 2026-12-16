@@ -1,0 +1,1078 @@
+{
+  "run_root": "/storage/spec_dec/b4b-full-pilot-2026-12-04",
+  "models": {
+    "context_limit": 8192,
+    "target": {
+      "id": "Qwen/Qwen2.5-3B-Instruct",
+      "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+    },
+    "draft": {
+      "id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+    }
+  },
+  "methods": [
+    "M2",
+    "M3",
+    "M3-Random",
+    "M4",
+    "M5",
+    "M-Entropy"
+  ],
+  "M0": {
+    "evaluation_only": true,
+    "model": {
+      "id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+    }
+  },
+  "checkpoints": [
+    {
+      "validation_status": "passed",
+      "method": "M2",
+      "alpha": 0.0,
+      "weighting": {
+        "mechanism": "M2",
+        "alpha": null,
+        "match_added_mass": false,
+        "sensitivity_alpha": 1.0,
+        "effective_alpha": 0.0,
+        "weights_sha256": "356b24f2dfbf6299c25be2b985f91bb442fd613c25a642408e3570cc8857dbb7"
+      },
+      "passes": 1,
+      "updates": 12,
+      "directory": "/storage/spec_dec/b4b-full-pilot-2026-12-04/M2/step-000012",
+      "adapter_sha256": "37b757eb313083227ce99032db905601f4a04c2a1d2437d4d640496a9876afd3",
+      "adapter_tensor_sha256": "5e694c15ed914973d92e9d083759464acd039288aa6c6b6f2f5357eb6d1b51b7",
+      "initialization_id": "da5f38c15cf63471c37e82583ce15e00a0b810a234825e54b16af718007526a0",
+      "training_cohort_sha256": "6940e7a43b1cbba508852ffc82529ad898b7c16fc5a6a76794107bebbf251d05",
+      "training_order_sha256": "d91d2488d92be424e05bac9ab947b2aee48492a8d0719e90c36c63f46c937169",
+      "exposure": {
+        "pg19": {
+          "examples": 12,
+          "input_tokens": 60532,
+          "supervised_tokens": 3200
+        },
+        "retrieval": {
+          "examples": 90,
+          "input_tokens": 442828,
+          "supervised_tokens": 510
+        },
+        "ultrachat": {
+          "examples": 15,
+          "input_tokens": 15122,
+          "supervised_tokens": 3733
+        }
+      },
+      "budget": {
+        "updates": 12,
+        "examples": 117,
+        "processed_input_tokens": 518482,
+        "supervised_positions": 7443
+      },
+      "frozen_parameters_verified": true,
+      "adapter_tensors_reloaded_exactly": 192,
+      "training_window_seconds": 142.64328665286303,
+      "cache_read_seconds": 5.898181904107332,
+      "peak_gpu_allocated_bytes": 19954664960,
+      "peak_gpu_reserved_bytes": 29293019136,
+      "gpu": {
+        "uuid": "GPU-c62a3b14-42bb-3c9b-c2b2-3374726b1a02",
+        "name": "NVIDIA GeForce RTX 5090",
+        "free_memory_bytes": 32007782400,
+        "utilization_percent": 0,
+        "free_storage_before_bytes": 129599541248
+      },
+      "checkpoint_bytes": 26174627,
+      "estimated_gpu_hours_for_30_passes": 1.1886940554405252
+    },
+    {
+      "validation_status": "passed",
+      "method": "M2",
+      "alpha": 0.0,
+      "weighting": {
+        "mechanism": "M2",
+        "alpha": null,
+        "match_added_mass": false,
+        "sensitivity_alpha": 1.0,
+        "effective_alpha": 0.0,
+        "weights_sha256": "356b24f2dfbf6299c25be2b985f91bb442fd613c25a642408e3570cc8857dbb7"
+      },
+      "passes": 3,
+      "updates": 36,
+      "directory": "/storage/spec_dec/b4b-full-pilot-2026-12-04/M2/step-000036",
+      "adapter_sha256": "768db07f6a7ee36f1eb7c9b8ad3bb799714bbd4e1764eb64cd3b588ae208a51b",
+      "adapter_tensor_sha256": "edb6121f0cae33260768d2e765c6b8c3626a105747b0e84c6ae4be481a091203",
+      "initialization_id": "da5f38c15cf63471c37e82583ce15e00a0b810a234825e54b16af718007526a0",
+      "training_cohort_sha256": "6940e7a43b1cbba508852ffc82529ad898b7c16fc5a6a76794107bebbf251d05",
+      "training_order_sha256": "d91d2488d92be424e05bac9ab947b2aee48492a8d0719e90c36c63f46c937169",
+      "exposure": {
+        "pg19": {
+          "examples": 36,
+          "input_tokens": 181596,
+          "supervised_tokens": 9600
+        },
+        "retrieval": {
+          "examples": 270,
+          "input_tokens": 1328484,
+          "supervised_tokens": 1530
+        },
+        "ultrachat": {
+          "examples": 45,
+          "input_tokens": 45366,
+          "supervised_tokens": 11199
+        }
+      },
+      "budget": {
+        "updates": 36,
+        "examples": 351,
+        "processed_input_tokens": 1555446,
+        "supervised_positions": 22329
+      },
+      "frozen_parameters_verified": true,
+      "adapter_tensors_reloaded_exactly": 192,
+      "training_window_seconds": 426.48945359140635,
+      "cache_read_seconds": 17.07896703109145,
+      "peak_gpu_allocated_bytes": 19963201024,
+      "peak_gpu_reserved_bytes": 29293019136,
+      "gpu": {
+        "uuid": "GPU-c62a3b14-42bb-3c9b-c2b2-3374726b1a02",
+        "name": "NVIDIA GeForce RTX 5090",
+        "free_memory_bytes": 32007782400,
+        "utilization_percent": 0,
+        "free_storage_before_bytes": 129599541248
+      },
+      "checkpoint_bytes": 26174635
+    },
+    {
+      "validation_status": "passed",
+      "method": "M2",
+      "alpha": 0.0,
+      "weighting": {
+        "mechanism": "M2",
+        "alpha": null,
+        "match_added_mass": false,
+        "sensitivity_alpha": 1.0,
+        "effective_alpha": 0.0,
+        "weights_sha256": "356b24f2dfbf6299c25be2b985f91bb442fd613c25a642408e3570cc8857dbb7"
+      },
+      "passes": 5,
+      "updates": 60,
+      "directory": "/storage/spec_dec/b4b-full-pilot-2026-12-04/M2/step-000060",
+      "adapter_sha256": "9851c30964231d629142e5e0a9cfd0a440c9d440f6fc83d19a22d445e31fb620",
+      "adapter_tensor_sha256": "69d9409250f235a63ea7518b695cc89f39aa08b9454c07022763badc2b9ec6a0",
+      "initialization_id": "da5f38c15cf63471c37e82583ce15e00a0b810a234825e54b16af718007526a0",
+      "training_cohort_sha256": "6940e7a43b1cbba508852ffc82529ad898b7c16fc5a6a76794107bebbf251d05",
+      "training_order_sha256": "d91d2488d92be424e05bac9ab947b2aee48492a8d0719e90c36c63f46c937169",
+      "exposure": {
+        "pg19": {
+          "examples": 60,
+          "input_tokens": 302660,
+          "supervised_tokens": 16000
+        },
+        "retrieval": {
+          "examples": 450,
+          "input_tokens": 2214140,
+          "supervised_tokens": 2550
+        },
+        "ultrachat": {
+          "examples": 75,
+          "input_tokens": 75610,
+          "supervised_tokens": 18665
+        }
+      },
+      "budget": {
+        "updates": 60,
+        "examples": 585,
+        "processed_input_tokens": 2592410,
+        "supervised_positions": 37215
+      },
+      "frozen_parameters_verified": true,
+      "adapter_tensors_reloaded_exactly": 192,
+      "training_window_seconds": 709.7656288258731,
+      "cache_read_seconds": 28.100934628397226,
+      "peak_gpu_allocated_bytes": 19963201024,
+      "peak_gpu_reserved_bytes": 29293019136,
+      "gpu": {
+        "uuid": "GPU-c62a3b14-42bb-3c9b-c2b2-3374726b1a02",
+        "name": "NVIDIA GeForce RTX 5090",
+        "free_memory_bytes": 32007782400,
+        "utilization_percent": 0,
+        "free_storage_before_bytes": 129599541248
+      },
+      "checkpoint_bytes": 26174635
+    },
+    {
+      "validation_status": "passed",
+      "method": "M3",
+      "alpha": 1.0,
+      "weighting": {
+        "mechanism": "M3",
+        "alpha": 1.0,
+        "match_added_mass": false,
+        "sensitivity_alpha": 1.0,
+        "effective_alpha": 1.0,
+        "weights_sha256": "4e8a121721b228898efa48972eaff0f1e22409f0fdd9d592d8a2defd50024f8c"
+      },
+      "passes": 1,
+      "updates": 12,
+      "directory": "/storage/spec_dec/b4b-full-pilot-2026-12-04/M3/step-000012",
+      "adapter_sha256": "455d8d5501fd84115c66a579246b470ec5a7a0ea477672ac92bada6fd8f7a641",
+      "adapter_tensor_sha256": "e04dbab3cf57bb5b5900fae3c8d1306238a3016ab5aa530e0b2fa16bf1269652",
+      "initialization_id": "da5f38c15cf63471c37e82583ce15e00a0b810a234825e54b16af718007526a0",
+      "training_cohort_sha256": "6940e7a43b1cbba508852ffc82529ad898b7c16fc5a6a76794107bebbf251d05",
+      "training_order_sha256": "d91d2488d92be424e05bac9ab947b2aee48492a8d0719e90c36c63f46c937169",
+      "exposure": {
+        "pg19": {
+          "examples": 12,
+          "input_tokens": 60532,
+          "supervised_tokens": 3200
+        },
+        "retrieval": {
+          "examples": 90,
+          "input_tokens": 442828,
+          "supervised_tokens": 510
+        },
+        "ultrachat": {
+          "examples": 15,
+          "input_tokens": 15122,
+          "supervised_tokens": 3733
+        }
+      },
+      "budget": {
+        "updates": 12,
+        "examples": 117,
+        "processed_input_tokens": 518482,
+        "supervised_positions": 7443
+      },
+      "frozen_parameters_verified": true,
+      "adapter_tensors_reloaded_exactly": 192,
+      "training_window_seconds": 141.53030222281814,
+      "cache_read_seconds": 5.587317254394293,
+      "peak_gpu_allocated_bytes": 19954664960,
+      "peak_gpu_reserved_bytes": 25050480640,
+      "gpu": {
+        "uuid": "GPU-dfb2449a-9eff-e868-3597-2c448c9a8e48",
+        "name": "NVIDIA GeForce RTX 5090",
+        "free_memory_bytes": 31578914816,
+        "utilization_percent": 0,
+        "free_storage_before_bytes": 129573265408
+      },
+      "checkpoint_bytes": 26174799
+    },
+    {
+      "validation_status": "passed",
+      "method": "M3",
+      "alpha": 1.0,
+      "weighting": {
+        "mechanism": "M3",
+        "alpha": 1.0,
+        "match_added_mass": false,
+        "sensitivity_alpha": 1.0,
+        "effective_alpha": 1.0,
+        "weights_sha256": "4e8a121721b228898efa48972eaff0f1e22409f0fdd9d592d8a2defd50024f8c"
+      },
+      "passes": 3,
+      "updates": 36,
+      "directory": "/storage/spec_dec/b4b-full-pilot-2026-12-04/M3/step-000036",
+      "adapter_sha256": "1ffe329b35483658c0daea1d3ff654063f2ffe6f08dd04f7b1bc962e113e5001",
+      "adapter_tensor_sha256": "ecfe10a5d7ea5b551495fb5b8458e47c80b63885b80ad230aeb89cae9f5dfb0f",
+      "initialization_id": "da5f38c15cf63471c37e82583ce15e00a0b810a234825e54b16af718007526a0",
+      "training_cohort_sha256": "6940e7a43b1cbba508852ffc82529ad898b7c16fc5a6a76794107bebbf251d05",
+      "training_order_sha256": "d91d2488d92be424e05bac9ab947b2aee48492a8d0719e90c36c63f46c937169",
+      "exposure": {
+        "pg19": {
+          "examples": 36,
+          "input_tokens": 181596,
+          "supervised_tokens": 9600
+        },
+        "retrieval": {
+          "examples": 270,
+          "input_tokens": 1328484,
+          "supervised_tokens": 1530
+        },
+        "ultrachat": {
+          "examples": 45,
+          "input_tokens": 45366,
+          "supervised_tokens": 11199
+        }
+      },
+      "budget": {
+        "updates": 36,
+        "examples": 351,
+        "processed_input_tokens": 1555446,
+        "supervised_positions": 22329
+      },
+      "frozen_parameters_verified": true,
+      "adapter_tensors_reloaded_exactly": 192,
+      "training_window_seconds": 423.3471776098013,
+      "cache_read_seconds": 16.64648967422545,
+      "peak_gpu_allocated_bytes": 19963201024,
+      "peak_gpu_reserved_bytes": 25050480640,
+      "gpu": {
+        "uuid": "GPU-dfb2449a-9eff-e868-3597-2c448c9a8e48",
+        "name": "NVIDIA GeForce RTX 5090",
+        "free_memory_bytes": 31578914816,
+        "utilization_percent": 0,
+        "free_storage_before_bytes": 129573265408
+      },
+      "checkpoint_bytes": 26174806
+    },
+    {
+      "validation_status": "passed",
+      "method": "M3",
+      "alpha": 1.0,
+      "weighting": {
+        "mechanism": "M3",
+        "alpha": 1.0,
+        "match_added_mass": false,
+        "sensitivity_alpha": 1.0,
+        "effective_alpha": 1.0,
+        "weights_sha256": "4e8a121721b228898efa48972eaff0f1e22409f0fdd9d592d8a2defd50024f8c"
+      },
+      "passes": 5,
+      "updates": 60,
+      "directory": "/storage/spec_dec/b4b-full-pilot-2026-12-04/M3/step-000060",
+      "adapter_sha256": "fb55b5f88018bee05ce7e71a96aef180014f57160c0abe3095dfb77aff57e472",
+      "adapter_tensor_sha256": "bbfba87726a90457374fe995ae176132a0260bc87e79d2e4ef9923df3662f206",
+      "initialization_id": "da5f38c15cf63471c37e82583ce15e00a0b810a234825e54b16af718007526a0",
+      "training_cohort_sha256": "6940e7a43b1cbba508852ffc82529ad898b7c16fc5a6a76794107bebbf251d05",
+      "training_order_sha256": "d91d2488d92be424e05bac9ab947b2aee48492a8d0719e90c36c63f46c937169",
+      "exposure": {
+        "pg19": {
+          "examples": 60,
+          "input_tokens": 302660,
+          "supervised_tokens": 16000
+        },
+        "retrieval": {
+          "examples": 450,
+          "input_tokens": 2214140,
+          "supervised_tokens": 2550
+        },
+        "ultrachat": {
+          "examples": 75,
+          "input_tokens": 75610,
+          "supervised_tokens": 18665
+        }
+      },
+      "budget": {
+        "updates": 60,
+        "examples": 585,
+        "processed_input_tokens": 2592410,
+        "supervised_positions": 37215
+      },
+      "frozen_parameters_verified": true,
+      "adapter_tensors_reloaded_exactly": 192,
+      "training_window_seconds": 704.9807925224304,
+      "cache_read_seconds": 27.67711852863431,
+      "peak_gpu_allocated_bytes": 19963201024,
+      "peak_gpu_reserved_bytes": 25050480640,
+      "gpu": {
+        "uuid": "GPU-dfb2449a-9eff-e868-3597-2c448c9a8e48",
+        "name": "NVIDIA GeForce RTX 5090",
+        "free_memory_bytes": 31578914816,
+        "utilization_percent": 0,
+        "free_storage_before_bytes": 129573265408
+      },
+      "checkpoint_bytes": 26174810
+    },
+    {
+      "validation_status": "passed",
+      "method": "M3-Random",
+      "alpha": 1.0,
+      "weighting": {
+        "mechanism": "M3-Random",
+        "alpha": 1.0,
+        "match_added_mass": false,
+        "sensitivity_alpha": 1.0,
+        "effective_alpha": 1.0,
+        "weights_sha256": "476436b7bca5e449567b61677459b62d01edf5c9f4af0ae6754f7e0d19a86927"
+      },
+      "passes": 1,
+      "updates": 12,
+      "directory": "/storage/spec_dec/b4b-full-pilot-2026-12-04/M3-Random/step-000012",
+      "adapter_sha256": "2f2cd27fcf084a80a9e09e95eec215ba0ac35f52087ddc19bedb35f5c02a9278",
+      "adapter_tensor_sha256": "defa4b829550763efdff8007021dc2b3a324289e38720f62bbad885bf0eed64b",
+      "initialization_id": "da5f38c15cf63471c37e82583ce15e00a0b810a234825e54b16af718007526a0",
+      "training_cohort_sha256": "6940e7a43b1cbba508852ffc82529ad898b7c16fc5a6a76794107bebbf251d05",
+      "training_order_sha256": "d91d2488d92be424e05bac9ab947b2aee48492a8d0719e90c36c63f46c937169",
+      "exposure": {
+        "pg19": {
+          "examples": 12,
+          "input_tokens": 60532,
+          "supervised_tokens": 3200
+        },
+        "retrieval": {
+          "examples": 90,
+          "input_tokens": 442828,
+          "supervised_tokens": 510
+        },
+        "ultrachat": {
+          "examples": 15,
+          "input_tokens": 15122,
+          "supervised_tokens": 3733
+        }
+      },
+      "budget": {
+        "updates": 12,
+        "examples": 117,
+        "processed_input_tokens": 518482,
+        "supervised_positions": 7443
+      },
+      "frozen_parameters_verified": true,
+      "adapter_tensors_reloaded_exactly": 192,
+      "training_window_seconds": 142.25332475081086,
+      "cache_read_seconds": 5.562807556241751,
+      "peak_gpu_allocated_bytes": 19954664960,
+      "peak_gpu_reserved_bytes": 29293019136,
+      "gpu": {
+        "uuid": "GPU-c62a3b14-42bb-3c9b-c2b2-3374726b1a02",
+        "name": "NVIDIA GeForce RTX 5090",
+        "free_memory_bytes": 32007782400,
+        "utilization_percent": 0,
+        "free_storage_before_bytes": 129284018176
+      },
+      "checkpoint_bytes": 26174821
+    },
+    {
+      "validation_status": "passed",
+      "method": "M3-Random",
+      "alpha": 1.0,
+      "weighting": {
+        "mechanism": "M3-Random",
+        "alpha": 1.0,
+        "match_added_mass": false,
+        "sensitivity_alpha": 1.0,
+        "effective_alpha": 1.0,
+        "weights_sha256": "476436b7bca5e449567b61677459b62d01edf5c9f4af0ae6754f7e0d19a86927"
+      },
+      "passes": 3,
+      "updates": 36,
+      "directory": "/storage/spec_dec/b4b-full-pilot-2026-12-04/M3-Random/step-000036",
+      "adapter_sha256": "b62cbe212191e041629b1a776d5b5169e7f5f9e91b7e743a74bf259255a7d050",
+      "adapter_tensor_sha256": "f225316d39f257b16c592d90564768f9dc893f57c0564cacc74c67b260dfead1",
+      "initialization_id": "da5f38c15cf63471c37e82583ce15e00a0b810a234825e54b16af718007526a0",
+      "training_cohort_sha256": "6940e7a43b1cbba508852ffc82529ad898b7c16fc5a6a76794107bebbf251d05",
+      "training_order_sha256": "d91d2488d92be424e05bac9ab947b2aee48492a8d0719e90c36c63f46c937169",
+      "exposure": {
+        "pg19": {
+          "examples": 36,
+          "input_tokens": 181596,
+          "supervised_tokens": 9600
+        },
+        "retrieval": {
+          "examples": 270,
+          "input_tokens": 1328484,
+          "supervised_tokens": 1530
+        },
+        "ultrachat": {
+          "examples": 45,
+          "input_tokens": 45366,
+          "supervised_tokens": 11199
+        }
+      },
+      "budget": {
+        "updates": 36,
+        "examples": 351,
+        "processed_input_tokens": 1555446,
+        "supervised_positions": 22329
+      },
+      "frozen_parameters_verified": true,
+      "adapter_tensors_reloaded_exactly": 192,
+      "training_window_seconds": 425.90211204625666,
+      "cache_read_seconds": 16.708723271265626,
+      "peak_gpu_allocated_bytes": 19963201024,
+      "peak_gpu_reserved_bytes": 29293019136,
+      "gpu": {
+        "uuid": "GPU-c62a3b14-42bb-3c9b-c2b2-3374726b1a02",
+        "name": "NVIDIA GeForce RTX 5090",
+        "free_memory_bytes": 32007782400,
+        "utilization_percent": 0,
+        "free_storage_before_bytes": 129284018176
+      },
+      "checkpoint_bytes": 26174826
+    },
+    {
+      "validation_status": "passed",
+      "method": "M3-Random",
+      "alpha": 1.0,
+      "weighting": {
+        "mechanism": "M3-Random",
+        "alpha": 1.0,
+        "match_added_mass": false,
+        "sensitivity_alpha": 1.0,
+        "effective_alpha": 1.0,
+        "weights_sha256": "476436b7bca5e449567b61677459b62d01edf5c9f4af0ae6754f7e0d19a86927"
+      },
+      "passes": 5,
+      "updates": 60,
+      "directory": "/storage/spec_dec/b4b-full-pilot-2026-12-04/M3-Random/step-000060",
+      "adapter_sha256": "77f9a072764807b92b6fe400d388375eb93feb805fd651615946be5cb9a6679c",
+      "adapter_tensor_sha256": "26ef276f16ae95edd635ef72e64103259a7040a2d1a84f8957e9b9707659bbfd",
+      "initialization_id": "da5f38c15cf63471c37e82583ce15e00a0b810a234825e54b16af718007526a0",
+      "training_cohort_sha256": "6940e7a43b1cbba508852ffc82529ad898b7c16fc5a6a76794107bebbf251d05",
+      "training_order_sha256": "d91d2488d92be424e05bac9ab947b2aee48492a8d0719e90c36c63f46c937169",
+      "exposure": {
+        "pg19": {
+          "examples": 60,
+          "input_tokens": 302660,
+          "supervised_tokens": 16000
+        },
+        "retrieval": {
+          "examples": 450,
+          "input_tokens": 2214140,
+          "supervised_tokens": 2550
+        },
+        "ultrachat": {
+          "examples": 75,
+          "input_tokens": 75610,
+          "supervised_tokens": 18665
+        }
+      },
+      "budget": {
+        "updates": 60,
+        "examples": 585,
+        "processed_input_tokens": 2592410,
+        "supervised_positions": 37215
+      },
+      "frozen_parameters_verified": true,
+      "adapter_tensors_reloaded_exactly": 192,
+      "training_window_seconds": 710.0459866300225,
+      "cache_read_seconds": 27.935564629733562,
+      "peak_gpu_allocated_bytes": 19963201024,
+      "peak_gpu_reserved_bytes": 29293019136,
+      "gpu": {
+        "uuid": "GPU-c62a3b14-42bb-3c9b-c2b2-3374726b1a02",
+        "name": "NVIDIA GeForce RTX 5090",
+        "free_memory_bytes": 32007782400,
+        "utilization_percent": 0,
+        "free_storage_before_bytes": 129284018176
+      },
+      "checkpoint_bytes": 26174829
+    },
+    {
+      "validation_status": "passed",
+      "method": "M4",
+      "alpha": 0.43193404186179013,
+      "weighting": {
+        "mechanism": "M4",
+        "alpha": null,
+        "match_added_mass": true,
+        "sensitivity_alpha": 1.0,
+        "effective_alpha": 0.43193404186179013,
+        "weights_sha256": "95ad0aef21c541b814ec50626fd4d36b51eb4abeed7e9f524a461d9677f098b2"
+      },
+      "passes": 1,
+      "updates": 12,
+      "directory": "/storage/spec_dec/b4b-full-pilot-2026-12-04/M4/step-000012",
+      "adapter_sha256": "5812496d9d0f7d799c76909917d2a57ddcc635b47ea3e9ff980e9ff4e80c6dab",
+      "adapter_tensor_sha256": "d9ce6297916fbbff362b64151bb3810416ac7a5f2708d84a99e23447bf7e03cd",
+      "initialization_id": "da5f38c15cf63471c37e82583ce15e00a0b810a234825e54b16af718007526a0",
+      "training_cohort_sha256": "6940e7a43b1cbba508852ffc82529ad898b7c16fc5a6a76794107bebbf251d05",
+      "training_order_sha256": "d91d2488d92be424e05bac9ab947b2aee48492a8d0719e90c36c63f46c937169",
+      "exposure": {
+        "pg19": {
+          "examples": 12,
+          "input_tokens": 60532,
+          "supervised_tokens": 3200
+        },
+        "retrieval": {
+          "examples": 90,
+          "input_tokens": 442828,
+          "supervised_tokens": 510
+        },
+        "ultrachat": {
+          "examples": 15,
+          "input_tokens": 15122,
+          "supervised_tokens": 3733
+        }
+      },
+      "budget": {
+        "updates": 12,
+        "examples": 117,
+        "processed_input_tokens": 518482,
+        "supervised_positions": 7443
+      },
+      "frozen_parameters_verified": true,
+      "adapter_tensors_reloaded_exactly": 192,
+      "training_window_seconds": 141.54880395904183,
+      "cache_read_seconds": 5.594530124217272,
+      "peak_gpu_allocated_bytes": 19954664960,
+      "peak_gpu_reserved_bytes": 25050480640,
+      "gpu": {
+        "uuid": "GPU-dfb2449a-9eff-e868-3597-2c448c9a8e48",
+        "name": "NVIDIA GeForce RTX 5090",
+        "free_memory_bytes": 31578914816,
+        "utilization_percent": 0,
+        "free_storage_before_bytes": 129152729088
+      },
+      "checkpoint_bytes": 26174982
+    },
+    {
+      "validation_status": "passed",
+      "method": "M4",
+      "alpha": 0.43193404186179013,
+      "weighting": {
+        "mechanism": "M4",
+        "alpha": null,
+        "match_added_mass": true,
+        "sensitivity_alpha": 1.0,
+        "effective_alpha": 0.43193404186179013,
+        "weights_sha256": "95ad0aef21c541b814ec50626fd4d36b51eb4abeed7e9f524a461d9677f098b2"
+      },
+      "passes": 3,
+      "updates": 36,
+      "directory": "/storage/spec_dec/b4b-full-pilot-2026-12-04/M4/resume-000012/step-000036",
+      "adapter_sha256": "893f333831b509b68d17eed8b0a8f513b2189eb6f0688fc51f62da61dc0c343e",
+      "adapter_tensor_sha256": "4e2742715bfc00a4d7ae569b1b3a77bfbe39d28f6954dbdc1a85d0474762f01a",
+      "initialization_id": "da5f38c15cf63471c37e82583ce15e00a0b810a234825e54b16af718007526a0",
+      "training_cohort_sha256": "6940e7a43b1cbba508852ffc82529ad898b7c16fc5a6a76794107bebbf251d05",
+      "training_order_sha256": "d91d2488d92be424e05bac9ab947b2aee48492a8d0719e90c36c63f46c937169",
+      "exposure": {
+        "pg19": {
+          "examples": 36,
+          "input_tokens": 181596,
+          "supervised_tokens": 9600
+        },
+        "retrieval": {
+          "examples": 270,
+          "input_tokens": 1328484,
+          "supervised_tokens": 1530
+        },
+        "ultrachat": {
+          "examples": 45,
+          "input_tokens": 45366,
+          "supervised_tokens": 11199
+        }
+      },
+      "budget": {
+        "updates": 36,
+        "examples": 351,
+        "processed_input_tokens": 1555446,
+        "supervised_positions": 22329
+      },
+      "frozen_parameters_verified": true,
+      "adapter_tensors_reloaded_exactly": 192,
+      "training_window_seconds": 423.79666478186846,
+      "cache_read_seconds": 16.7733700517565,
+      "peak_gpu_allocated_bytes": 19962301440,
+      "peak_gpu_reserved_bytes": 28284289024,
+      "gpu": {
+        "uuid": "GPU-dfb2449a-9eff-e868-3597-2c448c9a8e48",
+        "name": "NVIDIA GeForce RTX 5090",
+        "free_memory_bytes": 31578914816,
+        "utilization_percent": 0,
+        "free_storage_before_bytes": 129152729088
+      },
+      "checkpoint_bytes": 26175051
+    },
+    {
+      "validation_status": "passed",
+      "method": "M4",
+      "alpha": 0.43193404186179013,
+      "weighting": {
+        "mechanism": "M4",
+        "alpha": null,
+        "match_added_mass": true,
+        "sensitivity_alpha": 1.0,
+        "effective_alpha": 0.43193404186179013,
+        "weights_sha256": "95ad0aef21c541b814ec50626fd4d36b51eb4abeed7e9f524a461d9677f098b2"
+      },
+      "passes": 5,
+      "updates": 60,
+      "directory": "/storage/spec_dec/b4b-full-pilot-2026-12-04/M4/resume-000012/step-000060",
+      "adapter_sha256": "63fff01d006eba2c1e5e9c8647192dd1d264cef117c3aaf0bef1a954edf5b9cc",
+      "adapter_tensor_sha256": "11a523c21b3381901c7fa3955a369b3730189e32cb81ecbc2a66c9d281a1c734",
+      "initialization_id": "da5f38c15cf63471c37e82583ce15e00a0b810a234825e54b16af718007526a0",
+      "training_cohort_sha256": "6940e7a43b1cbba508852ffc82529ad898b7c16fc5a6a76794107bebbf251d05",
+      "training_order_sha256": "d91d2488d92be424e05bac9ab947b2aee48492a8d0719e90c36c63f46c937169",
+      "exposure": {
+        "pg19": {
+          "examples": 60,
+          "input_tokens": 302660,
+          "supervised_tokens": 16000
+        },
+        "retrieval": {
+          "examples": 450,
+          "input_tokens": 2214140,
+          "supervised_tokens": 2550
+        },
+        "ultrachat": {
+          "examples": 75,
+          "input_tokens": 75610,
+          "supervised_tokens": 18665
+        }
+      },
+      "budget": {
+        "updates": 60,
+        "examples": 585,
+        "processed_input_tokens": 2592410,
+        "supervised_positions": 37215
+      },
+      "frozen_parameters_verified": true,
+      "adapter_tensors_reloaded_exactly": 192,
+      "training_window_seconds": 704.963473720476,
+      "cache_read_seconds": 27.661743441596627,
+      "peak_gpu_allocated_bytes": 19962301440,
+      "peak_gpu_reserved_bytes": 28284289024,
+      "gpu": {
+        "uuid": "GPU-dfb2449a-9eff-e868-3597-2c448c9a8e48",
+        "name": "NVIDIA GeForce RTX 5090",
+        "free_memory_bytes": 31578914816,
+        "utilization_percent": 0,
+        "free_storage_before_bytes": 129152729088
+      },
+      "checkpoint_bytes": 26175053
+    },
+    {
+      "validation_status": "passed",
+      "method": "M5",
+      "alpha": 3.0678283251004945,
+      "weighting": {
+        "mechanism": "M5",
+        "alpha": null,
+        "match_added_mass": true,
+        "sensitivity_alpha": 1.0,
+        "effective_alpha": 3.0678283251004945,
+        "weights_sha256": "f6df32a72215e7a5be1345385e37ee755dbe9033bccad5409b7d1d215b3ef013"
+      },
+      "passes": 1,
+      "updates": 12,
+      "directory": "/storage/spec_dec/b4b-full-pilot-2026-12-04/M5/step-000012",
+      "adapter_sha256": "423c849184e4bc3233d0e942713684b0500cb031efd03e630b372350eebe240e",
+      "adapter_tensor_sha256": "b60a18b010cb5ee724b5c9821f4b915448992a7ca6475444fd0b06111af91c88",
+      "initialization_id": "da5f38c15cf63471c37e82583ce15e00a0b810a234825e54b16af718007526a0",
+      "training_cohort_sha256": "6940e7a43b1cbba508852ffc82529ad898b7c16fc5a6a76794107bebbf251d05",
+      "training_order_sha256": "d91d2488d92be424e05bac9ab947b2aee48492a8d0719e90c36c63f46c937169",
+      "exposure": {
+        "pg19": {
+          "examples": 12,
+          "input_tokens": 60532,
+          "supervised_tokens": 3200
+        },
+        "retrieval": {
+          "examples": 90,
+          "input_tokens": 442828,
+          "supervised_tokens": 510
+        },
+        "ultrachat": {
+          "examples": 15,
+          "input_tokens": 15122,
+          "supervised_tokens": 3733
+        }
+      },
+      "budget": {
+        "updates": 12,
+        "examples": 117,
+        "processed_input_tokens": 518482,
+        "supervised_positions": 7443
+      },
+      "frozen_parameters_verified": true,
+      "adapter_tensors_reloaded_exactly": 192,
+      "training_window_seconds": 142.09589698538184,
+      "cache_read_seconds": 5.568624120205641,
+      "peak_gpu_allocated_bytes": 19954664960,
+      "peak_gpu_reserved_bytes": 29293019136,
+      "gpu": {
+        "uuid": "GPU-c62a3b14-42bb-3c9b-c2b2-3374726b1a02",
+        "name": "NVIDIA GeForce RTX 5090",
+        "free_memory_bytes": 32007782400,
+        "utilization_percent": 0,
+        "free_storage_before_bytes": 129152692224
+      },
+      "checkpoint_bytes": 26174968
+    },
+    {
+      "validation_status": "passed",
+      "method": "M5",
+      "alpha": 3.0678283251004945,
+      "weighting": {
+        "mechanism": "M5",
+        "alpha": null,
+        "match_added_mass": true,
+        "sensitivity_alpha": 1.0,
+        "effective_alpha": 3.0678283251004945,
+        "weights_sha256": "f6df32a72215e7a5be1345385e37ee755dbe9033bccad5409b7d1d215b3ef013"
+      },
+      "passes": 3,
+      "updates": 36,
+      "directory": "/storage/spec_dec/b4b-full-pilot-2026-12-04/M5/step-000036",
+      "adapter_sha256": "31369985d25557a05de6a546fd661dc6ee00521b1d781188cce360879432e764",
+      "adapter_tensor_sha256": "76a52f9f4c640d443f1436fe84bf65b4f22d1e9a27ed70eea0d7c39c26e5d5a7",
+      "initialization_id": "da5f38c15cf63471c37e82583ce15e00a0b810a234825e54b16af718007526a0",
+      "training_cohort_sha256": "6940e7a43b1cbba508852ffc82529ad898b7c16fc5a6a76794107bebbf251d05",
+      "training_order_sha256": "d91d2488d92be424e05bac9ab947b2aee48492a8d0719e90c36c63f46c937169",
+      "exposure": {
+        "pg19": {
+          "examples": 36,
+          "input_tokens": 181596,
+          "supervised_tokens": 9600
+        },
+        "retrieval": {
+          "examples": 270,
+          "input_tokens": 1328484,
+          "supervised_tokens": 1530
+        },
+        "ultrachat": {
+          "examples": 45,
+          "input_tokens": 45366,
+          "supervised_tokens": 11199
+        }
+      },
+      "budget": {
+        "updates": 36,
+        "examples": 351,
+        "processed_input_tokens": 1555446,
+        "supervised_positions": 22329
+      },
+      "frozen_parameters_verified": true,
+      "adapter_tensors_reloaded_exactly": 192,
+      "training_window_seconds": 424.95649445056915,
+      "cache_read_seconds": 16.53357150219381,
+      "peak_gpu_allocated_bytes": 19963201024,
+      "peak_gpu_reserved_bytes": 29293019136,
+      "gpu": {
+        "uuid": "GPU-c62a3b14-42bb-3c9b-c2b2-3374726b1a02",
+        "name": "NVIDIA GeForce RTX 5090",
+        "free_memory_bytes": 32007782400,
+        "utilization_percent": 0,
+        "free_storage_before_bytes": 129152692224
+      },
+      "checkpoint_bytes": 26174974
+    },
+    {
+      "validation_status": "passed",
+      "method": "M5",
+      "alpha": 3.0678283251004945,
+      "weighting": {
+        "mechanism": "M5",
+        "alpha": null,
+        "match_added_mass": true,
+        "sensitivity_alpha": 1.0,
+        "effective_alpha": 3.0678283251004945,
+        "weights_sha256": "f6df32a72215e7a5be1345385e37ee755dbe9033bccad5409b7d1d215b3ef013"
+      },
+      "passes": 5,
+      "updates": 60,
+      "directory": "/storage/spec_dec/b4b-full-pilot-2026-12-04/M5/step-000060",
+      "adapter_sha256": "23ab8cfe7e88869b89036a5bad061200a2b5ac8b655978dee18353505dbaf412",
+      "adapter_tensor_sha256": "b7781a6041063d2b19a85f0cfebce3d3a42b8ac9e513c4c8fa3aa58a094a6e74",
+      "initialization_id": "da5f38c15cf63471c37e82583ce15e00a0b810a234825e54b16af718007526a0",
+      "training_cohort_sha256": "6940e7a43b1cbba508852ffc82529ad898b7c16fc5a6a76794107bebbf251d05",
+      "training_order_sha256": "d91d2488d92be424e05bac9ab947b2aee48492a8d0719e90c36c63f46c937169",
+      "exposure": {
+        "pg19": {
+          "examples": 60,
+          "input_tokens": 302660,
+          "supervised_tokens": 16000
+        },
+        "retrieval": {
+          "examples": 450,
+          "input_tokens": 2214140,
+          "supervised_tokens": 2550
+        },
+        "ultrachat": {
+          "examples": 75,
+          "input_tokens": 75610,
+          "supervised_tokens": 18665
+        }
+      },
+      "budget": {
+        "updates": 60,
+        "examples": 585,
+        "processed_input_tokens": 2592410,
+        "supervised_positions": 37215
+      },
+      "frozen_parameters_verified": true,
+      "adapter_tensors_reloaded_exactly": 192,
+      "training_window_seconds": 708.1024000830948,
+      "cache_read_seconds": 27.526961211115122,
+      "peak_gpu_allocated_bytes": 19963201024,
+      "peak_gpu_reserved_bytes": 29293019136,
+      "gpu": {
+        "uuid": "GPU-c62a3b14-42bb-3c9b-c2b2-3374726b1a02",
+        "name": "NVIDIA GeForce RTX 5090",
+        "free_memory_bytes": 32007782400,
+        "utilization_percent": 0,
+        "free_storage_before_bytes": 129152692224
+      },
+      "checkpoint_bytes": 26174977
+    },
+    {
+      "validation_status": "passed",
+      "method": "M-Entropy",
+      "alpha": 0.3436655223414846,
+      "weighting": {
+        "mechanism": "M-Entropy",
+        "alpha": null,
+        "match_added_mass": true,
+        "sensitivity_alpha": 1.0,
+        "effective_alpha": 0.3436655223414846,
+        "weights_sha256": "8e2ad8b4dd55b3f177e324f248c84fa41f731710172dc090a21d7fa982c327a5"
+      },
+      "passes": 1,
+      "updates": 12,
+      "directory": "/storage/spec_dec/b4b-full-pilot-2026-12-04/M-Entropy/step-000012",
+      "adapter_sha256": "e68582fc461c227baa391e54526ad4a15de5b73deda707b9bcd0e860c3fd3952",
+      "adapter_tensor_sha256": "6fba4f4a83aaa795c4339bc02f946ce94ce058768ea21c7fd4671ea70f024db5",
+      "initialization_id": "da5f38c15cf63471c37e82583ce15e00a0b810a234825e54b16af718007526a0",
+      "training_cohort_sha256": "6940e7a43b1cbba508852ffc82529ad898b7c16fc5a6a76794107bebbf251d05",
+      "training_order_sha256": "d91d2488d92be424e05bac9ab947b2aee48492a8d0719e90c36c63f46c937169",
+      "exposure": {
+        "pg19": {
+          "examples": 12,
+          "input_tokens": 60532,
+          "supervised_tokens": 3200
+        },
+        "retrieval": {
+          "examples": 90,
+          "input_tokens": 442828,
+          "supervised_tokens": 510
+        },
+        "ultrachat": {
+          "examples": 15,
+          "input_tokens": 15122,
+          "supervised_tokens": 3733
+        }
+      },
+      "budget": {
+        "updates": 12,
+        "examples": 117,
+        "processed_input_tokens": 518482,
+        "supervised_positions": 7443
+      },
+      "frozen_parameters_verified": true,
+      "adapter_tensors_reloaded_exactly": 192,
+      "training_window_seconds": 141.27491561695933,
+      "cache_read_seconds": 5.555385701358318,
+      "peak_gpu_allocated_bytes": 19954664960,
+      "peak_gpu_reserved_bytes": 25050480640,
+      "gpu": {
+        "uuid": "GPU-dfb2449a-9eff-e868-3597-2c448c9a8e48",
+        "name": "NVIDIA GeForce RTX 5090",
+        "free_memory_bytes": 31578914816,
+        "utilization_percent": 0,
+        "free_storage_before_bytes": 129046761472
+      },
+      "checkpoint_bytes": 26175004
+    },
+    {
+      "validation_status": "passed",
+      "method": "M-Entropy",
+      "alpha": 0.3436655223414846,
+      "weighting": {
+        "mechanism": "M-Entropy",
+        "alpha": null,
+        "match_added_mass": true,
+        "sensitivity_alpha": 1.0,
+        "effective_alpha": 0.3436655223414846,
+        "weights_sha256": "8e2ad8b4dd55b3f177e324f248c84fa41f731710172dc090a21d7fa982c327a5"
+      },
+      "passes": 3,
+      "updates": 36,
+      "directory": "/storage/spec_dec/b4b-full-pilot-2026-12-04/M-Entropy/step-000036",
+      "adapter_sha256": "d27a33716efc106b9c4f9b1ce9c067b007b982bad95e5398c6f2e33bf6b7bf4b",
+      "adapter_tensor_sha256": "32433c7a70be6581503d1eb7fbe9780b96f791c52e0be201d429d477c19b8240",
+      "initialization_id": "da5f38c15cf63471c37e82583ce15e00a0b810a234825e54b16af718007526a0",
+      "training_cohort_sha256": "6940e7a43b1cbba508852ffc82529ad898b7c16fc5a6a76794107bebbf251d05",
+      "training_order_sha256": "d91d2488d92be424e05bac9ab947b2aee48492a8d0719e90c36c63f46c937169",
+      "exposure": {
+        "pg19": {
+          "examples": 36,
+          "input_tokens": 181596,
+          "supervised_tokens": 9600
+        },
+        "retrieval": {
+          "examples": 270,
+          "input_tokens": 1328484,
+          "supervised_tokens": 1530
+        },
+        "ultrachat": {
+          "examples": 45,
+          "input_tokens": 45366,
+          "supervised_tokens": 11199
+        }
+      },
+      "budget": {
+        "updates": 36,
+        "examples": 351,
+        "processed_input_tokens": 1555446,
+        "supervised_positions": 22329
+      },
+      "frozen_parameters_verified": true,
+      "adapter_tensors_reloaded_exactly": 192,
+      "training_window_seconds": 422.7666786760092,
+      "cache_read_seconds": 16.474723994731903,
+      "peak_gpu_allocated_bytes": 19963201024,
+      "peak_gpu_reserved_bytes": 25050480640,
+      "gpu": {
+        "uuid": "GPU-dfb2449a-9eff-e868-3597-2c448c9a8e48",
+        "name": "NVIDIA GeForce RTX 5090",
+        "free_memory_bytes": 31578914816,
+        "utilization_percent": 0,
+        "free_storage_before_bytes": 129046761472
+      },
+      "checkpoint_bytes": 26175011
+    },
+    {
+      "validation_status": "passed",
+      "method": "M-Entropy",
+      "alpha": 0.3436655223414846,
+      "weighting": {
+        "mechanism": "M-Entropy",
+        "alpha": null,
+        "match_added_mass": true,
+        "sensitivity_alpha": 1.0,
+        "effective_alpha": 0.3436655223414846,
+        "weights_sha256": "8e2ad8b4dd55b3f177e324f248c84fa41f731710172dc090a21d7fa982c327a5"
+      },
+      "passes": 5,
+      "updates": 60,
+      "directory": "/storage/spec_dec/b4b-full-pilot-2026-12-04/M-Entropy/step-000060",
+      "adapter_sha256": "a573acceffd54f38e328e77e0999e6c0a2a0b72272f226baba20655012b4b449",
+      "adapter_tensor_sha256": "c679a8be153f7608d92615d1089d127200e8356d41f35ae0aeca1db51165b90a",
+      "initialization_id": "da5f38c15cf63471c37e82583ce15e00a0b810a234825e54b16af718007526a0",
+      "training_cohort_sha256": "6940e7a43b1cbba508852ffc82529ad898b7c16fc5a6a76794107bebbf251d05",
+      "training_order_sha256": "d91d2488d92be424e05bac9ab947b2aee48492a8d0719e90c36c63f46c937169",
+      "exposure": {
+        "pg19": {
+          "examples": 60,
+          "input_tokens": 302660,
+          "supervised_tokens": 16000
+        },
+        "retrieval": {
+          "examples": 450,
+          "input_tokens": 2214140,
+          "supervised_tokens": 2550
+        },
+        "ultrachat": {
+          "examples": 75,
+          "input_tokens": 75610,
+          "supervised_tokens": 18665
+        }
+      },
+      "budget": {
+        "updates": 60,
+        "examples": 585,
+        "processed_input_tokens": 2592410,
+        "supervised_positions": 37215
+      },
+      "frozen_parameters_verified": true,
+      "adapter_tensors_reloaded_exactly": 192,
+      "training_window_seconds": 704.2156208716333,
+      "cache_read_seconds": 27.368630215525627,
+      "peak_gpu_allocated_bytes": 19963201024,
+      "peak_gpu_reserved_bytes": 25050480640,
+      "gpu": {
+        "uuid": "GPU-dfb2449a-9eff-e868-3597-2c448c9a8e48",
+        "name": "NVIDIA GeForce RTX 5090",
+        "free_memory_bytes": 31578914816,
+        "utilization_percent": 0,
+        "free_storage_before_bytes": 129046761472
+      },
+      "checkpoint_bytes": 26175013
+    }
+  ],
+  "validation_split_manifest": "data/processed/b4a-validation-final/validation.json",
+  "member_a_generation_manifest": "data/processed/b4a-validation-final/member-a.json"
+}

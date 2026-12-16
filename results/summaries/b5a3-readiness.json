@@ -1,0 +1,116 @@
+{
+  "status": "ready_for_B5_B",
+  "smokes": {
+    "M2": {
+      "gpu": {
+        "uuid": "GPU-dfb2449a-9eff-e868-3597-2c448c9a8e48",
+        "name": "NVIDIA GeForce RTX 5090",
+        "free_memory_bytes": 31578914816,
+        "utilization_percent": 0
+      },
+      "wall_seconds": 24.47217701934278,
+      "setup_and_reload_seconds": 13.914193900302052,
+      "gradient_norm": 1.4158828258514404,
+      "denominator": 1036.0,
+      "peak_allocated_bytes": 19945633792,
+      "peak_reserved_bytes": 25209864192,
+      "checkpoint_bytes": 26211347,
+      "adapter_tensors_reloaded_exactly": 192,
+      "reload_logit_delta": 0.0
+    },
+    "M3": {
+      "gpu": {
+        "uuid": "GPU-c62a3b14-42bb-3c9b-c2b2-3374726b1a02",
+        "name": "NVIDIA GeForce RTX 5090",
+        "free_memory_bytes": 32007782400,
+        "utilization_percent": 0
+      },
+      "wall_seconds": 24.52279999665916,
+      "setup_and_reload_seconds": 13.934992671012878,
+      "gradient_norm": 1.8152867555618286,
+      "denominator": 1082.9557576179504,
+      "peak_allocated_bytes": 19945633792,
+      "peak_reserved_bytes": 29473374208,
+      "checkpoint_bytes": 26211516,
+      "adapter_tensors_reloaded_exactly": 192,
+      "reload_logit_delta": 0.0
+    },
+    "M3-Random": {
+      "gpu": {
+        "uuid": "GPU-dfb2449a-9eff-e868-3597-2c448c9a8e48",
+        "name": "NVIDIA GeForce RTX 5090",
+        "free_memory_bytes": 31578914816,
+        "utilization_percent": 0
+      },
+      "wall_seconds": 24.46543793566525,
+      "setup_and_reload_seconds": 11.992310483008623,
+      "gradient_norm": 2.045299530029297,
+      "denominator": 1108.477991104126,
+      "peak_allocated_bytes": 19945633792,
+      "peak_reserved_bytes": 25209864192,
+      "checkpoint_bytes": 26211535,
+      "adapter_tensors_reloaded_exactly": 192,
+      "reload_logit_delta": 0.0
+    },
+    "M-Entropy": {
+      "gpu": {
+        "uuid": "GPU-c62a3b14-42bb-3c9b-c2b2-3374726b1a02",
+        "name": "NVIDIA GeForce RTX 5090",
+        "free_memory_bytes": 32007782400,
+        "utilization_percent": 0
+      },
+      "wall_seconds": 24.593195335939527,
+      "setup_and_reload_seconds": 12.013505740091205,
+      "gradient_norm": 1.3600151538848877,
+      "denominator": 1111.8354287147522,
+      "peak_allocated_bytes": 19945633792,
+      "peak_reserved_bytes": 29473374208,
+      "checkpoint_bytes": 26211720,
+      "adapter_tensors_reloaded_exactly": 192,
+      "reload_logit_delta": 0.0
+    }
+  },
+  "b4_measured_causal_input_tokens_per_second": {
+    "M2": 3652.4873771198017,
+    "M3": 3677.277491099188,
+    "M3-Random": 3651.0452123022906,
+    "M-Entropy": 3681.273069164924
+  },
+  "estimated_gpu_hours": {
+    "M2": {
+      "1": 0.3795291844782979,
+      "2": 0.7590583689565958,
+      "3": 1.1385875534348937
+    },
+    "M3": {
+      "1": 0.3769706145132915,
+      "2": 0.753941229026583,
+      "3": 1.1309118435398744
+    },
+    "M3-Random": {
+      "1": 0.3796790987097703,
+      "2": 0.7593581974195406,
+      "3": 1.1390372961293107
+    },
+    "M-Entropy": {
+      "1": 0.37656145836255855,
+      "2": 0.7531229167251171,
+      "3": 1.1296843750876755
+    }
+  },
+  "all_four_estimated_three_pass_gpu_hours": 4.5382210681917545,
+  "estimated_two_worker_balanced_hours": 2.277624849564204,
+  "all_production_checkpoint_bytes_estimate": 314540640,
+  "reproduction_files": "configs/b5/training",
+  "cpu_tests": 283,
+  "source_group_bootstrap_draws": 2000,
+  "storage_after_smoke": {
+    "/storage": 98244075520,
+    "/workspace": 2403250176
+  },
+  "gpu_free_mib_after_smoke": [
+    30116,
+    30525
+  ],
+  "production_export_rejected_disposable_checkpoint": true
+}

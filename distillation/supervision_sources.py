@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 from analysis.sensitivity_report import read_run
-from data.dataset_manifest import sha256
+from data.dataset_manifest import read_split, sha256
 from models.prepare_models import MODEL_CONFIG, ROOT
 
 DEFAULT_WINDOW = "512_preserved"
@@ -101,8 +101,7 @@ def load_sources(directories, window=DEFAULT_WINDOW):
                 or sha256(artifact) != meta["dataset_payload_sha256"]
                 or dataset["dataset_version"] != meta["dataset_version"]):
             raise ValueError(f"Frozen dataset files differ from their scoring provenance: {data_dir}")
-        source_rows = {row["sample_id"]: row for row in json_lines(artifact)
-                       if row["split"] == meta["configuration"]["split"]}
+        source_rows = {row["sample_id"]: row for row in read_split(artifact, meta["configuration"]["split"])}
         fingerprints.append({
             "run": directory.name, "summary_sha256": sha256(directory / "summary.json"),
             "scores_sha256": meta["artifacts"]["rows.jsonl"]["sha256"],

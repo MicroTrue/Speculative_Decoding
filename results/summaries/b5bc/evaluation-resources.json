@@ -1,0 +1,50 @@
+{
+  "b5": {
+    "examples": 521,
+    "rows": 6773,
+    "positions_per_variant": 57373,
+    "teacher_top1_changes_from_frozen": 0,
+    "elapsed_seconds": 2012.4595239069313,
+    "total_seconds": 2033.6924487911165,
+    "variants": 13,
+    "rows_sha256": "a19f66308ccb64ec93b686a3728d9395140fe059f1135cd5694c9627628e12d1",
+    "workers": [
+      {
+        "examples": 261,
+        "variants": 13,
+        "rows": 3393,
+        "positions_per_variant": 28791,
+        "teacher_top1_changes_from_frozen": 0,
+        "elapsed_seconds": 1078.8337152265012,
+        "total_seconds": 1089.596969526261,
+        "peak_gpu_allocated_bytes": 15886289920,
+        "peak_gpu_reserved_bytes": 19910361088,
+        "rows_sha256": "cc1cefa2701cbe53dd4decdd7f6e69cd95815c476560729016ae3cdc9b090265"
+      },
+      {
+        "examples": 260,
+        "variants": 13,
+        "rows": 3380,
+        "positions_per_variant": 28582,
+        "teacher_top1_changes_from_frozen": 0,
+        "elapsed_seconds": 933.62580868043,
+        "total_seconds": 944.0954792648554,
+        "peak_gpu_allocated_bytes": 15886289920,
+        "peak_gpu_reserved_bytes": 19910361088,
+        "rows_sha256": "1078644858d49aebaffb9ac320d8c742b0fa2031f28fd5163210038aa261bfb3"
+      }
+    ]
+  },
+  "b4": {
+    "examples": 34,
+    "variants": 13,
+    "rows": 442,
+    "positions_per_variant": 5162,
+    "teacher_top1_changes_from_frozen": 0,
+    "elapsed_seconds": 111.96747045218945,
+    "total_seconds": 121.06260500475764,
+    "peak_gpu_allocated_bytes": 15887209472,
+    "peak_gpu_reserved_bytes": 20476592128,
+    "rows_sha256": "c56d83a6f2c4078ee7ab11f7b2ca4a86ff4c11a48d79f59cb2e7716fe0a4ddfc"
+  }
+}

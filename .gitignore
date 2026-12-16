@@ -51,6 +51,16 @@ logs/
 *.log
 /results/raw/
 /results/figures/
+/results/results.zip
+/member_a_handoff/
+/member_a_handoff.zip
+
+# Frozen experiment payloads kept in the research artifact store
+/configs/b4/full-pilot/cohort.json
+/configs/b5/training/cohort.json
+/configs/b5/training/*.np[yz]
+/configs/b5/training/random-control/positions.json
+/configs/b5/training/random-control/*.npz
 
 # Operating-system and office temporary files
 .DS_Store

@@ -1,0 +1,191 @@
+{
+  "split": "validation",
+  "frozen_validation_sha256": "db30efd7829d8d31704861d4b2dce137ba2b03459cd080f195031715720adf48",
+  "historical_b4_validation_sha256": "2c38226f4b0a16971ef2e40a618fffdda03a97a1634d6759da40b0cc018d92e9",
+  "datasets": {
+    "pg19": {
+      "manifest": "validation/pg19/manifest.json",
+      "manifest_sha256": "07949d80d79589e14e4610b0ecfc1689624c08051ddf00451c72e043c213129c",
+      "payload_sha256": "a2401268af05c61368ac579698077f64dbeefe62d367913c3d3353bd5c218b63",
+      "examples": 141,
+      "independent_groups": 40,
+      "supervised_positions": 41728
+    },
+    "retrieval": {
+      "manifest": "validation/retrieval/manifest.json",
+      "manifest_sha256": "0aee32fbf020bd8d2a4a7642acd37236d53e4a6ba50104f2110e1a7109563c94",
+      "payload_sha256": "8c2f03a91841154b3794d1c9aec7798a377a5f7abd6ad8ba1ff5eb26a5fb8505",
+      "examples": 320,
+      "independent_groups": 40,
+      "supervised_positions": 1744
+    },
+    "ultrachat": {
+      "manifest": "validation/ultrachat/manifest.json",
+      "manifest_sha256": "085da183eccc1b44d1d1cb6a902756a35316632b68ab73bd8f2598234564f864",
+      "payload_sha256": "97514d1489529f9efc5c0c53af62ec804ba50fae219a7920db68672add045f93",
+      "examples": 60,
+      "independent_groups": 60,
+      "supervised_positions": 13901
+    }
+  },
+  "score_configuration": {
+    "model": {
+      "id": "Qwen/Qwen2.5-3B-Instruct",
+      "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+    },
+    "model_pair_sha256": "0fd601843d1bf47a57fbffc2b1f21d9ebc6f1d800815ffe383ef646f31b8dc20",
+    "tokenizer": {
+      "id": "Qwen/Qwen2.5-3B-Instruct",
+      "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+    },
+    "vocabulary_size": 151936,
+    "precision": "float32",
+    "window_policy": "fixed_prompt_suffix_plus_identical_preceding_reference_tokens",
+    "window": "512_preserved",
+    "attention_backend": "sdpa"
+  },
+  "score_sources": [
+    {
+      "run": "retrieval",
+      "summary_sha256": "96a0c9c7138911e4928d811d3ccabdf8221a701c413378b73e6de0892767c54b",
+      "scores_sha256": "dad2d4b3fe9b61d9d83be8c7c8e2ff139fe9dc10ddfee6d067d88220012445df",
+      "dataset": "retrieval",
+      "dataset_version": "b1-v1",
+      "dataset_manifest_sha256": "0aee32fbf020bd8d2a4a7642acd37236d53e4a6ba50104f2110e1a7109563c94",
+      "dataset_manifest_path": "data/processed/b5a1/validation/retrieval/manifest.json",
+      "split": "validation",
+      "positions": 1744
+    },
+    {
+      "run": "pg19",
+      "summary_sha256": "a9d1c62901114f8334a6e86f80f68eb5160577719ca2c30fd82bcd6979ce05ed",
+      "scores_sha256": "7392523a5d7c62af3eefcd8b7b6942f74a9ee11fd673000b3b966eae28857a59",
+      "dataset": "pg19",
+      "dataset_version": "b1-v1",
+      "dataset_manifest_sha256": "07949d80d79589e14e4610b0ecfc1689624c08051ddf00451c72e043c213129c",
+      "dataset_manifest_path": "data/processed/b5a1/validation/pg19/manifest.json",
+      "split": "validation",
+      "positions": 41728
+    },
+    {
+      "run": "ultrachat",
+      "summary_sha256": "550cd44f415de44f533499b3df9ba16e28f2b47c5ac73f5d05a6b19d2034ff6d",
+      "scores_sha256": "fd5a3be5ba965197e2b515cd0dd203c82220702db657f9f2748e3e6b460c1a8f",
+      "dataset": "ultrachat",
+      "dataset_version": "b1-v1",
+      "dataset_manifest_sha256": "085da183eccc1b44d1d1cb6a902756a35316632b68ab73bd8f2598234564f864",
+      "dataset_manifest_path": "data/processed/b5a1/validation/ultrachat/manifest.json",
+      "split": "validation",
+      "positions": 13901
+    }
+  ],
+  "raw_training_quintile_edges": {
+    "retrieval": [
+      6.904599914037138e-09,
+      5.9602396504487964e-05,
+      2.481778907775879,
+      2.970132350921631
+    ],
+    "pg19": [
+      0.008460691198706629,
+      0.023902527242898944,
+      0.0460239976644516,
+      0.09516846090555194
+    ],
+    "ultrachat": [
+      0.0,
+      4.771848907694229e-05,
+      0.005255738459527493,
+      0.02561891525983811
+    ]
+  },
+  "ties": "value equal to boundary stays in the lower bin",
+  "percentile_method": "numpy linear",
+  "validation_bin_positions": {
+    "retrieval": {
+      "Q1": 463,
+      "Q2": 459,
+      "Q3": 248,
+      "Q4": 286,
+      "Q5": 288
+    },
+    "pg19": {
+      "Q1": 9433,
+      "Q2": 8374,
+      "Q3": 7721,
+      "Q4": 7482,
+      "Q5": 8718
+    },
+    "ultrachat": {
+      "Q1": 3706,
+      "Q2": 1072,
+      "Q3": 2932,
+      "Q4": 2724,
+      "Q5": 3467
+    }
+  },
+  "primary_checkpoint_pass": 3,
+  "trajectory_passes": [
+    1,
+    2,
+    3
+  ],
+  "M0": "pinned unadapted draft",
+  "primary_pairs": [
+    [
+      "M2",
+      "M0"
+    ],
+    [
+      "M3",
+      "M2"
+    ],
+    [
+      "M3",
+      "M3-Random"
+    ],
+    [
+      "M3",
+      "M-Entropy"
+    ]
+  ],
+  "sensitivity_interaction": {
+    "candidate": "M3",
+    "control": "M2",
+    "contrast": "Q5 minus Q1"
+  },
+  "required_strata": [
+    "all",
+    "source workload",
+    "natural text only (PG-19 and UltraChat)",
+    "PG-19 4096",
+    "PG-19 8192",
+    "retrieval evidence distance",
+    "sensitivity quintile within workload",
+    "UltraChat short-context categories"
+  ],
+  "bootstrap": {
+    "unit": "source group",
+    "draws": 2000,
+    "seed": 42,
+    "confidence_level": 0.95,
+    "paired": true,
+    "stratified_by_workload": true,
+    "report_token_weighted_and_group_balanced": true
+  },
+  "scoring": {
+    "precision": "float32",
+    "tf32": false,
+    "attention": "sdpa",
+    "batch_size": 1,
+    "teacher_forced": true,
+    "reuse_teacher_within_example": true,
+    "metrics": [
+      "kl",
+      "tv",
+      "top1",
+      "teacher_top1_probability",
+      "reference_top1"
+    ]
+  }
+}

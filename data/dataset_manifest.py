@@ -4,6 +4,7 @@ from collections import Counter, defaultdict
 import hashlib
 import json
 from pathlib import Path
+import re
 from uuid import uuid4
 
 
@@ -13,6 +14,23 @@ def sha256(path):
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def read_split(path, split):
+    """Decode only the requested rows of an already fingerprinted B1 or v3 payload."""
+    field = re.compile(rb'(?<!\\)"split"\s*:\s*"(train|validation|test)"')
+    with Path(path).open("rb") as stream:
+        for line in stream:
+            if not line.strip():
+                continue
+            match = field.search(line)
+            if match is None:
+                raise ValueError("Dataset row has no recognized split")
+            if match[1].decode("ascii") == split:
+                row = json.loads(line)
+                if row["split"] != split:
+                    raise ValueError("Decoded dataset split differs from the source record")
+                yield row
 
 
 def supervision(tokenizer, prompt, response, context_ids=None):
