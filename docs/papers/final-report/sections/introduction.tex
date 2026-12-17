@@ -1,0 +1,19 @@
+\section{Introduction}
+\label{sec:introduction}
+
+Autoregressive language models generate one token at a time. Each new token requires another target-model step, even when the prompt has already been processed. Speculative decoding uses a smaller draft model to propose several tokens and checks them together with a larger target model. When the two agree, one target pass can commit several tokens while preserving the target's greedy output \citep{leviathan23,chen23}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{figures/decoding.pdf}
+\caption{Greedy speculative decoding. The target commits the matching proposal prefix and supplies the correction at the first mismatch.}
+\label{fig:decoding}
+\end{figure}
+
+The draft's first disagreement with the target determines how much of a proposal block is useful. As Figure~\ref{fig:decoding} shows, a mismatch at the first token discards the remaining proposal suffix; a mismatch near the end allows most of the block to be committed. Long blocks create more potential progress but also cost more draft work. The relevant outcome is therefore not acceptance alone: prefill, drafting, verification, cache updates, and synchronization determine whether speculation is faster end to end \citep{yan25,mainardi26}.
+
+We ask whether a draft can be trained to agree more often on predictions that depend on information farther back in the prompt. We measure that dependence by comparing the frozen teacher's next-token distribution under the full prompt with its distribution under only the last 512 prompt tokens. Positions where the teacher changes more receive a bounded increase in their distillation weight. Uniform distillation, randomized sensitivity weights, and an entropy-weighted control test whether the location of the added weight matters.
+
+This problem has two challenges. Teacher sensitivity to removed context is only a proxy for speculative rejection, and better proposal acceptance may still fail to reduce latency. We address them with matched training controls, exact output checks, and timing against target-only generation. An earlier 200-prompt group evaluation found that training raises acceptance while the weighting-specific differences remain small. A separate segmented-graph pilot measured acceleration on a short prompt set. Our broader FP16 evaluation found exact validation subsets that were faster than target-only and a large acceptance gain on held-out retrieval, while the locked retrieval run remained slightly slower than target-only. Together, these results show a promising workload-specific path and identify the settings that need further confirmation.
+
+\textbf{Contributions.} (1) We define a teacher full-to-local KL score for context sensitivity and use it to weight draft distillation. (2) We compare sensitivity weighting with uniform, shuffled-sensitivity, and entropy controls. (3) We combine earlier group experiments with our FP16 7B evaluation while keeping their setups and cohorts distinct. (4) We analyze acceptance, exactness, and end-to-end time as separate outcomes.

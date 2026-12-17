@@ -1,0 +1,21 @@
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Speculative decoding}
+Leviathan et al. showed that a target can verify a block of draft tokens in parallel, reducing sequential target calls while preserving the target distribution \citep{leviathan23}. Chen et al. independently developed speculative sampling with a residual correction after rejection \citep{chen23}. Our experiments use greedy decoding, where correctness requires every emitted token and the stopping point to match target-only greedy generation.
+
+Medusa adds multiple future-token heads and verifies candidate trees \citep{medusa24}; EAGLE predicts target-side features to improve the proposals \citep{eagle24}. Online Speculative Decoding updates a draft from target feedback collected during service \citep{online24}. We keep a standalone 0.5B draft and a linear verification path, allowing us to focus on the training objective.
+
+Speculation has a cost balance. Yan et al. show that higher acceptance can coincide with lower throughput when draft depth or width raises proposal cost \citep{yan25}. Mainardi et al. document cases where small targets leave little work for a draft to save \citep{mainardi26}. MagicDec models long-context cache traffic and shows how limiting draft cache access can alter the latency/throughput tradeoff \citep{magicdec25}. These findings motivate our end-to-end timing and workload-specific analysis.
+
+\subsection{Distillation and training signals}
+Hinton et al. established training a smaller student from a teacher's probability distribution \citep{hinton15}. DistillSpec studies the effects of training-prefix sources and divergence choices on speculative drafts \citep{distillspec24}. LoRA adapts frozen model weights through low-rank updates, making it possible to compare compact draft updates under a shared architecture \citep{lora22}.
+
+Our signal differs from objectives that directly estimate whether a proposal position will be reached. Acceptance-aware training weights later draft steps by their chance of being verified \citep{xia26}. TIP studies on-policy token selection using student entropy and teacher--student divergence \citep{tip26}. We instead measure how much the teacher prediction changes when distant prompt context is removed. This score describes context dependence; it is not itself a rejection probability.
+
+\subsection{Long-context evidence and attribution}
+Liu et al. show that model use of relevant information can depend on where evidence appears in a long prompt \citep{liu24middle}. RULER shows that effective context length also depends on the task, with multi-item reasoning harder than single-item retrieval \citep{ruler24}. PG-19 supplies book continuations for long-range language modeling \citep{rae20}, and UltraChat supplies multi-turn instruction conversations \citep{ding23}. Controlled retrieval complements these natural workloads by varying evidence placement.
+
+ContextCite attributes model outputs to sources using repeated ablations and a sparse surrogate \citep{contextcite24}. Context-aware decoding contrasts predictions with and without supplied evidence during generation \citep{shi24}. Our single truncation contrast is cheaper to compute at many training positions, but cannot identify which sentence caused a distribution shift. We interpret it as sensitivity to the truncation intervention and use controlled retrieval as a separate check.
+
+In summary, earlier work shows that speculative decoding can save target calls, that systems cost may erase the savings, and that long-context predictions depend on the task and evidence placement. Our contribution is a training-time context-sensitivity signal evaluated against matched weighting controls and an exact-output, end-to-end systems test.

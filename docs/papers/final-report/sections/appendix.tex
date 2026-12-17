@@ -1,0 +1,102 @@
+\onecolumn
+\begingroup
+\setlength{\intextsep}{0pt}
+\setlength{\parskip}{2pt}
+\section*{Appendix}
+\addcontentsline{toc}{section}{Appendix}
+
+\subsection*{A. Earlier B8-E acceptance}
+Table~\ref{tab:appendix-acceptance} shows that all trained drafts accepted about 1.2 percentage points more proposals than M0. M4 uses confidence-weighted disagreement. The later sweep evaluates M-Entropy, which weights by teacher entropy.
+\begin{table}[H]
+\centering
+\caption{B8-E results on 200 prompts.}
+\label{tab:appendix-acceptance}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Draft & Accepted / proposed & Acceptance & Change vs. M0 (pp, 95\% interval) & Calls \\
+\midrule
+M0 & 10,204 / 22,357 & 45.641\% & Reference & 5,682 \\
+M2 & 10,299 / 21,986 & 46.843\% & +1.202 [+0.593,+1.816] & 5,594 \\
+M3 & 10,298 / 21,987 & 46.837\% & +1.196 [+0.582,+1.841] & 5,595 \\
+M3-Random & 10,298 / 21,994 & 46.822\% & +1.181 [+0.556,+1.808] & 5,595 \\
+M4 & 10,298 / 21,992 & 46.826\% & +1.185 [+0.566,+1.809] & 5,596 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection*{B. Earlier segmented-graph timing pilot}
+Table~\ref{tab:appendix-pilot} compares M0 and M3 on the same 17 prompts. Both ran faster than target-only decoding end to end.
+\begin{table}[H]
+\centering
+\caption{Segmented-graph end-to-end timing at $k=4$ on a 17-prompt pilot.}
+\label{tab:appendix-pilot}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Draft & Accepted / proposed & End-to-end (s) & End-to-end speedup & Decode speedup & Decode tok/s \\
+\midrule
+M0 & 882 / 1,800 & 22.89 & 1.556$\times$ & 1.742$\times$ & 74.46 \\
+M3 pass one & 897 / 1,742 & 22.43 & 1.585$\times$ & 1.785$\times$ & 76.47 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection*{C. Exact-output validation at $k=4$}
+Table~\ref{tab:appendix-validation} compares exact-output runs. Retrieval had full coverage and the largest acceptance gain.
+\begin{table}[H]
+\centering
+\caption{M0 and M3 pass-one validation results for prompts with exact speculative outputs.}
+\label{tab:appendix-validation}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Workload & Exact M3 prompts / total & M0 speedup & M3 speedup & M0 acceptance & M3 acceptance \\
+\midrule
+PG-19 & 99 / 113 & 1.196$\times$ & 1.198$\times$ & 45.5\% & 45.9\% \\
+Retrieval & 256 / 256 & 0.933$\times$ & 0.949$\times$ & 61.3\% & 92.4\% \\
+UltraChat & 42 / 48 & 1.447$\times$ & 1.512$\times$ & 45.8\% & 47.2\% \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection*{D. Held-out retrieval at the locked setting}
+In Table~\ref{tab:appendix-heldout}, all adapters improved acceptance over M0. Paired speedup differences from M2 (95\% CI) were M3 $+0.0006\times$ $[-0.0028,+0.0039]$, M3-Random $+0.0006\times$ $[-0.0017,+0.0031]$, and M-Entropy $+0.0008\times$ $[-0.0027,+0.0050]$. Each interval includes zero.
+\begin{table}[H]
+\centering
+\caption{Held-out results for retrieval at the validation-locked $k=8$.}
+\label{tab:appendix-heldout}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Draft & Acceptance & End-to-end speedup & Mean group speedup (95\% interval) & Decode tok/s \\
+\midrule
+M0 & 53.6\% & 0.938$\times$ & 0.938 [0.925,0.950] & 57.1 \\
+M2 pass three & 82.0\% & 0.966$\times$ & 0.966 [0.955,0.975] & 81.3 \\
+M3 pass one & 82.0\% & 0.966$\times$ & 0.966 [0.953,0.977] & 81.3 \\
+M3-Random pass two & 82.4\% & 0.966$\times$ & 0.966 [0.953,0.977] & 81.7 \\
+M-Entropy pass three & 82.7\% & 0.967$\times$ & 0.967 [0.959,0.974] & 82.6 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection*{E. Evaluation coverage}
+Table~\ref{tab:appendix-coverage} summarizes both phases. Only retrieval qualified for held-out speculative decoding.
+\begin{table}[H]
+\centering
+\caption{Full-sweep scope and locked settings.}
+\label{tab:appendix-coverage}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Measure & Validation & Held-out \\
+\midrule
+Prompts & 417 & 104 \\
+Repeat records & 65,052 & 2,520 \\
+Speculative mismatch records & 2,511 & 0 \\
+Draft length $k$ & 1, 4, 8 (all workloads) & 8 (retrieval only) \\
+Workloads run only with the target & --- & PG-19 and UltraChat \\
+\bottomrule
+\end{tabular*}
+\end{table}
+\endgroup

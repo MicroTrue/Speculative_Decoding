@@ -1,0 +1,92 @@
+\section{Evaluation}
+\label{sec:evaluation}
+
+\subsection{Setup and datasets}
+Our full evaluation used Qwen2.5-7B-Instruct as target and Qwen2.5-0.5B-Instruct as draft \citep{qwen25}, pinned to the revisions in the model-pair configuration. Both models ran in FP16 with SDPA, batch size one, greedy decoding, and segmented CUDA Graph draft execution. The context limit was 8,192 tokens. No FP32 target was used in our evaluation.
+
+The frozen workloads are PG-19 book continuation, UltraChat conversations, and controlled synthetic retrieval. Validation contains 417 prompts; the group-held-out set contains 104 prompts from disjoint source groups in the same generated evaluation bundle. This is a group-held-out comparison, not an independently supplied benchmark test split. Output budgets are 128 tokens for PG-19, 64 for UltraChat, and 16 for retrieval.
+\begin{table*}[t]
+\centering
+\caption{Evaluation prompts and output budgets.}
+\label{tab:data}
+\begin{tabular}{lrrr}
+\toprule
+Workload & Validation prompts & Held-out prompts & Output budget \\
+\midrule
+PG-19 & 113 & 28 & 128 tokens \\
+Controlled retrieval & 256 & 64 & 16 tokens \\
+UltraChat & 48 & 12 & 64 tokens \\
+\midrule
+Total & 417 & 104 & --- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Validation compared target-only, M0, and every supplied M2, M3, M3-Random, and M-Entropy pass (one through three) at $k=1,4,8$, with three timed repeats. A speculative result was included in speed summaries only when all output tokens and the stopping point matched that GPU's FP16 target-only sequence. Following the frozen selection rule, $k$ was selected from M2 pass three validation results: $k=8$ for retrieval and target-only for PG-19 and UltraChat, which had no draft length with complete exact coverage. The held-out speculative comparison is consequently for retrieval only.
+
+We also report two earlier group experiments separately: a 200-prompt training evaluation and a 17-prompt segmented-graph timing pilot. The training evaluation used one pass over 499,995 supervised positions, a 7B FP32 target, FP16 drafts, and $k=4$; it reports exactness and acceptance, while repeated timing was still in progress. The timing pilot used the segmented graph at $k=4$. Neither result is pooled with our FP16 run.
+
+Metrics are exact-output rate, accepted proposals divided by proposed tokens, end-to-end speedup from Eq.~\ref{eq:speedup}, decode speedup, and decode tokens per second. The earlier training evaluation's acceptance intervals and our held-out source-group bootstrap intervals are reported with their original methods.
+
+\subsection{Earlier group training and systems results}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{figures/b8e-acceptance.pdf}
+\caption{Acceptance in the 200-prompt training evaluation. All speculative outputs matched that run's FP32 target-only references.}
+\label{fig:b8e-acceptance}
+\end{figure}
+
+In B8-E, all 1,000 speculative sequences over 200 prompts matched target-only output. Figure~\ref{fig:b8e-acceptance} shows that distillation increased acceptance from 45.641\% for M0 to 46.822--46.843\% for the trained drafts. M3 and M2 differed by -0.007 percentage points (95\% interval [-0.200,+0.201]), leaving the effect of sensitivity weighting uncertain. Repeated latency measurements were still in progress.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{figures/segmented-pilot-speedup.pdf}
+\caption{End-to-end speedup in the earlier segmented-graph pilot.}
+\label{fig:pilot-speedup}
+\end{figure}
+
+The earlier segmented-graph pilot measured 1.585$\times$ end-to-end speedup for M3 at $k=4$ over 17 prompts, compared with 1.556$\times$ for M0. Figure~\ref{fig:pilot-speedup} shows that M3 reached 1.049$\times$ on retrieval, 1.505$\times$ on PG-19, and 1.920$\times$ on UltraChat. All 102 speculative conditions in that pilot matched target outputs.
+
+\subsection{Our FP16 validation results}
+All nine validation shards completed. Across 65,052 repeat records, 2,511 records were marked as speculative-output mismatches and excluded from speed summaries.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{figures/validation-k4-speedup.pdf}
+\caption{End-to-end speedup for M0 and M3 pass one at $k=4$ on correctness-matched validation subsets. The dashed line marks target-only parity.}
+\label{fig:validation-speedup}
+\end{figure}
+
+Figure~\ref{fig:validation-speedup} compares end-to-end speed on validation prompts whose speculative outputs matched target-only. At $k=4$, M3 pass one measured 1.198$\times$ on PG-19, 0.949$\times$ on retrieval, and 1.512$\times$ on UltraChat. The corresponding M0 rows measured 1.196$\times$, 0.933$\times$, and 1.447$\times$. UltraChat showed the largest speedups on these subsets.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{figures/validation-k4-exact-coverage.pdf}
+\caption{M3 pass-one prompts with exact speculative outputs at $k=4$. Complete coverage was available for retrieval; PG-19 and UltraChat were run target-only in the held-out phase.}
+\label{fig:validation-coverage}
+\end{figure}
+
+Figure~\ref{fig:validation-coverage} shows how many M3 pass-one outputs matched target-only at $k=4$. The checks passed for 99 of 113 PG-19 prompts, 256 of 256 retrieval prompts, and 42 of 48 UltraChat prompts. For the held-out selection, only retrieval achieved complete exact validation coverage.
+
+\subsection{Our held-out results}
+All nine held-out shards completed, covering 104 prompts and 2,520 repeated records. There were no mismatches in the speculative retrieval conditions.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{figures/heldout-retrieval-acceptance.pdf}
+\caption{Held-out retrieval proposal acceptance at the validation-locked $k=8$.}
+\label{fig:heldout-acceptance}
+\end{figure}
+
+Figure~\ref{fig:heldout-acceptance} shows that the trained adapters accepted 82.0--82.7\% of proposals at the locked $k=8$, up from 53.6\% for M0.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{figures/heldout-retrieval-speedup.pdf}
+\caption{Held-out retrieval end-to-end speedup at $k=8$. Values above the dashed line are faster than target-only.}
+\label{fig:heldout-speedup}
+\end{figure}
+
+Figure~\ref{fig:heldout-speedup} shows that the adapters raised the end-to-end speed ratio from 0.938$\times$ for M0 to 0.966--0.967$\times$. Retrieval generation still took slightly longer than target-only. Adapter speed differences from uniform M2 were about 0.001$\times$, and their paired confidence intervals included zero.
+
+Together, the evidence is promising: training raises acceptance, exact validation subsets demonstrate workload-specific speedups, and the earlier graph pilot indicates that lowering draft overhead can expose further system gains. The broad held-out result identifies the next step: improve exact speculative coverage on natural text and test more workloads on a new held-out cohort.

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="500" viewBox="0 0 860 500">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#182230} .title{font-size:23px;font-weight:700}.sub{font-size:13px;fill:#475467} .axis{font-size:12px;fill:#475467}.label{font-size:12px;font-weight:600} .legend{font-size:12px}</style>
+<text class="title" x="90" y="35">Earlier segmented-graph pilot: M3 at k=4</text>
+<text class="sub" x="90" y="60">17 prompts with segmented CUDA Graph drafting; pilot result, reported separately from our full evaluation.</text>
+<line x1="90" y1="420.0" x2="810" y2="420.0" stroke="#e4e7ec" stroke-width="1"/>
+<text class="axis" text-anchor="end" x="80" y="424.0">0.0</text>
+<line x1="90" y1="362.0" x2="810" y2="362.0" stroke="#e4e7ec" stroke-width="1"/>
+<text class="axis" text-anchor="end" x="80" y="366.0">0.4</text>
+<line x1="90" y1="304.0" x2="810" y2="304.0" stroke="#e4e7ec" stroke-width="1"/>
+<text class="axis" text-anchor="end" x="80" y="308.0">0.9</text>
+<line x1="90" y1="246.0" x2="810" y2="246.0" stroke="#e4e7ec" stroke-width="1"/>
+<text class="axis" text-anchor="end" x="80" y="250.0">1.3</text>
+<line x1="90" y1="188.0" x2="810" y2="188.0" stroke="#e4e7ec" stroke-width="1"/>
+<text class="axis" text-anchor="end" x="80" y="192.0">1.8</text>
+<line x1="90" y1="130.0" x2="810" y2="130.0" stroke="#e4e7ec" stroke-width="1"/>
+<text class="axis" text-anchor="end" x="80" y="134.0">2.2</text>
+<line x1="90" y1="288.2" x2="810" y2="288.2" stroke="#344054" stroke-width="2" stroke-dasharray="7,5"/>
+<text class="axis" x="808" y="281.2" text-anchor="end">1.0× target-only</text>
+<rect x="189.0" y="281.7" width="39.0" height="138.3" fill="#667085"/>
+<text class="label" text-anchor="middle" x="208.5" y="274.7">1.049×</text>
+<text class="axis" text-anchor="middle" x="210.0" y="445">Retrieval</text>
+<rect x="429.0" y="221.6" width="39.0" height="198.4" fill="#667085"/>
+<text class="label" text-anchor="middle" x="448.5" y="214.6">1.505×</text>
+<text class="axis" text-anchor="middle" x="450.0" y="445">PG-19</text>
+<rect x="669.0" y="166.9" width="39.0" height="253.1" fill="#667085"/>
+<text class="label" text-anchor="middle" x="688.5" y="159.9">1.920×</text>
+<text class="axis" text-anchor="middle" x="690.0" y="445">UltraChat</text>
+<text class="axis" transform="translate(24 275.0) rotate(-90)" text-anchor="middle">Target-only time / speculative time</text>
+<rect x="345.0" y="463" width="13" height="13" fill="#667085"/>
+<text class="legend" x="364.0" y="475">End-to-end speedup</text>
+</svg>

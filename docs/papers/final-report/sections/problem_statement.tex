@@ -1,0 +1,52 @@
+\section{Problem Statement}
+\label{sec:problem}
+
+Let $x$ be a prompt and $y_{<t}$ the reference response prefix before prediction position $t$. The frozen teacher's full-context distribution is
+\begin{equation}
+p_t^{F}(v)=p_T(v\mid x,y_{<t}),
+\end{equation}
+and its local-context distribution retains the last $L=512$ prompt tokens while preserving the same response history and original position IDs:
+\begin{equation}
+p_t^{L}(v)=p_T(v\mid x_{\mathrm{last}\,512},y_{<t}).
+\end{equation}
+The context-sensitivity score, in nats, is
+\begin{equation}
+s_t=\max\!\left(0,\sum_{v\in V}p_t^{F}(v)\log\frac{p_t^{F}(v)}{p_t^{L}(v)}\right),
+\label{eq:sensitivity}
+\end{equation}
+where $V$ is the shared usable vocabulary. The zero floor removes small negative roundoff.
+
+Let $q_{\theta,t}$ be the draft distribution on the full prefix. We train it with weighted forward KL:
+\begin{equation}
+\begin{aligned}
+\mathcal{L}(\theta)
+&=\frac{1}{\sum_{t\in\mathcal{T}}w_t}
+\sum_{t\in\mathcal{T}}w_t
+D_{\mathrm{KL}}(p_t^F\Vert q_{\theta,t}),\\
+D_{\mathrm{KL}}(p\Vert q)
+&=\sum_vp(v)\log\frac{p(v)}{q(v)}.
+\end{aligned}
+\label{eq:loss}
+\end{equation}
+M2 assigns $w_t=1$. M3 adds a bounded sensitivity weight. M3-Random permutes these increments within workload/context strata. M-Entropy is an entropy-based control with matched added weight. M0 is the pretrained draft.
+
+For a request, end-to-end speedup is
+\begin{equation}
+S_{\mathrm{e2e}}=\frac{T_{\mathrm{target-only}}}{T_{\mathrm{speculative}}}.
+\label{eq:speedup}
+\end{equation}
+A ratio above one is faster. If verification call $j$ checks $k_j$ proposals and commits $a_j$ before the first mismatch, pooled proposal acceptance is
+\begin{equation}
+A=\frac{\sum_j a_j}{\sum_j k_j}.
+\label{eq:acceptance}
+\end{equation}
+The objective is to improve draft agreement while preserving the target's exact greedy output and reducing end-to-end time. Acceptance and speedup are separate outcomes.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{figures/evidence-distance.pdf}
+\caption{Controlled retrieval changes the distance between the relevant evidence and the prediction while preserving the query and prompt length.}
+\label{fig:evidence-distance}
+\end{figure}
+
+As illustrated in Figure~\ref{fig:evidence-distance}, the controlled retrieval task moves relevant evidence farther from the prediction while keeping the query and prompt length fixed.

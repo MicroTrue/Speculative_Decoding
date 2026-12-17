@@ -1,0 +1,39 @@
+\documentclass{article}
+\usepackage{graphicx,booktabs,array,amsmath}
+\usepackage[hypertexnames=false]{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage[accepted]{mlsys2025}
+\usepackage[T1]{fontenc}
+\makeatletter
+\renewcommand{\Notice@String}{Machine Learning Systems course project.}
+\makeatother
+\mlsystitlerunning{Dependency-Aware Distillation for Speculative Decoding}
+\begin{document}
+\twocolumn[
+\mlsystitle{Dependency-Aware Distillation for Speculative Decoding}
+\begin{mlsysauthorlist}
+\textbf{Anonymous Authors}\\
+{\small Machine Learning Systems course project}
+\end{mlsysauthorlist}
+\mlsyskeywords{Speculative decoding, knowledge distillation, long context}
+\vskip 0.25in
+]
+\chead{\small\bfseries Dependency-Aware Distillation for Speculative Decoding}
+\raggedbottom
+\setlength{\intextsep}{8pt}
+
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/problem_statement}
+\input{sections/algorithm_design}
+\input{sections/evaluation}
+\input{sections/conclusion}
+\input{sections/appendix}
+\twocolumn
+
+\bibliographystyle{mlsys2025}
+\urlstyle{same}
+\setlength{\bibsep}{2pt plus 0.5pt}
+\renewcommand{\refname}{References}
+\bibliography{references}
+\end{document}

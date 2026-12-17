@@ -1,0 +1,20 @@
+\section{Algorithm Design}
+\label{sec:algorithm}
+
+\subsection{Scoring and adapter training}
+For every supervised training position, run the frozen 7B teacher with the full prompt and with the last 512 prompt tokens. Keep the response history and position IDs identical. Compute Eq.~\ref{eq:sensitivity} and fit its scale on training positions only.
+
+The B8B sensitivity P95 is $c=2.122140$ nats. The weighting rules are
+\begin{align}
+w_t^{\mathrm{M2}}&=1,\\
+w_t^{\mathrm{M3}}&=1+\min(1,s_t/c),\\
+w_t^{\mathrm{M3-Random}}&=w_{\pi(t)}^{\mathrm{M3}},
+\end{align}
+where $\pi$ permutes weights within workload and context strata. M-Entropy uses normalized teacher entropy for its increment and matches the total extra weight of M3. Base weight one keeps every valid supervised position in the objective.
+
+The supplied B8B adapters use rank-16 LoRA, alpha 32, zero dropout, and the attention query, key, value, and output projections. Methods share an adapter initialization; passes one, two, and three are evaluated separately. This keeps training architecture and initialization comparable while changing the weight assignment.
+
+\subsection{Greedy speculative generation}
+The draft proposes up to $k$ tokens from the committed history. The target evaluates the proposal block under causal attention. The decoder commits the longest matching prefix. At the first mismatch it emits the target token and discards the remaining draft suffix. If all proposals match and the output limit permits, the target emits a bonus token. The cache is rolled back to the committed prefix before the next round.
+
+The evaluation uses a segmented CUDA Graph draft. Stable draft computations are captured and replayed, while variable-length KV-cache updates and target verification remain in the established decoder path. A target-only run on the same GPU and prompts measures the end-to-end baseline.

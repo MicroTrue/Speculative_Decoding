@@ -1,0 +1,8 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+We studied dependency-aware distillation for a smaller draft model. The method measures how much the frozen teacher's prediction changes when distant prompt context is truncated, then gives those positions a bounded increase in distillation weight. Uniform, randomized-weight, and entropy controls test whether the position-specific signal adds value beyond ordinary distillation.
+
+Our group's earlier B8-E evaluation exactly matched target-only output on 1,000 speculative sequences and measured an approximately 1.2 percentage-point acceptance improvement after training. Our FP16 held-out retrieval evaluation measured acceptance rising from about 54\% for M0 to about 82\% for the trained adapters. The adapter changes did not clearly outperform uniform M2 in speed. The earlier graph pilot and our exact validation subsets show that useful end-to-end acceleration is achievable on selected conditions.
+
+The current full held-out speed measurement is more specific: retrieval at $k=8$ remained slightly slower than target-only, while PG-19 and UltraChat were target-only because their speculative validation outputs did not have full exact coverage. The combined evidence supports a positive direction---higher draft acceptance and promising workload-specific speedups---and motivates expanding exactness coverage and validating the faster settings on additional held-out prompts.
